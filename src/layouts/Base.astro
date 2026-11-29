@@ -104,7 +104,7 @@ const business = {
         // Word-by-word blur reveal for the hero headline and main section headings.
         // The original heading text stays in the page (visually hidden) for Google and screen
         // readers; an aria-hidden copy is split into words that blur in one after another.
-        var STEP = 80, DUR = 600;
+        var STEP = 140, DUR = 1000;
         var heads = Array.prototype.filter.call(document.querySelectorAll('main h1, main h2'), function (h) {
           if (h.closest('.card, .post, .tier, .offer, figure, form, .sent, aside, li, a, [data-stagger], .slide, .project')) return false;
           if (h.tagName === 'H2' && h.closest('.prose')) return false;
@@ -153,7 +153,7 @@ const business = {
           }
           extras.forEach(function (el, k) {
             el.classList.add('ah');
-            el.style.setProperty('--d', (k === 0 && el === prev ? done : done + k * 120) + 'ms');
+            el.style.setProperty('--d', (k === 0 && el === prev ? done : done + k * 180) + 'ms');
           });
           h._extras = extras;
           afterHead = afterHead.concat(extras);
