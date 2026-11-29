@@ -39,6 +39,7 @@ const projects = [
   },
   {
     name: 'A. M. French',
+    neededHeading: 'What it needed',
     label: 'My own project',
     url: 'https://she2shemedia.wixstudio.com/hunkiedorie',
     domain: 'A. M. French author site',
@@ -88,7 +89,7 @@ const projects = [
           {p.label && <span class="tag">{p.label}</span>}
           <h2>{p.name}</h2>
           <p class="lead">{p.line}</p>
-          <h3>What they needed</h3>
+          <h3>{p.neededHeading ?? 'What they needed'}</h3>
           <p>{p.needed}</p>
           <h3>What I built</h3>
           <p>{p.built}</p>

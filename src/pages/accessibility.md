@@ -5,7 +5,7 @@ description: How She2She Media works to keep its website accessible to everyone.
 heading: Accessibility Statement
 ---
 
-At She2She Media, we believe in creating an inclusive and welcoming digital experience for all Boss Ladies, business owners, and visitors—regardless of ability. We are committed to ensuring that our website is accessible to everyone, including people with disabilities.
+At She2She Media, we believe in creating an inclusive and welcoming digital experience for every business owner and visitor—regardless of ability. We are committed to ensuring that our website is accessible to everyone, including people with disabilities.
 
 ## Our Commitment
 

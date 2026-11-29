@@ -142,7 +142,11 @@ const email = 'mailto:anita@she2shemedia.com?subject=' + encodeURIComponent('Que
         markSeen();
         chime();
         // A small speech bubble on every screen size, rather than opening the full chat panel.
-        if (teaser) teaser.hidden = false;
+        if (teaser) {
+          teaser.hidden = false;
+          // Tuck the greeting away after a while so it doesn't sit over page content.
+          setTimeout(function () { teaser.hidden = true; }, 15000);
+        }
       }, delay);
     }
     if (!seen() && location.pathname.indexOf('/book-online') !== 0) {

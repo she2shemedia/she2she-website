@@ -1,5 +1,5 @@
 ---
-title: "More Leads Are Not The Problem - Filtering Is"
+title: "More Leads Aren't the Problem. Filtering Is."
 date: 2026-02-24
 author: Anita Marie
 description: "When inquiries feel inconsistent, more traffic is rarely the fix. A website that qualifies the right clients produces steadier growth."

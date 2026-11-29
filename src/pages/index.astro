@@ -106,7 +106,7 @@ const projects = [
   <section class="section cream">
     <div class="container">
       <span class="eyebrow">What I do</span>
-      <h2>Three ways I can help</h2>
+      <h2>Four ways I can help</h2>
       <div class="cards" data-stagger>
         <a class="card svc" href="/services#websites">
           <h3>Websites</h3>
@@ -122,6 +122,11 @@ const projects = [
           <h3>Ongoing care</h3>
           <p>Updates, checks and small improvements every month, so your site doesn't quietly go stale.</p>
           <p class="price">$150<small>/month for 2 hours of work</small></p>
+        </a>
+        <a class="card svc" href="/services#branding">
+          <h3>Branding</h3>
+          <p>A palette, fonts and a style guide, so people recognize you everywhere before they read a word.</p>
+          <p class="price">$750</p>
         </a>
       </div>
     </div>
@@ -354,7 +359,8 @@ const projects = [
   }
   .problem { text-align: center; }
   .problem .lead { margin: 0 auto; }
-  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 32px; }
+  @media (max-width: 1100px) { .cards { grid-template-columns: repeat(2, 1fr); } }
   .cards { perspective: 1200px; }
   .svc { text-decoration: none; color: var(--text); display: flex; flex-direction: column; border-top: 6px solid var(--magenta); will-change: transform; }
   .svc.reveal.in { transition: opacity 1s ease, transform .6s cubic-bezier(.22,.61,.36,1), box-shadow .6s ease; }

@@ -8,6 +8,7 @@
 /copy-of-disclaimer       /terms            301
 /copy-of-privacy-policy   /disclaimer       301
 /accessibility-statement  /accessibility    301
+/contact                  /book-online      301
 /blog/categories/*        /blog             301
 
 # July 2025 posts held back from the new site (see README); remove a line here to restore that post
