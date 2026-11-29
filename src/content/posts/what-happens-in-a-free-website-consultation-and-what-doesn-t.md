@@ -35,13 +35,13 @@ I'll share what I notice, in plain English. For example:
 - Your colors and fonts on Instagram don't match your website
 - The site looks great on a laptop but is hard to use on a phone
 
-If you've read [How to Turn Website Visitors Into Discovery Calls](/post/how-to-turn-website-visitors-into-discovery-calls), you'll recognize some of this. Often the fix is smaller than you think.
+If you've read [How to Turn Website Visitors Into Discovery Calls](/post/how-to-turn-website-visitors-into-discovery-calls/), you'll recognize some of this. Often the fix is smaller than you think.
 
 ### The Last 5 Minutes: Your Next Step
 
 We wrap up with a clear recommendation. Sometimes that's a full rebrand plus a new website. Sometimes it's a simple three-page website. And sometimes it's "you don't need me right now, here are two things you can change yourself this week."
 
-If you're still unsure whether your brand or your website is the real issue, this is where we sort that out. (I wrote more about that question in [Do You Need a Rebrand or Just a Website Refresh?](/post/do-you-need-a-rebrand-or-a-website-refresh))
+If you're still unsure whether your brand or your website is the real issue, this is where we sort that out. (I wrote more about that question in [Do You Need a Rebrand or Just a Website Refresh?](/post/do-you-need-a-rebrand-or-a-website-refresh/))
 
 ### What You'll Walk Away With
 
@@ -69,7 +69,7 @@ A consultation is simply the easiest way to find out if I'm that person for you.
 
 ### Ready When You Are
 
-If your website has been on your "someday" list for a while, a 30-minute conversation is a gentle place to start. You can [book your free consultation here](/book-online) whenever it feels right.
+If your website has been on your "someday" list for a while, a 30-minute conversation is a gentle place to start. You can [book your free consultation here](/book-online/) whenever it feels right.
 
 And if you're already leaning toward a fresh look, I'm currently offering a website rebrand special for the first five women business owners who sign on. It comes in two versions: a full rebrand with new colors and fonts plus a three-page website, or a three-page website on its own. We can talk through which one fits during your call.
 

@@ -14,7 +14,7 @@ const others = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
 <Base title={`${fm.title} | She2She Media`} description={fm.description} image={fm.image} type="article">
   <article class="section">
     <div class="container narrow">
-      <a href="/blog" class="back">All posts</a>
+      <a href="/blog/" class="back">All posts</a>
       <h1>{fm.title}</h1>
       <p class="meta">{fm.author} · <time datetime={new Date(fm.date).toISOString()}>{formatDate(fm.date)}</time></p>
       <img class="cover" src={fm.image} alt="" width="940" height="788" />
@@ -26,7 +26,7 @@ const others = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
     <div class="container">
       <h2>More from the blog</h2>
       <div class="grid">
-        {others.map((p) => <a href={`/post/${p.slug}`}><img src={p.frontmatter.image} alt="" width="940" height="788" loading="lazy" /><span>{p.frontmatter.title}</span></a>)}
+        {others.map((p) => <a href={`/post/${p.slug}/`}><img src={p.frontmatter.image} alt="" width="940" height="788" loading="lazy" /><span>{p.frontmatter.title}</span></a>)}
       </div>
     </div>
   </section>

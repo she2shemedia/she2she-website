@@ -81,4 +81,4 @@ If you already have a website and aren't certain who owns your domain or what yo
 
 [Get your free website audit](/free-audit/)
 
-And if you're ready for a new site but not a big upfront bill, the [Pay-As-You-Grow Plan](/pricing#pay-as-you-grow) might be the middle ground you've been waiting for.
+And if you're ready for a new site but not a big upfront bill, the [Pay-As-You-Grow Plan](/pricing/#pay-as-you-grow) might be the middle ground you've been waiting for.

@@ -37,7 +37,7 @@ One page that lays out what you offer, who each option is for, and what working 
 **3. Contact or Booking**
 A simple page with one obvious next step, whether that's booking a discovery call, filling out a short form, or both. No hunting required.
 
-If you want to dig into how that last step works, I wrote more about it in [How to Turn Website Visitors Into Discovery Calls](/post/how-to-turn-website-visitors-into-discovery-calls).
+If you want to dig into how that last step works, I wrote more about it in [How to Turn Website Visitors Into Discovery Calls](/post/how-to-turn-website-visitors-into-discovery-calls/).
 
 ### A site you can keep up with beats a site you can't
 
@@ -70,4 +70,4 @@ If your current website feels overwhelming to manage, or you've been putting off
 
 Right now I'm offering a website rebrand special for the first five women business owners who sign on. You can choose a full rebrand with new colors and fonts plus a three-page website, or a three-page website on its own.
 
-If you're curious whether a three-page site would work for your business, I'd love to talk it through with you. [Book a free consultation](/book-online) and we'll look at your current site together. You can see exactly what that call looks like in [What Happens in a Free Website Consultation (and What Doesn't)](/post/what-happens-in-a-free-website-consultation-and-what-doesn-t).
+If you're curious whether a three-page site would work for your business, I'd love to talk it through with you. [Book a free consultation](/book-online/) and we'll look at your current site together. You can see exactly what that call looks like in [What Happens in a Free Website Consultation (and What Doesn't)](/post/what-happens-in-a-free-website-consultation-and-what-doesn-t/).

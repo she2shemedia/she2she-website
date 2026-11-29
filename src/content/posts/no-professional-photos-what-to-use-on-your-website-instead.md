@@ -62,10 +62,10 @@ Stock photos can work for backgrounds or to illustrate an idea. Just avoid the o
 
 ### Fewer, better images
 
-You don't need dozens of photos. A small website with a clear home page, services page and booking page might only need four or five good images in total. If you'd like to see why a smaller site often works better, [Why a 3-Page Website Is Often Enough](/post/why-a-3-page-website-is-often-enough) walks through it.
+You don't need dozens of photos. A small website with a clear home page, services page and booking page might only need four or five good images in total. If you'd like to see why a smaller site often works better, [Why a 3-Page Website Is Often Enough](/post/why-a-3-page-website-is-often-enough/) walks through it.
 
-And once you have a few photos you like, add some to your Google Business Profile too. It's one of the easy wins I mentioned in [Getting Found on Google](/post/getting-found-on-google).
+And once you have a few photos you like, add some to your Google Business Profile too. It's one of the easy wins I mentioned in [Getting Found on Google](/post/getting-found-on-google/).
 
 ### Let's look at what you already have
 
-If photos have been holding up your website, it might be closer to ready than you think. In a [free consultation](/book-online), we can look at the photos you already have together and talk about what would work for your site. And if you're thinking about a fresh look overall, I'm currently offering a website rebrand special for the first five women business owners who sign on, and I'm happy to tell you more on the call.
+If photos have been holding up your website, it might be closer to ready than you think. In a [free consultation](/book-online/), we can look at the photos you already have together and talk about what would work for your site. And if you're thinking about a fresh look overall, I'm currently offering a website rebrand special for the first five women business owners who sign on, and I'm happy to tell you more on the call.

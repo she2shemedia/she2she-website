@@ -30,11 +30,11 @@ If this sounds familiar, a new website alone won't fix it. A site built on a bra
 - People compliment your Instagram, but the website doesn't bring in inquiries.
 - You've outgrown the template it was built on, or you can't easily update it yourself.
 
-Here, a website refresh is usually enough. Keep the brand, and rebuild the structure and the words so the site does its job. If this is where you are, [Why Your Website Isn't Converting](/post/why-your-website-isn-t-converting) goes into the most common culprits.
+Here, a website refresh is usually enough. Keep the brand, and rebuild the structure and the words so the site does its job. If this is where you are, [Why Your Website Isn't Converting](/post/why-your-website-isn-t-converting/) goes into the most common culprits.
 
 ### When it's both
 
-This is common when a business has grown a lot since its website first went up. Your services have matured, your clients have changed, and neither the brand nor the site has caught up. [When Your Website No Longer Matches the Level You're Operating At](/post/when-your-website-no-longer-matches-the-level-you-re-operating-at) covers what that gap tends to look like.
+This is common when a business has grown a lot since its website first went up. Your services have matured, your clients have changed, and neither the brand nor the site has caught up. [When Your Website No Longer Matches the Level You're Operating At](/post/when-your-website-no-longer-matches-the-level-you-re-operating-at/) covers what that gap tends to look like.
 
 If it's both, the order matters: brand first, then website. So many design decisions on a website depend on your colors and fonts that building the site first usually means redoing parts of it later. Doing the two together tends to be quicker and less expensive than doing them separately, for exactly that reason.
 
@@ -51,4 +51,4 @@ If the answer to the first question is no, start with the brand. If the answer i
 
 That's exactly what a free consultation is for. Right now I'm running a website rebrand special for the first five women business owners who book a call, with two versions: a full rebrand (colors and fonts) with a new three-page website, or a three-page website on its own if your brand is already working for you.
 
-[Book a free consultation](/book-online) and we'll look at your brand and website together and work out which version makes sense for where your business is now.
+[Book a free consultation](/book-online/) and we'll look at your brand and website together and work out which version makes sense for where your business is now.

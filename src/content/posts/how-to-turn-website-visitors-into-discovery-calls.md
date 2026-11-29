@@ -38,4 +38,4 @@ A short explanation can help: who it’s for, what you’ll talk about, and what
 
 Converting visitors into discovery calls isn’t usually about adding more features or more pages. It’s about making the existing path easier to follow.
 
-If you want a clearer path from visitor to booked call — not just more tips — [book a free consultation](/book-online) and we’ll map out what your website would need to consistently support that.
+If you want a clearer path from visitor to booked call — not just more tips — [book a free consultation](/book-online/) and we’ll map out what your website would need to consistently support that.

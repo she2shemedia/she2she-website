@@ -4,14 +4,14 @@
 import logoSvg from '../assets/logo-anim.svg?raw';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const links = [
-  { href: '/services', label: 'Services' },
-  { href: '/pricing', label: 'Pricing' },
-  { href: '/work', label: 'Work' },
-  { href: '/about', label: 'About' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/free-audit', label: 'Free audit' },
+  { href: '/services/', label: 'Services' },
+  { href: '/pricing/', label: 'Pricing' },
+  { href: '/work/', label: 'Work' },
+  { href: '/about/', label: 'About' },
+  { href: '/blog/', label: 'Blog' },
+  { href: '/free-audit/', label: 'Free audit' },
 ];
-const isCurrent = (href: string) => path === href || (href === '/blog' && path.startsWith('/post'));
+const isCurrent = (href: string) => path === (href.replace(/\/$/, '') || '/') || (href === '/blog/' && path.startsWith('/post'));
 ---
 <header class="site-header">
   <div class="container bar">
@@ -40,7 +40,7 @@ const isCurrent = (href: string) => path === href || (href === '/blog' && path.s
           {links.map((l) => <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a>)}
         </div>
       </details>
-      <a href="/book-online" class="btn cta"><span class="long">Book a free consultation</span><span class="short">Book a call</span></a>
+      <a href="/book-online/" class="btn cta"><span class="long">Book a free consultation</span><span class="short">Book a call</span></a>
     </nav>
   </div>
 </header>

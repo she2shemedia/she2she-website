@@ -55,7 +55,7 @@ The easiest way to get them is simply to ask. When a client tells you how much y
 
 Most searches now happen on phones, and Google pays attention to how your site works there. If text is tiny, buttons are hard to tap or pages take forever to load, visitors leave, and Google notices.
 
-Pull up your own website on your phone and try booking a call. If anything feels clunky, that's worth fixing. If you'd like a few more ideas on what keeps visitors from taking the next step, [Why Your Website Isn't Converting](/post/why-your-website-isn-t-converting) covers the most common culprits.
+Pull up your own website on your phone and try booking a call. If anything feels clunky, that's worth fixing. If you'd like a few more ideas on what keeps visitors from taking the next step, [Why Your Website Isn't Converting](/post/why-your-website-isn-t-converting/) covers the most common culprits.
 
 ### Give it time
 
@@ -65,4 +65,4 @@ So it's worth starting now. Three months from today, the people searching for ex
 
 ### Want a second pair of eyes?
 
-If you're not sure how your website looks to Google, or you'd like help working out which of these steps matters most for your business, I'd be happy to take a look with you. [Book a free consultation](/book-online) and we'll walk through your site together, no pressure and no jargon.
+If you're not sure how your website looks to Google, or you'd like help working out which of these steps matters most for your business, I'd be happy to take a look with you. [Book a free consultation](/book-online/) and we'll walk through your site together, no pressure and no jargon.

@@ -17,7 +17,7 @@ import { posts, formatDate } from '../../posts';
   <section class="section list">
     <div class="container grid" data-stagger>
       {posts.map((p) => (
-        <a class="post" href={`/post/${p.slug}`}>
+        <a class="post" href={`/post/${p.slug}/`}>
           <img src={p.frontmatter.image} alt="" width="940" height="788" loading="lazy" />
           <span class="date">{formatDate(p.frontmatter.date)}</span>
           <h2>{p.frontmatter.title}</h2>

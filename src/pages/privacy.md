@@ -52,7 +52,7 @@ There's no advertising or cross-site tracking on this website.
 
 **Google Analytics** sets cookies (named `_ga` and `_ga_` followed by a code) only after you click "Accept" on the cookie banner. They let Google Analytics recognize a returning visit and last up to 2 years. If you click "No thanks", Google Analytics doesn't load and no Google cookies are set. Your choice is remembered for 12 months, and you can change it any time with the "Cookie settings" link at the bottom of every page. Withdrawing consent removes the Google Analytics cookies from your browser.
 
-**Calendly** sets cookies when its booking calendar loads on the [booking page](/book-online). Visitors from regions that require consent, including the UK and EU, are asked before those cookies are set.
+**Calendly** sets cookies when its booking calendar loads on the [booking page](/book-online/). Visitors from regions that require consent, including the UK and EU, are asked before those cookies are set.
 
 The site also remembers three small things in your own browser, so it doesn't keep repeating itself: your cookie choice, whether you've closed the free audit popup, and whether the chat button has already said hello. This stays on your device, isn't sent to me, and you can clear it any time by clearing your browser's site data.
 
@@ -85,7 +85,7 @@ This website and my services are for business owners. They aren't aimed at child
 
 ## 9. Links to other websites
 
-This site links to other websites, such as client sites on the [Work](/work) page and social media profiles. Their privacy practices are their own, and this policy doesn't cover them.
+This site links to other websites, such as client sites on the [Work](/work/) page and social media profiles. Their privacy practices are their own, and this policy doesn't cover them.
 
 ## 10. Changes to this policy
 

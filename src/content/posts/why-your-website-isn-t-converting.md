@@ -38,4 +38,4 @@ That’s where small edits can make a big difference. Clarifying outcomes. Namin
 
 You don’t necessarily need to tear everything down and start over. Often it’s about tightening what’s already there so it says what you actually mean.
 
-If you’re starting to suspect the issue isn’t traffic but structure, [book a free consultation](/book-online) and we’ll look at whether your website is actually built to convert — or just built to exist.
+If you’re starting to suspect the issue isn’t traffic but structure, [book a free consultation](/book-online/) and we’ll look at whether your website is actually built to convert — or just built to exist.

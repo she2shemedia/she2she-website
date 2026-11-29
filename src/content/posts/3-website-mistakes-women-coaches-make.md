@@ -38,4 +38,4 @@ If working together starts with a discovery call, that step should feel visible 
 
 Sometimes increasing conversions is less about rewriting everything and more about making the next step easier to take.
 
-If you recognize your site in any of these patterns and you’re ready for something more intentional, [book a free consultation](/book-online) and we’ll talk about what a strategically positioned coaching website should look like at your level.
+If you recognize your site in any of these patterns and you’re ready for something more intentional, [book a free consultation](/book-online/) and we’ll talk about what a strategically positioned coaching website should look like at your level.

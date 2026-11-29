@@ -35,7 +35,7 @@ A few short paragraphs is plenty. If it starts to read like a memoir, that's a s
 
 People want to see who they'll be talking to on a call. A warm, current photo of your face does more for trust than anything else on the page.
 
-If you don't have professional photos yet, a well-lit phone photo works. I wrote about how to get a good one in [No Professional Photos? What to Use on Your Website Instead](/post/no-professional-photos-what-to-use-on-your-website-instead).
+If you don't have professional photos yet, a well-lit phone photo works. I wrote about how to get a good one in [No Professional Photos? What to Use on Your Website Instead](/post/no-professional-photos-what-to-use-on-your-website-instead/).
 
 ### Explain how you work
 
@@ -61,7 +61,7 @@ A small human detail makes you easier to remember: the dog who sits in on your v
 
 Many About pages simply stop at the bottom, and a visitor who was ready to reach out has to go hunting for how.
 
-A short line inviting her to book a call, with a button right there, keeps the momentum going. If you'd like more on making that step easy, [How to Turn Website Visitors Into Discovery Calls](/post/how-to-turn-website-visitors-into-discovery-calls) walks through it.
+A short line inviting her to book a call, with a button right there, keeps the momentum going. If you'd like more on making that step easy, [How to Turn Website Visitors Into Discovery Calls](/post/how-to-turn-website-visitors-into-discovery-calls/) walks through it.
 
 ### A quick checklist
 
@@ -75,4 +75,4 @@ Before you publish, it's worth reading your About page as if you were a potentia
 
 ### Want a second opinion?
 
-If you've rewritten your About page more times than you'd like to admit, I'd be happy to take a look with you. In a [free consultation](/book-online), we can go through it together and talk about what would make it feel more like you.
+If you've rewritten your About page more times than you'd like to admit, I'd be happy to take a look with you. In a [free consultation](/book-online/), we can go through it together and talk about what would make it feel more like you.

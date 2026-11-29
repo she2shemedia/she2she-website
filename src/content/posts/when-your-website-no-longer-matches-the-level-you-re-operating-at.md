@@ -95,4 +95,4 @@ Scaling doesn’t always require more activity. Sometimes it requires refinement
 
 A website should not be static. It should evolve as you do. If you’ve sensed that *your* business has moved forward but your website hasn’t kept pace, it may be time to approach it more intentionally.
 
-If that resonates, you can [book a free consultation](/book-online) and we’ll look at whether your current site accurately reflects the level you’re operating at — and what a more aligned structure could look like.
+If that resonates, you can [book a free consultation](/book-online/) and we’ll look at whether your current site accurately reflects the level you’re operating at — and what a more aligned structure could look like.

@@ -24,7 +24,7 @@ Entries open when this giveaway is published on November 25, 2026, and close on 
 
 ## 4. How to enter
 
-Fill in the entry form at [she2shemedia.com/giveaway](/giveaway) with your name, email, business name and current website (if you have one). Entering is free.
+Fill in the entry form at [she2shemedia.com/giveaway](/giveaway/) with your name, email, business name and current website (if you have one). Entering is free.
 
 If the form doesn't work for you, you can enter by emailing the same details to [anita@she2shemedia.com](mailto:anita@she2shemedia.com) with "Giveaway entry" in the subject line, before entries close. Both methods count the same.
 
@@ -72,7 +72,7 @@ The prize costs the winner no money. In return, as a condition of accepting the 
 
 ## 10. Privacy
 
-Entry details are used to run this giveaway and to send She2She Media emails, as described in the [privacy policy](/privacy). They are never sold.
+Entry details are used to run this giveaway and to send She2She Media emails, as described in the [privacy policy](/privacy/). They are never sold.
 
 ## 11. Social media platforms
 

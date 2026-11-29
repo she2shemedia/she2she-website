@@ -79,4 +79,4 @@ Before increasing your visibility budget, it is worth asking a more strategic qu
 
 If the answer feels uncertain, refining your website may create more impact than increasing traffic.
 
-If you are considering investing more in ads and want to ensure your website is prepared to support that visibility, you can [book a free consultation](/book-online) and we’ll evaluate whether the structure is aligned with your growth goals.
+If you are considering investing more in ads and want to ensure your website is prepared to support that visibility, you can [book a free consultation](/book-online/) and we’ll evaluate whether the structure is aligned with your growth goals.

@@ -36,8 +36,9 @@ const projects = [
   title="Websites & Marketing for Women-Owned Businesses | She2She Media"
   description="Clear, fast websites and social media for women-owned businesses. Plain language, real prices, and a free 30-minute consultation."
 >
+  <link slot="head" rel="preload" as="image" href="/images/hero/anita-working-cabin.webp" type="image/webp" fetchpriority="high" />
   <!-- Giveaway banner: hides itself once entries close (date in src/giveaway.ts). Delete this block after the giveaway. -->
-  <a href="/giveaway" class="give-bar" id="give-bar" aria-label="Giveaway: win a 3-page website, actually free. Entries close Monday, November 30 at 11am Eastern. Enter now.">
+  <a href="/giveaway/" class="give-bar" id="give-bar" aria-label="Giveaway: win a 3-page website, actually free. Entries close Monday, November 30 at 11am Eastern. Enter now.">
     <span class="gb-track" aria-hidden="true">
       <span class="gb-set"><span class="gb-item"><span class="gb-tag">Giveaway</span><span class="gb-text">Win a 3-page website, <span class="gb-em">"actually free."</span> Entries close Monday, November 30 at 11am Eastern.</span><span class="gb-cta">Enter now &rarr;</span></span><span class="gb-item"><span class="gb-tag">Giveaway</span><span class="gb-text">Win a 3-page website, <span class="gb-em">"actually free."</span> Entries close Monday, November 30 at 11am Eastern.</span><span class="gb-cta">Enter now &rarr;</span></span><span class="gb-item"><span class="gb-tag">Giveaway</span><span class="gb-text">Win a 3-page website, <span class="gb-em">"actually free."</span> Entries close Monday, November 30 at 11am Eastern.</span><span class="gb-cta">Enter now &rarr;</span></span></span>
       <span class="gb-set"><span class="gb-item"><span class="gb-tag">Giveaway</span><span class="gb-text">Win a 3-page website, <span class="gb-em">"actually free."</span> Entries close Monday, November 30 at 11am Eastern.</span><span class="gb-cta">Enter now &rarr;</span></span><span class="gb-item"><span class="gb-tag">Giveaway</span><span class="gb-text">Win a 3-page website, <span class="gb-em">"actually free."</span> Entries close Monday, November 30 at 11am Eastern.</span><span class="gb-cta">Enter now &rarr;</span></span><span class="gb-item"><span class="gb-tag">Giveaway</span><span class="gb-text">Win a 3-page website, <span class="gb-em">"actually free."</span> Entries close Monday, November 30 at 11am Eastern.</span><span class="gb-cta">Enter now &rarr;</span></span></span>
@@ -52,12 +53,12 @@ const projects = [
       <div class="copy" data-stagger>
         <h1>Websites and marketing for <span class="underline">women-owned businesses</span></h1>
         <p class="lead">I build clear, fast websites and handle the social media you don't have time for, so your business looks as good online as it is in real life.</p>
-        <a href="/book-online" class="btn">Book a free consultation</a>
+        <a href="/book-online/" class="btn">Book a free consultation</a>
         <p class="small">30-minute video call. No pitch deck, no pressure.</p>
       </div>
       <div class="photo reveal" style="--d:300ms">
         <div class="frame">
-          <LoopVideo src="/images/hero/anita-working-cabin.mp4" poster="/images/hero/anita-working-cabin.jpg" alt="Anita in a magenta blouse going through a website on a laptop with a client, in a warm wood-panelled room with a fire burning" width={1440} height={960} />
+          <LoopVideo src="/images/hero/anita-working-cabin.mp4" poster="/images/hero/anita-working-cabin.webp" alt="Anita in a magenta blouse going through a website on a laptop with a client, in a warm wood-panelled room with a fire burning" width={1440} height={960} />
         </div>
         <div class="deco" aria-hidden="true"><Waves width={120} height={220} /></div>
         <div class="hatch deco2" aria-hidden="true"></div>
@@ -73,8 +74,8 @@ const projects = [
         <h2 id="promo-title">Website Rebrand Special</h2>
         <p>For the first {spotsTotal} women business owners who sign on. In return, I ask for a short testimonial and permission to feature your new site in my portfolio.</p>
         {spotsLeft > 0
-          ? <a href="/book-online" class="btn white">Claim a spot</a>
-          : <a href="/pricing" class="btn white">See current prices</a>}
+          ? <a href="/book-online/" class="btn white">Claim a spot</a>
+          : <a href="/pricing/" class="btn white">See current prices</a>}
       </div>
       <div class="paper-wrap">
         <div class="paper" data-stagger>
@@ -88,7 +89,7 @@ const projects = [
             <span class="o-price">$297 <s>$1,300</s></span>
             <span class="o-note">Home, About and Contact in your current branding</span>
           </div>
-          <a href="/pricing#special" class="o-link">See what's included</a>
+          <a href="/pricing/#special" class="o-link">See what's included</a>
         </div>
         <img class="promo-badge" src="/images/she2she-badge.png" alt="" width="512" height="512" loading="lazy" />
       </div>
@@ -108,22 +109,22 @@ const projects = [
       <span class="eyebrow">What I do</span>
       <h2>Four ways I can help</h2>
       <div class="cards" data-stagger>
-        <a class="card svc" href="/services#websites">
+        <a class="card svc" href="/services/#websites">
           <h3>Websites</h3>
           <p>A clear, mobile-first site built around one thing: getting the right people to contact you.</p>
           <p class="price">From $1,300</p>
         </a>
-        <a class="card svc" href="/services#social">
+        <a class="card svc" href="/services/#social">
           <h3>Social media</h3>
           <p>12 posts a month, 3 a week, planned, written, designed and scheduled in your brand, with your final OK before anything goes out.</p>
           <p class="price">$500<small>/month</small></p>
         </a>
-        <a class="card svc" href="/services#care">
+        <a class="card svc" href="/services/#care">
           <h3>Ongoing care</h3>
           <p>Updates, checks and small improvements every month, so your site doesn't quietly go stale.</p>
           <p class="price">$150<small>/month for 2 hours of work</small></p>
         </a>
-        <a class="card svc" href="/services#branding">
+        <a class="card svc" href="/services/#branding">
           <h3>Branding</h3>
           <p>A palette, fonts and a style guide, so people recognize you everywhere before they read a word.</p>
           <p class="price">$750</p>
@@ -176,7 +177,7 @@ const projects = [
         <button class="ws-arrow" type="button" data-next aria-label="Next project">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <a href="/work" class="ws-more">See more work</a>
+        <a href="/work/" class="ws-more">See more work</a>
       </div>
     </div>
   </section>
@@ -323,12 +324,12 @@ const projects = [
      instant it hides them. */
   @media (prefers-reduced-motion: no-preference) {
     /* The title waits var(--title-delay) (set in global.css), then everything follows it */
-    .hero .copy > *, .hero .photo { animation: hero-rise 1.2s cubic-bezier(.22,.61,.36,1) both; }
+    /* The photo isn't animated: it's the largest thing on the page, and fading it in made phones wait for it */
+    .hero .copy > * { animation: hero-rise 1.2s cubic-bezier(.22,.61,.36,1) both; }
     .hero .copy > :nth-child(1) { animation-delay: var(--title-delay); }
     .hero .copy > :nth-child(2) { animation-delay: calc(var(--title-delay) + 140ms); }
     .hero .copy > :nth-child(3) { animation-delay: calc(var(--title-delay) + 280ms); }
     .hero .copy > :nth-child(4) { animation-delay: calc(var(--title-delay) + 420ms); }
-    .hero .photo { animation-delay: calc(var(--title-delay) + 300ms); }
     @keyframes hero-rise { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
   }
   .small { font-size: 14px; color: var(--muted); margin-top: 14px; }
