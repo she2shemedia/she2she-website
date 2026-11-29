@@ -35,7 +35,7 @@ I'll share what I notice, in plain English. For example:
 - Your colors and fonts on Instagram don't match your website
 - The site looks great on a laptop but is hard to use on a phone
 
-If you've read [How to Turn Website Visitors Into Discovery Calls](/post/how-to-turn-website-visitors-into-discovery-calls/), you'll recognize some of this. Often the fix is smaller than you think.
+If you've read [Why Your Website Isn't Converting](/post/why-your-website-isn-t-converting/), you'll recognize some of this. Often the fix is smaller than you think.
 
 ### The Last 5 Minutes: Your Next Step
 

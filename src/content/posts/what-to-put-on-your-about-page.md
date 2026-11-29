@@ -61,7 +61,7 @@ A small human detail makes you easier to remember: the dog who sits in on your v
 
 Many About pages simply stop at the bottom, and a visitor who was ready to reach out has to go hunting for how.
 
-A short line inviting her to book a call, with a button right there, keeps the momentum going. If you'd like more on making that step easy, [How to Turn Website Visitors Into Discovery Calls](/post/how-to-turn-website-visitors-into-discovery-calls/) walks through it.
+A short line inviting her to book a call, with a button right there, keeps the momentum going. If you'd like more on making that step easy, [Why Your Website Isn't Converting](/post/why-your-website-isn-t-converting/) walks through it.
 
 ### A quick checklist
 

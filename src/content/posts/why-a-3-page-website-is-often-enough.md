@@ -37,7 +37,7 @@ One page that lays out what you offer, who each option is for, and what working 
 **3. Contact or Booking**
 A simple page with one obvious next step, whether that's booking a discovery call, filling out a short form, or both. No hunting required.
 
-If you want to dig into how that last step works, I wrote more about it in [How to Turn Website Visitors Into Discovery Calls](/post/how-to-turn-website-visitors-into-discovery-calls/).
+If you want to dig into how that last step works, I wrote more about it in [Why Your Website Isn't Converting](/post/why-your-website-isn-t-converting/).
 
 ### A site you can keep up with beats a site you can't
 
