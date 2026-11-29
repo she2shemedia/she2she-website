@@ -11,6 +11,11 @@ const { post } = Astro.props;
 const { frontmatter: fm, Content } = post;
 const others = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
+// Google cuts titles off around 60 characters. Long titles drop the brand suffix, and a post
+// can set a shorter `seoTitle` in its front matter; the heading on the page stays the full title.
+const withBrand = `${fm.seoTitle ?? fm.title} | She2She Media`;
+const browserTitle = withBrand.length <= 60 ? withBrand : (fm.seoTitle ?? fm.title);
+
 // Tells Google this page is an article by Anita, published (and, if set, updated) on these dates.
 // Add `updated: YYYY-MM-DD` to a post's front matter after a significant revision.
 const site = 'https://www.she2shemedia.com';
@@ -28,7 +33,7 @@ const article = {
   mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
 };
 ---
-<Base title={`${fm.title} | She2She Media`} description={fm.description} image={fm.image} type="article">
+<Base title={browserTitle} description={fm.description} image={fm.image} type="article">
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(article)} />
   <article class="section">
     <div class="container narrow">

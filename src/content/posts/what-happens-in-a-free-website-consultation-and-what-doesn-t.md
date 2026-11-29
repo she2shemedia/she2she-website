@@ -1,8 +1,9 @@
 ---
 title: "What Happens in a Free Website Consultation (and What Doesn't)"
+seoTitle: "What Happens in a Free Website Consultation"
 date: "2026-10-21"
 author: "Anita Marie"
-description: "Curious what a free website consultation actually involves? Here's a walk-through of the 30-minute call, what you'll leave with, and why there's no hard sell."
+description: "What a free website consultation actually involves: the 30-minute call, what you'll leave with, and why there's no hard sell."
 image: "/images/blog/what-happens-in-a-free-website-consultation-and-what-doesn-t.jpg"
 ---
 

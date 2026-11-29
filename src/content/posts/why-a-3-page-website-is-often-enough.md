@@ -2,7 +2,7 @@
 title: "Why a 3-Page Website Is Often Enough"
 date: "2026-10-28"
 author: "Anita Marie"
-description: "You don't need a sprawling website to look established. A clear home page, services page and booking page often do more for your business than ten pages nobody updates."
+description: "A clear home page, services page and booking page can make a business look established, and often do more than ten pages nobody updates."
 image: "/images/blog/why-a-3-page-website-is-often-enough.jpg"
 ---
 
