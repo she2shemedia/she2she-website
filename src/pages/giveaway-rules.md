@@ -42,7 +42,7 @@ I'll email the winner at the address they entered with by December 1, 2026. The 
 
 ## 7. The prize
 
-One winner receives one 3-page website designed and built in code by She2She Media. Approximate retail value: **$1,300**. The prize includes:
+One winner receives one 3-page website designed and built in code by She2She Media. Approximate retail value: **$297**. The prize includes:
 
 - A new 3-page website (for example Home, About and Contact) in the winner's existing brand
 - Mobile-first design, a contact form or booking link, and basic SEO
@@ -80,7 +80,7 @@ This giveaway is not sponsored, endorsed, administered by or associated with Fac
 
 ## 12. General
 
-She2She Media isn't responsible for entries that are lost, late, incomplete or not received because of technical problems. If the giveaway can't run as planned because of fraud, technical failure or anything else outside my control, I may cancel or change it and choose a winner from the eligible entries received before the problem began. By entering, entrants agree to these rules and to my decisions, which are final. These rules are governed by the laws of the State of Georgia.
+She2She Media isn't responsible for entries that are lost, late, incomplete or not received because of technical problems. If the giveaway can't run as planned because of fraud, technical failure or anything else outside my control, I may cancel or change it and choose a winner from the eligible entries received before the problem began. By entering, entrants agree to these rules and to my decisions, which are final. These rules are governed by the laws of the State of North Carolina.
 
 ## 13. Winner's name
 
