@@ -5,10 +5,12 @@ description: She2She Media's disclaimer on results, information and advice.
 heading: Disclaimer
 ---
 
-She2She Media provides marketing, branding, website design, and digital strategy services intended to support and enhance your business presence. While we bring professional expertise, thoughtful strategy, and best practices to every project, we do not guarantee specific results, including—but not limited to—revenue growth, lead generation, search engine rankings, social media engagement, or business success.
+**Last updated: November 28, 2026**
 
-Marketing outcomes depend on many factors beyond our control, including market conditions, audience behavior, competition, budget, consistency, platform algorithms, and client participation. Any examples, case studies, testimonials, or references to past results are illustrative only and should not be interpreted as promises or guarantees of similar outcomes.
+I bring professional experience, careful strategy and current best practices to every project. I can't guarantee specific results, though, including revenue growth, leads, search rankings, social media engagement or business success.
 
-All content provided by She2She Media—whether on our website, social channels, emails, or client deliverables—is for informational and educational purposes. Nothing we provide should be considered legal, financial, or professional advice. You are encouraged to consult appropriate professionals for advice specific to your situation.
+Marketing results depend on many things outside my control: market conditions, how your audience behaves, competition, budget, consistency, platform algorithms and your own participation. Examples, case studies, testimonials and past results on this site show what has happened for others. They aren't a promise that you'll see the same.
 
-By working with She2She Media or using our website, you acknowledge that you are responsible for your own business decisions, actions, and results.
+Everything I share, on this website, on social media, by email or in client work, is for information and education. None of it is legal, financial or other professional advice. For advice about your own situation, please talk to the right professional.
+
+By working with me or using this website, you agree that you're responsible for your own business decisions, actions and results.

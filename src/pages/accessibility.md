@@ -5,31 +5,27 @@ description: How She2She Media works to keep its website accessible to everyone.
 heading: Accessibility Statement
 ---
 
-At She2She Media, we believe in creating an inclusive and welcoming digital experience for every business owner and visitor—regardless of ability. We are committed to ensuring that our website is accessible to everyone, including people with disabilities.
+**Last updated: November 28, 2026**
 
-## Our Commitment
+I want this website to be easy for every business owner and visitor to use, whatever their ability, including people who use screen readers, keyboards or other assistive technology.
 
-We strive to meet or exceed the standards set forth in the Web Content Accessibility Guidelines (WCAG) 2.1, Level AA. We are continuously working to improve the usability and accessibility of our site to make it easy for all users to navigate and interact with our content.
+## What I aim for
 
-## Accessibility Features
+I work toward the Web Content Accessibility Guidelines (WCAG) 2.1 at Level AA, and I check the site regularly with Google's accessibility tests and by hand.
 
-To support accessibility, our website includes:
+## What's in place
 
-- Keyboard navigation compatibility
-- Text alternatives for images (alt text)
-- Color contrast for readability
-- Responsive design for screen readers and mobile devices
-- Clear and consistent navigation structure
+- The whole site can be used with a keyboard, with a "Skip to content" link at the top of each page
+- Images that carry meaning have text descriptions (alt text); purely decorative ones are hidden from screen readers
+- Text colors are chosen for readable contrast
+- Pages work on phones, tablets and computers, and with screen readers
+- Navigation is in the same place on every page
+- Animations are turned off for anyone who has asked their device to reduce motion
 
-## Ongoing Efforts
+## Still improving
 
-Accessibility is an ongoing process, and we’re always learning. We regularly review our website for accessibility issues and aim to address them promptly. As our services and content evolve, we will continue to enhance accessibility features.
+Accessibility is ongoing work. When I find a problem, or someone points one out, I fix it as quickly as I can.
 
-## Need Help Accessing Something?
+## Need help with something?
 
-If you experience any difficulty accessing content on our website or have suggestions on how we can improve accessibility, please don’t hesitate to contact us. We’re here to help!
-
-Email: [help@she2shemedia.com](mailto:help@she2shemedia.com)
-Website: www.she2shemedia.com
-
-We strive to respond to all accessibility-related requests within 2–3 business days.
+If anything on this site is hard to use, or you have a suggestion, please email me at [help@she2shemedia.com](mailto:help@she2shemedia.com). I aim to reply within 2–3 business days.

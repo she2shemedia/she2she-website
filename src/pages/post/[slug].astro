@@ -17,7 +17,7 @@ const others = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
       <a href="/blog/" class="back">All posts</a>
       <h1>{fm.title}</h1>
       <p class="meta">{fm.author} · <time datetime={new Date(fm.date).toISOString()}>{formatDate(fm.date)}</time></p>
-      <img class="cover" src={fm.image} alt="" width="940" height="788" />
+      <img class="cover" src={fm.image} alt={fm.imageAlt ?? `Cover image: ${fm.title}`} width="940" height="788" />
       <div class="prose"><Content /></div>
       <AuditCta />
     </div>
