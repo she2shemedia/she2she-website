@@ -20,7 +20,7 @@ Not eligible: She2She Media's current clients with an active website project, an
 
 ## 3. Entry period
 
-Entries open when this giveaway is published on November 25, 2026, and close on **Monday, November 30, 2026 at 11:00am Eastern Time**. Entries received after that are not counted.
+Entries open when this giveaway is published on November 25, 2026, and close on **Sunday, December 6, 2026 at 11:59pm Eastern Time**. Entries received after that are not counted.
 
 ## 4. How to enter
 
@@ -34,11 +34,11 @@ Entering adds you to the She2She Media email list. You can unsubscribe at any ti
 
 ## 5. Choosing the winner
 
-On **Monday, November 30, 2026 at 12:00pm Eastern Time**, I'll number every eligible entry in the order it was received and use a random number generator to choose one winner, then a first runner-up and a second runner-up from the remaining entries. The draw will be recorded. Your odds of winning depend on how many eligible entries there are.
+On **Monday, December 7, 2026 at 11:00am Eastern Time**, I'll number every eligible entry in the order it was received and use a random number generator to choose one winner, then a first runner-up and a second runner-up from the remaining entries. The draw will be recorded. Your odds of winning depend on how many eligible entries there are.
 
 ## 6. Notifying the winner
 
-I'll email the winner at the address they entered with by December 1, 2026. The winner must reply and confirm they're eligible by **Thursday, December 10, 2026 at 11:59pm Eastern Time**. If the winner doesn't reply by then, isn't eligible, or declines the prize, the prize goes to the **first runner-up**, who will then have 5 days from my email to reply. If the first runner-up doesn't reply in time, isn't eligible, or declines, the prize goes to the second runner-up on the same terms. If no one claims it, I may draw again from the remaining entries.
+I'll email the winner at the address they entered with by December 8, 2026. The winner must reply and confirm they're eligible by **Thursday, December 17, 2026 at 11:59pm Eastern Time**. If the winner doesn't reply by then, isn't eligible, or declines the prize, the prize goes to the **first runner-up**, who will then have 5 days from my email to reply. If the first runner-up doesn't reply in time, isn't eligible, or declines, the prize goes to the second runner-up on the same terms. If no one claims it, I may draw again from the remaining entries.
 
 ## 7. The prize
 
@@ -55,7 +55,7 @@ One winner receives one 3-page website designed and built in code by She2She Med
 
 The prize does **not** include: a domain name or domain renewal; branding, a logo, or brand design (the winner's colors, fonts and logo need to be decided already); photography; additional pages; a Wix build; changes to or migration of an existing website; or ongoing website care. Optional services, such as website care or branding, are available at She2She Media's regular prices and are never required.
 
-**Timeline.** I aim to have the website live by December 31, 2026. That depends on the winner sending their logo, brand details, any existing copy and photos, and their feedback promptly. If the prize passes to a runner-up, the timeline moves back by the same amount. If the winner doesn't respond to project emails for 30 days, the prize may be forfeited.
+**Timeline.** I aim to have the website live by January 31, 2027. That depends on the winner sending their logo, brand details, any existing copy and photos, and their feedback promptly. If the prize passes to a runner-up, the timeline moves back by the same amount. If the winner doesn't respond to project emails for 30 days, the prize may be forfeited.
 
 The prize can't be exchanged for cash or transferred to another person or business. I may substitute features of equal or greater value if something listed isn't available.
 
@@ -84,4 +84,4 @@ She2She Media isn't responsible for entries that are lost, late, incomplete or n
 
 ## 13. Winner's name
 
-To find out the winner's business name, email [anita@she2shemedia.com](mailto:anita@she2shemedia.com) with "Giveaway winner" in the subject line after December 15, 2026.
+To find out the winner's business name, email [anita@she2shemedia.com](mailto:anita@she2shemedia.com) with "Giveaway winner" in the subject line after December 22, 2026.

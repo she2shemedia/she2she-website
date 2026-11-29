@@ -4,7 +4,10 @@
 // The choice is remembered for 12 months, and the "Cookie settings" link in the footer reopens the pop-up.
 // While the pop-up is open, the free audit popup waits (see AuditPopup.astro).
 // GA_ID is the measurement ID for the she2shemedia.com property in Google Analytics. Set it to '' to switch everything off.
+// PIXEL_ID is the Meta Pixel ("Anita Marie - Pixel" in Events Manager). It loads only after "Accept", same as GA,
+// and lets Meta Ads see page views and form entries from ad visitors. Set it to '' to switch it off.
 const GA_ID = 'G-GYKX1HG133';
+const PIXEL_ID = '867100751847360';
 ---
 {GA_ID && (
   <>
@@ -16,8 +19,8 @@ const GA_ID = 'G-GYKX1HG133';
         <img class="cc-cookie" src="/images/cookie-duo-watercolor.webp" alt="" width="560" height="373" loading="lazy" decoding="async" />
         <div class="cc-body">
         <p id="cc-text">
-          May I use Google Analytics cookies to see how visitors find and use this site? It helps me make it more useful.
-          No ads, nothing sold, and the site works just the same either way.
+          May I use cookies from Google Analytics and Meta to see how visitors find and use this site, and whether my ads are working?
+          Nothing is sold, and the site works just the same either way.
         </p>
         <div class="cc-actions">
           <button type="button" class="btn cc-yes" data-cc="granted">Accept</button>
@@ -28,7 +31,7 @@ const GA_ID = 'G-GYKX1HG133';
       </div>
     </div>
 
-    <script is:inline define:vars={{ GA_ID }}>
+    <script is:inline define:vars={{ GA_ID, PIXEL_ID }}>
       (function () {
         var KEY = 's2s-consent';
         var KEEP_DAYS = 365;
@@ -41,8 +44,27 @@ const GA_ID = 'G-GYKX1HG133';
         window.dataLayer = window.dataLayer || [];
         window.gtag = function () { window.dataLayer.push(arguments); };
 
-        // Lets other scripts on the site record an event. Does nothing unless GA has loaded.
-        window.s2sTrack = function (name, params) { if (loaded) window.gtag('event', name, params || {}); };
+        // Lets other scripts on the site record an event. Does nothing unless the visitor accepted cookies.
+        // Form entries ('generate_lead') are also sent to Meta as a Lead, so ads can be judged on real entries.
+        window.s2sTrack = function (name, params) {
+          if (!loaded) return;
+          window.gtag('event', name, params || {});
+          if (window.fbq && name === 'generate_lead') window.fbq('track', 'Lead', { content_name: (params && params.form) || 'form' });
+          if (window.fbq && name === 'book_consultation') window.fbq('track', 'Schedule');
+        };
+
+        function loadPixel() {
+          if (!PIXEL_ID || window.fbq) return;
+          var n = window.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+          if (!window._fbq) window._fbq = n;
+          n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://connect.facebook.net/en_US/fbevents.js';
+          document.head.appendChild(s);
+          window.fbq('init', PIXEL_ID);
+          window.fbq('track', 'PageView');
+        }
 
         function read() {
           try {
@@ -66,14 +88,15 @@ const GA_ID = 'G-GYKX1HG133';
           s.async = true;
           s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
           document.head.appendChild(s);
+          loadPixel();
         }
 
-        // Removes GA cookies if someone changes their mind after accepting.
+        // Removes GA and Meta cookies if someone changes their mind after accepting.
         function clearGA() {
           var host = location.hostname.replace(/^www\./, '');
           document.cookie.split(';').forEach(function (c) {
             var name = c.split('=')[0].trim();
-            if (name.indexOf('_ga') !== 0) return;
+            if (name.indexOf('_ga') !== 0 && name !== '_fbp' && name !== '_fbc') return;
             ['', '; domain=' + host, '; domain=.' + host].forEach(function (d) {
               document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
             });

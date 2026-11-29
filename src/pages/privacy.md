@@ -5,15 +5,15 @@ description: What information She2She Media collects, why, which services handle
 heading: Privacy Policy
 ---
 
-**Last updated: November 6, 2026**
+**Last updated: November 29, 2026**
 
 She2She Media, LLC is a one-person business run by me, Anita. This policy explains, in plain language, what information this website (www.she2shemedia.com) collects, what I do with it, and which outside services are involved. If anything here is unclear, email me at [anita@she2shemedia.com](mailto:anita@she2shemedia.com).
 
 ## 1. The short version
 
 - I only collect what you choose to send me, plus visitor statistics.
-- I don't sell, rent or trade your information, and I don't use advertising trackers.
-- Google Analytics cookies are only set if you click "Accept" on the cookie banner. If you click "No thanks", Google Analytics never loads. You can change your mind any time with the "Cookie settings" link at the bottom of every page.
+- I don't sell, rent or trade your information.
+- Google Analytics and Meta Pixel cookies are only set if you click "Accept" on the cookie banner. If you click "No thanks", neither one loads. You can change your mind any time with the "Cookie settings" link at the bottom of every page.
 - The only other cookies come from the Calendly booking calendar, and only on the booking page.
 - You can ask me to show you, correct or delete what I hold about you at any time.
 
@@ -33,6 +33,8 @@ She2She Media, LLC is a one-person business run by me, Anita. This policy explai
 
 **Google Analytics, only if you accept.** If you click "Accept" on the cookie banner, I also use Google Analytics to understand how visitors use the site: which pages they view, how they found the site (for example a search, a social media post or an email link), roughly where they are, what device they use, whether they've visited before, and whether they send the audit or contact form or book a call. Google Analytics doesn't tell me who you are, and it doesn't store your IP address. I've switched off Google's advertising features and Google signals, so this information isn't used for ads or linked to your Google account. I keep these statistics for 14 months.
 
+**Meta Pixel, only if you accept.** I sometimes run ads on Facebook and Instagram. If you click "Accept", the Meta Pixel tells Meta that a page loaded and whether you sent a form or booked a call, so I can see whether an ad is worth paying for. It doesn't send me your name or what you typed into a form. Meta may use this information under its own [privacy policy](https://www.facebook.com/privacy/policy/), including to show you ads.
+
 ## 3. The services that handle your information
 
 I use a small number of trusted services to run the business. Each one only receives what it needs to do its job:
@@ -40,7 +42,8 @@ I use a small number of trusted services to run the business. Each one only rece
 - **Cloudflare** hosts this website and provides the anonymous visitor statistics. Like any web host, it processes technical information such as IP addresses to deliver the site and keep it secure.
 - **Web3Forms** delivers messages from the contact and audit forms to my inbox.
 - **Zoho** handles my email (Zoho Mail), my mailing list (Zoho Campaigns) and client invoices. If you pay an invoice by card, the payment is processed by Zoho's payment partner; I never see or store your full card details.
-- **Google** (Google Analytics) provides visitor statistics, only if you've accepted analytics cookies. Google may process this information in the United States.
+- **Google** (Google Analytics) provides visitor statistics, only if you've accepted cookies. Google may process this information in the United States.
+- **Meta** (Meta Pixel) measures whether my Facebook and Instagram ads work, only if you've accepted cookies.
 - **Calendly** runs the booking calendar, and **Zoom** hosts the consultation calls.
 - **WhatsApp** (Meta) handles any conversation you start there.
 
@@ -51,6 +54,8 @@ I don't share your information with anyone else unless the law requires it.
 There's no advertising or cross-site tracking on this website.
 
 **Google Analytics** sets cookies (named `_ga` and `_ga_` followed by a code) only after you click "Accept" on the cookie banner. They let Google Analytics recognize a returning visit and last up to 2 years. If you click "No thanks", Google Analytics doesn't load and no Google cookies are set. Your choice is remembered for 12 months, and you can change it any time with the "Cookie settings" link at the bottom of every page. Withdrawing consent removes the Google Analytics cookies from your browser.
+
+**Meta Pixel** sets cookies (named `_fbp`, and `_fbc` if you arrived from a Facebook or Instagram ad) only after you click "Accept". They last up to 90 days. Withdrawing consent removes them too.
 
 **Calendly** sets cookies when its booking calendar loads on the [booking page](/book-online/). Visitors from regions that require consent, including the UK and EU, are asked before those cookies are set.
 
@@ -71,7 +76,7 @@ Wherever you live, you can ask me to:
 - Delete your information
 - Stop sending you marketing emails (the unsubscribe link works too)
 
-If you're in the UK or EU, you also have the right to object to or restrict how your information is used, and to complain to your local data protection authority. I rely on your consent for the mailing list and Google Analytics, and on our need to communicate for everything else you've asked me to do, like replying to a message or running an audit.
+If you're in the UK or EU, you also have the right to object to or restrict how your information is used, and to complain to your local data protection authority. I rely on your consent for the mailing list, Google Analytics and the Meta Pixel, and on our need to communicate for everything else you've asked me to do, like replying to a message or running an audit.
 
 To make any of these requests, email [anita@she2shemedia.com](mailto:anita@she2shemedia.com). I'll respond within 30 days.
 
