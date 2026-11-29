@@ -75,4 +75,4 @@ Being clear about the next step is a kindness to the person reading. It saves he
 
 None of these fixes call for a new website. A sharper first sentence, a clearer picture of who you help, and a booking button people can actually find will often do more than a redesign.
 
-If you recognize your site in any of these, [book a free consultation](/book-online/) and we'll look at what your coaching website needs to start bringing in the right calls.
+If you recognize your site in any of these, [book a free consultation](/book-online/) and we'll look at what your coaching website needs to start bringing in the right calls. Prefer to start without a call? [Request a free website audit](/free-audit/) and I'll email you a plain-language review with your top three fixes.

@@ -66,4 +66,4 @@ When people understand the process, booking stops feeling like a leap. I wrote m
 
 You don't need to tear your site down and start over. In most cases, the fix is tightening what's already there: a clearer first sentence, more specific service descriptions, a testimonial in the right spot, and one obvious next step.
 
-If you'd like a second pair of eyes on where your site is losing people, [book a free consultation](/book-online/) and we'll look at it together.
+If you'd like a second pair of eyes on where your site is losing people, [book a free consultation](/book-online/) and we'll look at it together. Prefer to start without a call? [Request a free website audit](/free-audit/) and I'll email you a plain-language review with your top three fixes.
