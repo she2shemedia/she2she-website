@@ -18,6 +18,16 @@ All pricing is provided in advance and agreed upon before work begins.
 - Late payments may delay project timelines.
 - All fees are non-refundable once work has commenced, unless otherwise stated in writing.
 
+**Monthly plans.** Website care and social media plans are billed in advance at the start of each month and run month to month. You can cancel at any time; your plan continues to the end of the month already paid for, and no further payments are taken.
+
+**Pay-As-You-Grow Plan.** A Pay-As-You-Grow website is a website purchased in 12 monthly payments, not a subscription, and it can't be cancelled like a monthly plan.
+
+- Your domain is registered in your name and is yours from day one.
+- The website and its code are handed over to your own accounts after the final payment.
+- You can pay off the remaining balance early at any time, and the website is handed over once it's paid.
+- If a payment is missed, the website may be taken offline 14 days after the due date until the account is brought up to date.
+- If payments stop for good, payments already made are non-refundable, and the website and its code remain with She2She Media until the balance is paid in full.
+
 ## 3. Client Responsibilities
 
 Clients agree to:
