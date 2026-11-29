@@ -61,4 +61,4 @@ Either party may terminate services in writing. Fees for work completed up to th
 
 ## 9. Governing Law
 
-These Terms and Conditions are governed by the laws of the State of Georgia, United States, unless otherwise required by applicable law.
+These Terms and Conditions are governed by the laws of the State of North Carolina, United States, unless otherwise required by applicable law.
