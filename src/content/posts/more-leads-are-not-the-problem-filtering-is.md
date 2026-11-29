@@ -1,6 +1,7 @@
 ---
 title: "How Your Website Can Filter Leads Before They Reach You"
 date: 2026-02-24
+updated: 2026-11-28
 author: Anita Marie
 description: "When inquiries feel inconsistent, a website that sets clear expectations brings in better-fit clients and steadier growth."
 image: /images/blog/more-leads-are-not-the-problem-filtering-is.jpg

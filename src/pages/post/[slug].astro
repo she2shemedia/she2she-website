@@ -10,8 +10,26 @@ export function getStaticPaths() {
 const { post } = Astro.props;
 const { frontmatter: fm, Content } = post;
 const others = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
+
+// Tells Google this page is an article by Anita, published (and, if set, updated) on these dates.
+// Add `updated: YYYY-MM-DD` to a post's front matter after a significant revision.
+const site = 'https://www.she2shemedia.com';
+const pageUrl = `${site}/post/${post.slug}/`;
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: fm.title,
+  description: fm.description,
+  image: new URL(fm.image, site).href,
+  datePublished: new Date(fm.date).toISOString(),
+  dateModified: new Date(fm.updated ?? fm.date).toISOString(),
+  author: { '@type': 'Person', name: fm.author ?? 'Anita Marie', jobTitle: 'Founder', url: `${site}/about/` },
+  publisher: { '@type': 'Organization', name: 'She2She Media', url: `${site}/`, logo: { '@type': 'ImageObject', url: `${site}/images/she2she-wordmark.png` } },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+};
 ---
 <Base title={`${fm.title} | She2She Media`} description={fm.description} image={fm.image} type="article">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(article)} />
   <article class="section">
     <div class="container narrow">
       <a href="/blog/" class="back">All posts</a>
