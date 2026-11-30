@@ -220,21 +220,25 @@ const wixBuilds = [
     <div class="container">
       <h2>Branding and add-ons</h2>
       <div class="card addon">
-        <div>
+        <div class="addon-head">
           <h3>Branding</h3>
+          <p class="price">$750</p>
+        </div>
+        <div>
           <p>A new color palette, font pairing and a brand style guide that shows how to use them, so your website, social media and everything else look like they came from the same business. Works on its own or alongside a website build.</p>
         </div>
-        <p class="price">$750</p>
       </div>
       <div class="card addon" id="ai-photoshoot">
-        <div>
+        <div class="addon-head">
           <h3>AI photoshoot</h3>
+          <p class="price">$250</p>
+        </div>
+        <div>
           <p>From a current photo of you, a consistent set of professional images for your site that still look like you. Real photos are always best; this is for when you don't have any you love.</p>
         </div>
-        <p class="price">$250</p>
       </div>
-      <div class="card dt-card" id="doubletakes">
-        <div class="dt-head">
+      <div class="card addon" id="doubletakes">
+        <div class="addon-head">
           <h3>DoubleTakes</h3>
           <p class="price">$400<small>/month</small></p>
         </div>
@@ -329,23 +333,17 @@ const wixBuilds = [
   @media (max-width: 860px) { .ways { grid-template-columns: 1fr; } }
   .fine { font-size: 14px; color: var(--muted); margin-top: 20px; }
   .monthly { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 24px; }
-  .addon { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-top: 24px; }
-  .addon p:not(.price) { margin: 0; color: var(--muted); max-width: 640px; }
-  .addon .price { margin: 0; flex: none; }
+  .addon { margin-top: 24px; }
+  .addon-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .addon-head h3, .addon-head .price { margin: 0 0 .5em; }
+  .addon p:not(.price) { color: var(--muted); max-width: 760px; margin: 0; }
   .addon p a { color: var(--magenta-dark); font-weight: 600; }
-  .dt-card { margin-top: 24px; }
-  .dt-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  .dt-head h3, .dt-head .price { margin: 0 0 .5em; }
-  .dt-card p:not(.price) { color: var(--muted); max-width: 760px; margin: 0; }
-  .dt-card p a { color: var(--magenta-dark); font-weight: 600; }
-  .dt-card p.addon-note { margin-top: .8em; font-size: 14px; }
+  .addon p.addon-note { margin-top: .8em; font-size: 14px; }
   .dt-examples { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 24px; }
   .dt { position: relative; margin: 0; border-radius: 14px; overflow: hidden; background: var(--cream); aspect-ratio: 4 / 5; }
   .dt video { display: block; width: 100%; height: 100%; object-fit: cover; }
   .dt-sound { position: absolute; right: 8px; bottom: 8px; border: 0; border-radius: 999px; padding: 5px 11px; font: 600 12px/1 Poppins, sans-serif; background: rgba(0,0,0,.6); color: #fff; cursor: pointer; }
   .dt-sound[aria-pressed="true"] { background: var(--magenta); }
   @media (max-width: 560px) { .dt-examples { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; } .dt { scroll-snap-align: start; } }
-  .addon p.addon-note { margin-top: .8em; font-size: 14px; }
-  @media (max-width: 860px) { .addon { flex-direction: column; align-items: flex-start; gap: 12px; } }
   @media (max-width: 860px) { .tiers, .monthly, .offers { grid-template-columns: 1fr; } .special { padding: 28px 22px; } .tier.featured { margin-top: 12px; } }
 </style>
