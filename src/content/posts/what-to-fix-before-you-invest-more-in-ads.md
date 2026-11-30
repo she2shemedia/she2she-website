@@ -38,7 +38,7 @@ Clarity, on the other hand, requires more nuanced evaluation. It involves asking
 
 If your homepage uses abstract language that sounds thoughtful but does not clearly name the outcome you deliver, visitors will not feel grounded enough to take the next step. If your services are described in a way that feels broad or layered without a clear hierarchy, people may struggle to understand where to begin. If the discovery call is mentioned once at the bottom of the page without clear reinforcement, it may not feel like a natural progression.
 
-These are structural issues, not traffic issues.
+These are structural issues, not traffic issues. [Why Your Website Isn't Converting](/post/why-your-website-isn-t-converting/) walks through five of the most common ones.
 
 ### Three Areas to Evaluate Before Running Ads
 
