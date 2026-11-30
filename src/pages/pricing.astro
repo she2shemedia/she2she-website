@@ -9,6 +9,12 @@ const codeBuilds = [
   { name: 'Premium', pages: '8 pages · about 5–8 weeks', price: '$2,800', monthly: '$250', total: '$3,000', items: ['Everything in Standard', 'Blog setup', 'Email signup integration', 'Advanced SEO', '30 days of priority support', '3 months of DoubleTakes after launch (12 Reels)'] },
 ];
 
+const doubleTakes = [
+  { file: 'penguin', label: 'DoubleTake example: a penguin slides out of a snowy post and into the next one' },
+  { file: 'turkey', label: 'DoubleTake example: a turkey crosses from one autumn post into the next' },
+  { file: 'polar-bear', label: 'DoubleTake example: Santa Bear on a rooftop, between two winter posts' },
+];
+
 const wixBuilds = [
   { name: 'Starter', pages: '3 pages · about 2–3 weeks', price: '$1,600', items: ['Design in your brand', 'Mobile-first build', 'Contact form or booking link', 'Basic SEO', 'Recorded walkthrough of how to edit your site', '14 days of post-launch fixes'] },
   { name: 'Standard', pages: '5 pages · about 3–5 weeks', price: '$2,150', items: ['Everything in Starter', 'Lead capture', 'Page plan and copy editing', '30 days of post-launch fixes'], featured: true },
@@ -232,6 +238,14 @@ const wixBuilds = [
           <h3>DoubleTakes</h3>
           <p>Reels where your subject breaks out of one post and into the next, the kind people stop scrolling for and watch twice. Four custom DoubleTakes a month, one a week, made for your business, on their own or alongside a social media plan. Already on social media with me? The <a href="#monthly">$700 plan</a> includes 4 custom DoubleTakes.</p>
           <p class="addon-note">Premium code builds include DoubleTakes for the first 3 months after launch: each month, 1 custom and 3 ready-made (one of my existing scenes with your handle and caption).</p>
+          <div class="dt-examples">
+            {doubleTakes.map((v) => (
+              <figure class="dt">
+                <video src={`/videos/doubletakes/${v.file}.mp4`} poster={`/videos/doubletakes/${v.file}.jpg`} muted loop playsinline preload="none" aria-label={v.label}></video>
+                <button type="button" class="dt-sound" aria-pressed="false">Sound on</button>
+              </figure>
+            ))}
+          </div>
         </div>
         <p class="price">$400<small>/month</small></p>
       </div>
@@ -240,6 +254,29 @@ const wixBuilds = [
 
   <CtaBand heading="Not sure which package fits?" body="We'll work it out on the call." />
 </Base>
+
+<script>
+  const vids = document.querySelectorAll<HTMLVideoElement>('.dt video');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting) { v.play().catch(() => {}); } else { v.pause(); }
+      });
+    }, { threshold: 0.4 });
+    vids.forEach((v) => io.observe(v));
+  }
+  document.querySelectorAll<HTMLButtonElement>('.dt-sound').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const v = btn.previousElementSibling as HTMLVideoElement;
+      const turningOn = v.muted;
+      vids.forEach((o) => { o.muted = true; });
+      document.querySelectorAll('.dt-sound').forEach((b) => { b.setAttribute('aria-pressed', 'false'); b.textContent = 'Sound on'; });
+      if (turningOn) { v.muted = false; v.play().catch(() => {}); btn.setAttribute('aria-pressed', 'true'); btn.textContent = 'Sound off'; }
+    });
+  });
+</script>
 
 <style>
   .intro { padding-bottom: 32px; }
@@ -294,6 +331,12 @@ const wixBuilds = [
   .addon p:not(.price) { margin: 0; color: var(--muted); max-width: 640px; }
   .addon .price { margin: 0; flex: none; }
   .addon p a { color: var(--magenta-dark); font-weight: 600; }
+  .dt-examples { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }
+  .dt { position: relative; margin: 0; border-radius: 14px; overflow: hidden; background: var(--cream); aspect-ratio: 4 / 5; }
+  .dt video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .dt-sound { position: absolute; right: 8px; bottom: 8px; border: 0; border-radius: 999px; padding: 5px 11px; font: 600 12px/1 Poppins, sans-serif; background: rgba(0,0,0,.6); color: #fff; cursor: pointer; }
+  .dt-sound[aria-pressed="true"] { background: var(--magenta); }
+  @media (max-width: 560px) { .dt-examples { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; } .dt { scroll-snap-align: start; } }
   .addon p.addon-note { margin-top: .8em; font-size: 14px; }
   @media (max-width: 860px) { .addon { flex-direction: column; align-items: flex-start; gap: 12px; } }
   @media (max-width: 860px) { .tiers, .monthly, .offers { grid-template-columns: 1fr; } .special { padding: 28px 22px; } .tier.featured { margin-top: 12px; } }
