@@ -6,7 +6,7 @@ import { spotsTotal, spotsLeft } from '../special';
 const codeBuilds = [
   { name: 'Starter', pages: '3 pages · about 2–3 weeks', price: '$1,300', monthly: '$125', total: '$1,500', items: ['Design in your brand', 'Mobile-first build', 'Contact form or booking link', 'Basic SEO', '14 days of post-launch fixes'] },
   { name: 'Standard', pages: '5 pages · about 3–5 weeks', price: '$1,750', monthly: '$150', total: '$1,800', items: ['Everything in Starter', 'Lead capture', 'Page plan and copy editing', '30 days of post-launch fixes'], featured: true },
-  { name: 'Premium', pages: '8 pages · about 5–8 weeks', price: '$2,800', monthly: '$250', total: '$3,000', items: ['Everything in Standard', 'Blog setup', 'Email signup integration', 'Advanced SEO', '30 days of priority support'] },
+  { name: 'Premium', pages: '8 pages · about 5–8 weeks', price: '$2,800', monthly: '$250', total: '$3,000', items: ['Everything in Standard', 'Blog setup', 'Email signup integration', 'Advanced SEO', '30 days of priority support', '3 months of DoubleTakes after launch (12 Reels)'] },
 ];
 
 const wixBuilds = [
@@ -216,6 +216,14 @@ const wixBuilds = [
         </div>
         <p class="price">$250</p>
       </div>
+      <div class="card addon" id="doubletakes">
+        <div>
+          <h3>DoubleTakes</h3>
+          <p>Reels where your subject breaks out of one post and into the next, the kind people stop scrolling for and watch twice. Four custom DoubleTakes a month, one a week, made for your business. Works with or without a social media plan.</p>
+          <p class="addon-note">Premium code builds include DoubleTakes for the first 3 months after launch: each month, 1 custom and 3 ready-made (one of my existing scenes with your handle and caption).</p>
+        </div>
+        <p class="price">$400<small>/month</small></p>
+      </div>
     </div>
   </section>
 
@@ -274,6 +282,7 @@ const wixBuilds = [
   .addon { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-top: 24px; }
   .addon p:not(.price) { margin: 0; color: var(--muted); max-width: 640px; }
   .addon .price { margin: 0; flex: none; }
+  .addon p.addon-note { margin-top: .8em; font-size: 14px; }
   @media (max-width: 860px) { .addon { flex-direction: column; align-items: flex-start; gap: 12px; } }
   @media (max-width: 860px) { .tiers, .monthly, .offers { grid-template-columns: 1fr; } .special { padding: 28px 22px; } .tier.featured { margin-top: 12px; } }
 </style>
