@@ -22,6 +22,10 @@ const CLOSES_ISO = giveawayClosesIso;
         <p class="sub">Win a 3-page website. Free, and actually free.</p>
         <span class="rule" aria-hidden="true"></span>
         <p class="lead">One women-owned business wins a brand new 3-page website, designed and built by me. No monthly fee, no contract, no catch in the fine print. When it's done, it's yours.</p>
+        <div class="jump" id="give-jump">
+          <a href="#enter" class="btn">Enter the giveaway</a>
+          <p>Takes about a minute. Entries close {CLOSES_TEXT}.</p>
+        </div>
         <p class="aside">Yes, I just wrote a whole <a href="/post/what-a-free-website-really-costs-you/">blog post</a> about "free" websites. This is the kind without the subscription.</p>
 
         <div class="block">
@@ -59,7 +63,7 @@ const CLOSES_ISO = giveawayClosesIso;
         </div>
       </div>
 
-      <div class="panel">
+      <div class="panel" id="enter">
         <form id="give-form" class="form" action="https://api.web3forms.com/submit" method="POST" novalidate>
           <input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
           <input type="hidden" name="subject" value="Giveaway entry" />
@@ -117,7 +121,7 @@ const CLOSES_ISO = giveawayClosesIso;
       var sent = document.getElementById('give-sent');
       var closed = document.getElementById('give-closed');
       if (!form) return;
-      if (Date.now() >= Date.parse(closesAt)) { form.hidden = true; closed.hidden = false; return; }
+      if (Date.now() >= Date.parse(closesAt)) { form.hidden = true; closed.hidden = false; var j = document.getElementById('give-jump'); if (j) j.hidden = true; return; }
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         err.hidden = true;
@@ -156,6 +160,9 @@ const CLOSES_ISO = giveawayClosesIso;
   .sub { font: 400 clamp(1.4rem, 2.6vw, 1.85rem)/1.25 var(--serif); color: var(--magenta-dark); margin: 16px 0 0; }
   .rule { display: block; width: 56px; height: 4px; border-radius: 2px; background: var(--magenta); margin: 24px 0; }
   .lead { margin-bottom: 0; }
+  /* Phones only: a button near the top that jumps down to the form, which sits below all the details there */
+  .jump { display: none; }
+  .jump[hidden] { display: none !important; }
   .aside { font-size: 15px; color: var(--muted); margin: 16px 0 0; }
   .block { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 24px; }
   .label { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--magenta-dark); margin: 0 0 12px; }
@@ -191,5 +198,8 @@ const CLOSES_ISO = giveawayClosesIso;
     .give { grid-template-columns: 1fr; gap: 40px; }
     .panel { position: static; padding: 24px 20px; }
     .row { grid-template-columns: 1fr; gap: 0; }
+    .jump { display: block; margin-top: 24px; }
+    .jump .btn { width: 100%; text-align: center; }
+    .jump p { font-size: 14px; color: var(--muted); margin: 10px 0 0; text-align: center; }
   }
 </style>

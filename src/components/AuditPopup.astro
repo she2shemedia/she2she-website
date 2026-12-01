@@ -1,6 +1,6 @@
 ---
 // Free website audit popup. Appears once after a short delay, then stays away for 30 days
-// after it's closed. Never shows on the audit page itself or the booking page.
+// after it's closed. Never shows on the audit page itself, the booking page or the giveaway pages.
 // While it's waiting or open, the chat widget holds its greeting until the popup is closed.
 ---
 <div class="ap" id="audit-pop" hidden>
@@ -34,7 +34,7 @@
     function store(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
     function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
     var last = read();
-    var skip = path.indexOf('/free-audit') === 0 || path.indexOf('/book-online') === 0 ||
+    var skip = path.indexOf('/free-audit') === 0 || path.indexOf('/book-online') === 0 || path.indexOf('/giveaway') === 0 ||
       last === 'done' || (last && Date.now() - Number(last) < QUIET_DAYS * 864e5);
 
     // Lets the chat widget know whether to wait for this popup.
