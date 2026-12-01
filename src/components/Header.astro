@@ -38,6 +38,27 @@ const isCurrent = (href: string) => path === (href.replace(/\/$/, '') || '/') ||
         <summary aria-label="Menu"><span></span><span></span><span></span></summary>
         <div class="links mobile">
           {links.map((l) => <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a>)}
+          <div class="menu-social">
+            <p>Follow along on</p>
+            <div class="icons">
+              <a href="https://www.linkedin.com/company/she2shemedia" target="_blank" rel="noopener noreferrer" aria-label="She2She Media on LinkedIn (opens in a new tab)">
+                <img class="off" src="/images/social/linkedin.png" alt="" width="40" height="40" loading="lazy" />
+                <img class="on" src="/images/social/linkedin-hover.png" alt="" width="40" height="40" loading="lazy" />
+              </a>
+              <a href="https://instagram.com/she2shemedia" target="_blank" rel="noopener noreferrer" aria-label="She2She Media on Instagram (opens in a new tab)">
+                <img class="off" src="/images/social/instagram.png" alt="" width="40" height="40" loading="lazy" />
+                <img class="on" src="/images/social/instagram-hover.png" alt="" width="40" height="40" loading="lazy" />
+              </a>
+              <a href="https://facebook.com/she2shemedia" target="_blank" rel="noopener noreferrer" aria-label="She2She Media on Facebook (opens in a new tab)">
+                <img class="off" src="/images/social/facebook.png" alt="" width="40" height="40" loading="lazy" />
+                <img class="on" src="/images/social/facebook-hover.png" alt="" width="40" height="40" loading="lazy" />
+              </a>
+              <a href="https://wa.me/16784359858" target="_blank" rel="noopener noreferrer" aria-label="She2She Media on WhatsApp (opens in a new tab)">
+                <img class="off" src="/images/social/whatsapp.png" alt="" width="40" height="40" loading="lazy" />
+                <img class="on" src="/images/social/whatsapp-hover.png" alt="" width="40" height="40" loading="lazy" />
+              </a>
+            </div>
+          </div>
         </div>
       </details>
       <a href="/book-online/" class="btn cta"><span class="long">Book a free consultation</span><span class="short">Book a call</span></a>
@@ -81,6 +102,15 @@ const isCurrent = (href: string) => path === (href.replace(/\/$/, '') || '/') ||
     .menu[open] summary span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
     .menu[open] .links { display: flex; flex-direction: column; gap: 0; position: absolute; left: 0; right: 0; top: var(--header-h); background: #fff; border-bottom: 1px solid var(--line); padding: 8px 24px 16px; box-shadow: 0 12px 24px rgba(0,0,0,.06); }
     .menu[open] .links a { padding: 12px 0; font-size: 17px; border-bottom: 1px solid var(--line); text-align: right; }
+    /* Social icons at the bottom of the open menu, the same ones as in the footer */
+    .menu-social { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; padding-top: 18px; }
+    .menu-social p { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--magenta-dark); }
+    .menu-social .icons { display: flex; gap: 8px; }
+    .menu[open] .menu-social .icons a { position: relative; display: block; width: 40px; height: 40px; padding: 0; border: 0; }
+    .menu-social img { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .25s ease; }
+    .menu-social .on { opacity: 0; }
+    .menu-social a:hover .on, .menu-social a:focus-visible .on { opacity: 1; }
+    .menu-social a:hover .off, .menu-social a:focus-visible .off { opacity: 0; }
     .cta { padding: 11px 16px; font-size: 14px; }
     /* Phones and tablets: Book a call first, menu button at the far right (its lines line up with the page edge) */
     .cta { order: 1; }
