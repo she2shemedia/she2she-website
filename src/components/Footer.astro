@@ -94,4 +94,6 @@ const year = new Date().getFullYear();
   .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-top: 32px; padding-bottom: 24px; margin-top: 40px; border-top: 1px solid #3a3337; color: #cfc6cb; font-size: 14px; }
   .legal nav { flex-direction: row; flex-wrap: wrap; gap: 8px 20px; }
   @media (max-width: 760px) { .grid { grid-template-columns: 1fr 1fr; } .about { grid-column: 1 / -1; } }
+  /* Phones: smaller icons so all four sit on one line in the narrow Contact column */
+  @media (max-width: 760px) { .social { gap: 6px; flex-wrap: nowrap; } .social a { width: 34px; height: 34px; border-radius: 9px; } }
 </style>
