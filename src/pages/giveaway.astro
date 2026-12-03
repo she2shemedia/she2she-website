@@ -38,11 +38,12 @@ const CLOSES_ISO = giveawayClosesIso;
             <li>2 rounds of revisions, then a free handover to your own accounts</li>
             <li>Every file is yours once it's finished.</li>
           </ul>
-          <p class="small">Usually $1,300. Your brand (colors, fonts, logo) needs to be ready to go, and the domain name is yours to buy.</p>
+          <p class="small">Usually $1,300, or $297 on my current special.</p>
         </div>
 
         <div class="block">
           <h2 class="label">The fine print</h2>
+          <p>Your brand (colors, fonts and logo) needs to be decided already, and the domain name is yours to buy, so it's in your name from day one.</p>
           <p>There's no money involved, but there is one trade: once your site is live, I ask for a short testimonial and permission to feature it on my Work page and socials. After handover, updates are up to you. My website care plan is there if you want me to keep looking after it, or you can hand your files to anyone you like.</p>
         </div>
 
@@ -92,7 +93,11 @@ const CLOSES_ISO = giveawayClosesIso;
           </div>
           <label class="opt-in">
             <input type="checkbox" name="confirm" value="Yes" required />
-            <span>My business is women-owned, I'm 18 or over and live in the US, and I agree to the <a href="/giveaway-rules/" target="_blank" rel="noopener">giveaway rules</a>. I understand entering adds me to the She2She email list, and I can unsubscribe any time.</span>
+            <span>My business is women-owned, I'm 18 or over and live in the US, and I agree to the <a href="/giveaway-rules/" target="_blank" rel="noopener">giveaway rules</a>.</span>
+          </label>
+          <label class="opt-in">
+            <input type="checkbox" name="email_list" value="Yes" />
+            <span>Optional: add me to the She2She email list for website tips and offers. Unsubscribe any time.</span>
           </label>
 
           <p class="error" id="give-error" role="alert" hidden></p>
@@ -127,7 +132,7 @@ const CLOSES_ISO = giveawayClosesIso;
         err.hidden = true;
         if (Date.now() >= Date.parse(closesAt)) { form.hidden = true; closed.hidden = false; return; }
         if (!form.checkValidity()) {
-          err.textContent = 'Please add your name, email and business name, and tick the box to confirm.';
+          err.textContent = 'Please add your name, email and business name, and tick the first box to confirm.';
           err.hidden = false;
           var bad = form.querySelector(':invalid');
           if (bad) bad.focus();
@@ -136,6 +141,7 @@ const CLOSES_ISO = giveawayClosesIso;
         var data = new FormData(form);
         if (data.get('botcheck')) return;
         if (!data.get('website')) data.set('website', 'No website yet');
+        if (!data.get('email_list')) data.set('email_list', 'No');
         var btn = form.querySelector('button[type="submit"]');
         btn.disabled = true; btn.textContent = 'Sending...';
         fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: data })

@@ -30,7 +30,7 @@ If the form doesn't work for you, you can enter by emailing the same details to 
 
 Limit one entry per person and one per business. Extra entries are removed before the draw. Entries made with fake details or automated tools are disqualified.
 
-Entering adds you to the She2She Media email list. You can unsubscribe at any time, and unsubscribing doesn't affect your entry.
+Joining the She2She Media email list is optional and has no effect on your entry or your chances of winning. If you choose to join, you can unsubscribe at any time.
 
 ## 5. Choosing the winner
 
