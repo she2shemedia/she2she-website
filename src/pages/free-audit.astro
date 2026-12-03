@@ -4,12 +4,16 @@ import Base from '../layouts/Base.astro';
 const WEB3FORMS_KEY = '2ac767b0-0741-420d-bfe1-79cc7353daab';
 // How soon the audit arrives. Change this one line if the turnaround changes.
 const TURNAROUND = 'within 5 business days';
+// Price of the full written audit report. Change this one line if the price changes.
+const FULL_PRICE = '$150';
+const SAMPLE_PDF = '/downloads/she2she-sample-website-audit.pdf';
 
 // Short questions, also given to Google as FAQ schema so search and AI tools can quote them.
 const auditFaqs = [
   { q: 'Is the website audit really free?', a: "Yes. There's no cost, no call required and no sales emails afterwards." },
   { q: 'How long does it take?', a: `You'll get your review by email ${TURNAROUND}.` },
   { q: 'Who is it for?', a: 'Small business owners, especially women-owned businesses, who want to know what to fix first on their website.' },
+  { q: "What's the difference between the free audit and the full report?", a: `The free audit is a short email with your top 3 fixes. The full report is a detailed written audit of your whole site and how it shows up on Google, with every finding ranked and explained, plus an action plan. It costs ${FULL_PRICE}.` },
 ];
 const schema = {
   '@context': 'https://schema.org',
@@ -46,6 +50,14 @@ const schema = {
           <p>An email {TURNAROUND} with what's working, what isn't, and your top 3 fixes in order of impact. Many of them you'll be able to make yourself.</p>
         </div>
 
+        <div class="block full">
+          <h2 class="label">Want the whole picture? Full report, {FULL_PRICE}</h2>
+          <p>The full report is a detailed written audit of your whole site, usually 10 to 12 pages. Every page and link is checked by hand, along with how your site shows up on Google. Each finding is ranked by priority and explained in plain English, and an action plan sorts the fixes into quick wins, afternoon jobs and bigger projects.</p>
+          <p>Here's a sample, made for a fictional author, so you can see exactly what you'd get.</p>
+          <a href={SAMPLE_PDF} class="btn ghost sample" target="_blank" rel="noopener" data-track="sample_audit_download">See a sample report (PDF)</a>
+          <p class="note">To order one, choose the full report on the form. I'll email you an invoice for {FULL_PRICE}, and once it's paid I'll get started.</p>
+        </div>
+
         <div class="block">
           <h2 class="label">The fine print</h2>
           <p>There isn't much. It's free, there's no call required, and no sales sequence afterwards. If you'd like help with the fixes, you know where I am.</p>
@@ -78,6 +90,11 @@ const schema = {
             <label for="a-site">Your website address</label>
             <input id="a-site" name="website" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" required />
           </div>
+          <fieldset class="choice">
+            <legend>Which would you like?</legend>
+            <label class="pick"><input type="radio" name="audit_type" value="Free audit (top 3 fixes)" checked /> <span><strong>Free audit</strong>: your top 3 fixes by email</span></label>
+            <label class="pick"><input type="radio" name="audit_type" value={`Full audit report (${FULL_PRICE})`} /> <span><strong>Full report, {FULL_PRICE}</strong>: the complete written audit</span></label>
+          </fieldset>
           <div class="field">
             <label for="a-goal">What would you most like your website to do better? <span class="opt">(optional)</span></label>
             <textarea id="a-goal" name="goal" rows="4"></textarea>
@@ -95,7 +112,7 @@ const schema = {
         <div class="sent" id="audit-sent" hidden tabindex="-1">
           <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="22" fill="var(--magenta-soft)"/><path d="M15 24.5l6 6 12-13" fill="none" stroke="var(--magenta)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <h2>Got it. Your audit is on my list.</h2>
-          <p>You'll hear from me {TURNAROUND}. In the meantime, the <a href="/blog/">blog</a> covers the most common website fixes.</p>
+          <p id="sent-msg">You'll hear from me {TURNAROUND}. In the meantime, the <a href="/blog/">blog</a> covers the most common website fixes.</p>
         </div>
       </div>
     </div>
@@ -120,13 +137,16 @@ const schema = {
         var data = new FormData(form);
         if (data.get('botcheck')) return;
         if (!data.get('newsletter')) data.set('newsletter', 'No');
+        var full = String(data.get('audit_type') || '').indexOf('Full') === 0;
+        if (full) data.set('subject', 'Full website audit report request (paid)');
         var btn = form.querySelector('button[type="submit"]');
         btn.disabled = true; btn.textContent = 'Sending...';
         fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: data })
           .then(function (r) { return r.json(); })
           .then(function (res) {
             if (!res.success) throw new Error();
-            form.hidden = true; sent.hidden = false; sent.focus(); if (window.s2sTrack) window.s2sTrack('generate_lead', { form: 'audit' });
+            if (full) document.getElementById('sent-msg').innerHTML = 'I\'ll email you an invoice for the full report shortly, and get started as soon as it\'s paid. In the meantime, the <a href="/blog/">blog</a> covers the most common website fixes.';
+            form.hidden = true; sent.hidden = false; sent.focus(); if (window.s2sTrack) window.s2sTrack('generate_lead', { form: full ? 'audit_full' : 'audit' });
           })
           .catch(function () {
             err.innerHTML = 'Sorry, that didn\'t send. Please email your website link to <a href="mailto:anita@she2shemedia.com?subject=Free%20website%20audit">anita@she2shemedia.com</a> instead.';
@@ -147,6 +167,13 @@ const schema = {
   .label { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--magenta-dark); margin: 0 0 12px; }
   .block p, .block .check { margin: 0; }
   .block .check li { margin-bottom: .7em; }
+  .full p + p { margin-top: 12px; }
+  .full .sample { margin: 18px 0 4px; }
+  .full .note { font-size: 15px; color: var(--muted); margin-top: 14px; }
+  .choice { border: 0; padding: 0; margin: 0 0 16px; min-width: 0; }
+  .choice legend { font-weight: 600; font-size: 15px; color: var(--ink); margin-bottom: 6px; padding: 0; }
+  .pick { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: var(--text); cursor: pointer; margin-top: 6px; }
+  .pick input { width: 18px; height: 18px; margin: 3px 0 0; flex: none; accent-color: var(--magenta); }
   .qa { margin: 20px 0 0; }
   .qa dt { font-weight: 600; color: var(--ink); margin-top: 14px; }
   .qa dd { margin: 4px 0 0; }
