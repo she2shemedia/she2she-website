@@ -66,8 +66,43 @@ const isCurrent = (href: string) => path === (href.replace(/\/$/, '') || '/') ||
   </div>
 </header>
 
+<script is:inline>
+  // Hide the menu bar after the visitor scrolls down past the hero (or each page's opening section),
+  // and bring it back as soon as they scroll back up toward the top.
+  (function () {
+    var header = document.querySelector('.site-header');
+    if (!header) return;
+    var menu = header.querySelector('details.menu');
+    var lastY = window.scrollY, ticking = false;
+    function threshold() {
+      var first = document.querySelector('main > section, main > div > section');
+      return first ? first.offsetTop + first.offsetHeight - header.offsetHeight : 400;
+    }
+    function update() {
+      ticking = false;
+      var y = window.scrollY, dy = y - lastY;
+      if (Math.abs(dy) < 6) return;
+      var keepOpen = (menu && menu.open) || header.contains(document.activeElement);
+      if (dy > 0 && y > threshold() && !keepOpen) header.classList.add('nav-hidden');
+      else if (dy < 0 || y <= threshold()) header.classList.remove('nav-hidden');
+      lastY = y;
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    header.addEventListener('focusin', function () { header.classList.remove('nav-hidden'); });
+  })();
+</script>
+
+
 <style>
-  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); height: var(--header-h); display: flex; align-items: center; }
+  /* Frosted glass: the page shows through softly blurred as it scrolls underneath */
+  .site-header { position: sticky; top: 0; z-index: 50; height: var(--header-h); display: flex; align-items: center;
+    background: rgba(255,255,255,.62); -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%);
+    border-bottom: 1px solid rgba(255,255,255,.55); box-shadow: 0 1px 0 rgba(0,0,0,.05), 0 8px 24px rgba(0,0,0,.05); }
+  /* Browsers without blur support get a nearly solid header so the menu stays readable */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .site-header { background: rgba(255,255,255,.96); } }
+  /* Slides up out of the way once past the hero, and back when scrolling toward the top (script below) */
+  .site-header.nav-hidden { transform: translateY(-100%); box-shadow: none; }
+  @media (prefers-reduced-motion: no-preference) { .site-header { transition: transform .4s cubic-bezier(.22,.61,.36,1), box-shadow .4s ease; } }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
   .brand :global(.logo-anim) { height: 50px; width: calc(50px * 3.063); }
   .brand { display: block; }
