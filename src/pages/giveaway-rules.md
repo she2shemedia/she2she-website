@@ -48,12 +48,13 @@ One winner receives one 3-page website designed and built in code by She2She Med
 - Mobile-first design, a contact form or booking link, and basic SEO
 - Website copy written by She2She Media, or the winner's own copy if they already have it
 - 2 rounds of revisions, then a handover to the winner's own accounts
+- Free hosting, set up by She2She Media on a free Cloudflare account in the winner's name
 
 **Revisions.** A round of revisions is one consolidated list of changes sent together, which I make in one batch. Two rounds are included. Changes after that, or new features and pages, are available at She2She Media's regular rates.
 
 **Ownership.** When the website is finished and handed over, the website and all of its files belong to the winner, with no strings attached. There is no contract, subscription or ongoing fee. After handover, She2She Media has no obligation to make further changes. Future updates can be made through She2She Media's website care plan at its regular price, or the winner may give their files to any developer of their choice.
 
-The prize does **not** include: a domain name or domain renewal; branding, a logo, or brand design (the winner's colors, fonts and logo need to be decided already); photography; additional pages; a Wix build; changes to or migration of an existing website; or ongoing website care. Optional services, such as website care or branding, are available at She2She Media's regular prices and are never required.
+The prize does **not** include: a domain name or domain renewal (the domain is the only cost to the winner, and prices vary by provider and by the name chosen); branding, a logo, or brand design (the winner's colors, fonts and logo need to be decided already); photography; additional pages; a Wix build; changes to or migration of an existing website; or ongoing website care. Optional services, such as website care or branding, are available at She2She Media's regular prices and are never required.
 
 **Timeline.** I aim to have the website live by January 31, 2027. That depends on the winner sending their logo, brand details, any existing copy and photos, and their feedback promptly. If the prize passes to a runner-up, the timeline moves back by the same amount. If the winner doesn't respond to project emails for 30 days, the prize may be forfeited.
 
