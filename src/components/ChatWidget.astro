@@ -64,13 +64,18 @@ const email = 'mailto:anita@she2shemedia.com?subject=' + encodeURIComponent('Que
     var teaser = document.getElementById('chat-teaser');
     if (!launcher || !panel) return;
 
-    var SEEN_KEY = 's2s-chat-greeted';
-    var DELAY = 60000; // how long before the chat greets a visitor, in milliseconds
-    var AFTER_POPUP = 45000; // if the audit popup showed first, how long after it closes
+    // The greeting shows at 1 minute on the site, and once more at 5 minutes, counting time across pages in one visit.
+    // A "visit" lasts until the browser tab is closed. Opening the chat or tapping the greeting's X ends the greetings for that visit.
+    var GREET_AT = [60000, 300000]; // milliseconds on the site
+    var START_KEY = 's2s-visit-start', COUNT_KEY = 's2s-chat-greets', STOP_KEY = 's2s-chat-greeted';
     var timer = null;
-
-    function markSeen() { try { sessionStorage.setItem(SEEN_KEY, '1'); } catch (e) {} }
-    function seen() { try { return sessionStorage.getItem(SEEN_KEY) === '1'; } catch (e) { return false; } }
+    function get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+    function put(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+    var start = parseInt(get(START_KEY), 10);
+    if (!start) { start = Date.now(); put(START_KEY, String(start)); }
+    function greetsShown() { return parseInt(get(COUNT_KEY), 10) || 0; }
+    function markSeen() { put(STOP_KEY, '1'); }
+    function seen() { return get(STOP_KEY) === '1' || greetsShown() >= GREET_AT.length; }
     function hideTeaser() { if (teaser) teaser.hidden = true; }
 
     function open(auto) {
@@ -135,11 +140,14 @@ const email = 'mailto:anita@she2shemedia.com?subject=' + encodeURIComponent('Que
       } catch (e) {}
     }
 
-    // Greet once per visit, never on the booking page, and not if they've already opened it.
-    function startGreeting(delay) {
+    // Greets at each time in GREET_AT, never on the booking page, and not once the visitor has opened the chat or dismissed it.
+    function scheduleNext() {
+      clearTimeout(timer);
+      if (seen() || location.pathname.indexOf('/book-online') === 0) return;
+      var wait = Math.max(GREET_AT[greetsShown()] - (Date.now() - start), 1500);
       timer = setTimeout(function () {
         if (seen() || root.classList.contains('is-open')) return;
-        markSeen();
+        put(COUNT_KEY, String(greetsShown() + 1));
         chime();
         // A small speech bubble on every screen size, rather than opening the full chat panel.
         if (teaser) {
@@ -147,16 +155,10 @@ const email = 'mailto:anita@she2shemedia.com?subject=' + encodeURIComponent('Que
           // Tuck the greeting away after a while so it doesn't sit over page content.
           setTimeout(function () { teaser.hidden = true; }, 15000);
         }
-      }, delay);
+        scheduleNext();
+      }, wait);
     }
-    if (!seen() && location.pathname.indexOf('/book-online') !== 0) {
-      // If the free audit popup is due, wait until it's closed so the two don't pop up together.
-      if (window.s2sAuditPopPending) {
-        document.addEventListener('s2s:auditpop-closed', function () { startGreeting(AFTER_POPUP); }, { once: true });
-      } else {
-        startGreeting(DELAY);
-      }
-    }
+    scheduleNext();
   })();
 </script>
 
