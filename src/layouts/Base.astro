@@ -94,7 +94,8 @@ const business = {
     <Header />
     <main id="main"><slot /></main>
     <Footer />
-    <AuditPopup />
+    {/* Free audit popup paused Dec 4, 2026 while the giveaway ads run. To bring it back, change false to true. */}
+    {false && <AuditPopup />}
     <ChatWidget />
     <Analytics />
     <script is:inline>
