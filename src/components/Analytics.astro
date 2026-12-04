@@ -1,5 +1,5 @@
 ---
-// Google Analytics 4 with a cookie pop-up.
+// Google Analytics 4 with a cookie bar: a thin strip along the bottom of the screen that doesn't block the page.
 // Nothing from Google loads until a visitor clicks "Accept". "No thanks" means GA never loads.
 // The choice is remembered for 12 months, and the "Cookie settings" link in the footer reopens the pop-up.
 // While the pop-up is open, the free audit popup waits (see AuditPopup.astro).
@@ -11,22 +11,17 @@ const PIXEL_ID = '867100751847360';
 ---
 {GA_ID && (
   <>
-    <div class="cc" id="cookie-banner" hidden>
-      <div class="cc-backdrop"></div>
-      <div class="cc-card" role="dialog" aria-modal="true" aria-labelledby="cc-title" aria-describedby="cc-text" tabindex="-1">
-        <div class="cc-band" aria-hidden="true"></div>
-        <h2 id="cc-title">Doesn't everyone love cookies?</h2>
+    <div class="cc" id="cookie-banner" role="region" aria-label="Cookie choice" hidden>
+      <div class="cc-bar">
         <img class="cc-cookie" src="/images/cookie-duo-watercolor.webp" alt="" width="560" height="373" loading="lazy" decoding="async" />
-        <div class="cc-body">
         <p id="cc-text">
-          May I use cookies from Google Analytics and Meta to see how visitors find and use this site, and whether my ads are working?
-          Nothing is sold, and the site works just the same either way.
+          <strong>Doesn't everyone love cookies?</strong>
+          May I use Google Analytics and Meta cookies to see how visitors use this site? Nothing is sold.{' '}
+          <a class="cc-more" href="/privacy/#cookies">Cookie policy</a>
         </p>
         <div class="cc-actions">
           <button type="button" class="btn cc-yes" data-cc="granted">Accept</button>
           <button type="button" class="btn ghost cc-no" data-cc="denied">No thanks</button>
-        </div>
-        <a class="cc-more" href="/privacy/#cookies">Read the cookie policy</a>
         </div>
       </div>
     </div>
@@ -38,8 +33,6 @@ const PIXEL_ID = '867100751847360';
         var SHOW_DELAY = 2000; // pause before the pop-up first appears, in milliseconds
         var loaded = false;
         var pop = document.getElementById('cookie-banner');
-        var card = pop.querySelector('.cc-card');
-        var before = null;
 
         window.dataLayer = window.dataLayer || [];
         window.gtag = function () { window.dataLayer.push(arguments); };
@@ -103,27 +96,19 @@ const PIXEL_ID = '867100751847360';
           });
         }
 
-        // Keeps keyboard focus inside the pop-up while it's open.
-        function onKey(e) {
-          if (e.key !== 'Tab') return;
-          var f = card.querySelectorAll('a, button');
-          var first = f[0], last = f[f.length - 1];
-          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-        }
+        // The bar sits over the bottom of the page without blocking it; the page gets a little extra room at the bottom while it shows.
         function show() {
           window.s2sConsentPending = true;
-          before = document.activeElement;
           pop.hidden = false;
-          // Two frames so the browser draws the hidden starting position before sliding up.
-          requestAnimationFrame(function () { requestAnimationFrame(function () { pop.classList.add('is-open'); card.focus(); }); });
-          document.addEventListener('keydown', onKey);
+          requestAnimationFrame(function () { requestAnimationFrame(function () {
+            pop.classList.add('is-open');
+            document.body.style.paddingBottom = pop.querySelector('.cc-bar').offsetHeight + 'px';
+          }); });
         }
         function hide() {
           pop.classList.remove('is-open');
-          setTimeout(function () { pop.hidden = true; }, 250);
-          document.removeEventListener('keydown', onKey);
-          if (before && before.focus) before.focus();
+          document.body.style.paddingBottom = '';
+          setTimeout(function () { pop.hidden = true; }, 300);
           window.s2sConsentPending = false;
           document.dispatchEvent(new Event('s2s:consent-closed'));
         }
@@ -165,36 +150,28 @@ const PIXEL_ID = '867100751847360';
 )}
 
 <style>
-  .cc { position: fixed; inset: 0; z-index: 75; display: grid; place-items: center; padding: 16px; }
+  /* A thin bar along the bottom of the screen. The page stays readable and clickable behind it. */
+  .cc { position: fixed; left: 0; right: 0; bottom: 0; z-index: 75; pointer-events: none; }
   .cc[hidden] { display: none; }
-  .cc-backdrop { position: absolute; inset: 0; background: rgba(29,26,28,.45); opacity: 0; transition: opacity .25s ease; }
-  /* Computers: title in white on the magenta band, the cookie duo small in the bottom-left corner, text centered beside them */
-  .cc-card { position: relative; width: 100%; max-width: 680px; display: grid; grid-template-columns: 236px 1fr; grid-template-areas: "title title" "img body"; background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 30px 70px rgba(29,26,28,.3); text-align: center; opacity: 0; transform: translateY(90px) scale(.98); transition: opacity .3s ease, transform .35s cubic-bezier(.22,.61,.36,1); }
-  .cc-card:focus { outline: none; }
-  .cc.is-open .cc-backdrop { opacity: 1; transition: opacity .9s ease; }
-  /* Opening: a slow, gentle slide up (1.6s). Closing still uses the quicker timing above. */
-  .cc.is-open .cc-card { opacity: 1; transform: none; transition: opacity 1.1s ease, transform 1.6s cubic-bezier(.16,.84,.3,1); }
-  .cc-band { display: none; position: absolute; left: 0; right: 0; top: 0; height: 74px; background: var(--magenta); }
-  .cc-card h2 { grid-area: title; margin: 0; padding: 26px 32px 24px; background: var(--magenta); color: #fff; font-size: 1.75rem; }
-  .cc-cookie { grid-area: img; position: relative; display: block; width: 228px; max-width: none; height: auto; align-self: end; margin: 0 0 10px 14px; }
-  .cc-body { grid-area: body; position: relative; align-self: center; padding: 24px 36px 22px 20px; }
-  .cc-card p { color: var(--muted); font-size: 16px; line-height: 1.6; margin: 0 auto 22px; max-width: 372px; text-align: justify; text-align-last: center; }
-  .cc-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-  .cc-actions .btn { cursor: pointer; padding: 13px 28px; font-size: 15px; }
+  .cc-bar { pointer-events: auto; display: flex; align-items: center; gap: 18px; max-width: 1120px; margin: 0 auto; padding: 10px 20px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 3px solid var(--magenta); box-shadow: 0 -8px 24px rgba(29,26,28,.12); transform: translateY(110%); transition: transform .5s cubic-bezier(.22,.61,.36,1); }
+  @media (min-width: 1121px) { .cc-bar { border-radius: 16px 16px 0 0; } }
+  .cc.is-open .cc-bar { transform: none; }
+  .cc-cookie { width: 64px; height: auto; flex: none; }
+  .cc-bar p { margin: 0; flex: 1; font-size: 14px; line-height: 1.45; color: var(--muted); }
+  .cc-bar p strong { color: var(--ink); margin-right: 4px; }
+  .cc-more { font-weight: 600; color: var(--ink); text-underline-offset: 3px; white-space: nowrap; }
+  .cc-more:hover { color: var(--magenta-dark); }
+  .cc-actions { display: flex; gap: 8px; flex: none; }
+  .cc-actions .btn { cursor: pointer; padding: 9px 18px; font-size: 14px; }
   .cc-actions .cc-no { border-color: var(--magenta); color: var(--magenta-dark); }
   .cc-actions .cc-no:hover { background: var(--magenta-soft); border-color: var(--magenta); color: var(--magenta-dark); }
-  .cc-more { display: inline-block; margin-top: 14px; padding: 6px; font-weight: 600; font-size: 15px; color: var(--ink); text-underline-offset: 4px; }
-  .cc-more:hover { color: var(--magenta-dark); }
-  /* On phones it slides up from the bottom as one column, with the duo on the band above the title */
+  /* Phones: the text on top, the two buttons side by side underneath, no picture */
   @media (max-width: 640px) {
-    .cc { align-items: end; padding: 0; }
-    .cc-card { max-width: none; grid-template-columns: 1fr; grid-template-areas: "img" "title" "body"; border-radius: 22px 22px 0 0; }
-    .cc-band { display: block; }
-    .cc-cookie { width: 190px; margin: 14px auto 6px; }
-    .cc-card h2 { background: none; color: var(--ink); padding: 0 20px; margin-bottom: .4em; font-size: 1.45rem; }
-    .cc-body { padding: 0 20px calc(16px + env(safe-area-inset-bottom)); }
-    .cc-card p { font-size: 15px; margin-bottom: 18px; max-width: none; text-align: center; }
-    .cc-actions .btn { flex: 1 1 140px; }
+    .cc-bar { flex-wrap: wrap; gap: 8px; padding: 9px 14px calc(9px + env(safe-area-inset-bottom)); }
+    .cc-cookie { display: none; }
+    .cc-bar p { flex: 1 1 100%; font-size: 13px; line-height: 1.4; }
+    .cc-actions { flex: 1 1 100%; }
+    .cc-actions .btn { flex: 1; padding: 8px 10px; font-size: 14px; }
   }
-  @media (prefers-reduced-motion: reduce) { .cc-backdrop, .cc-card, .cc.is-open .cc-backdrop, .cc.is-open .cc-card { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .cc-bar { transition: none; } }
 </style>
