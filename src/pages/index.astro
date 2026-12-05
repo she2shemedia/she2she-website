@@ -15,7 +15,7 @@ const projects = [
     url: 'https://dogsthatcook.com',
     domain: 'dogsthatcook.com',
     video: '/images/work/dogs-that-cook.mp4',
-    poster: '/images/work/dogs-that-cook.jpg',
+    poster: '/images/work/dogs-that-cook.webp',
     w: 1400, h: 716,
     alt: 'A screen recording scrolling down the Dogs That Cook website homepage and its animations',
     blurb: "A real recipe blog, hosted by two Jack Russell terriers. I built a searchable recipe database with filters by ingredient, diet and meal type, in a playful brand that doesn't get in the way of the food.",
@@ -339,6 +339,8 @@ const projects = [
     @keyframes hero-rise { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
     /* With JavaScript on, the headline blurs in word by word instead and the rest follows it (Base.astro) */
     :global(.motion) .hero .copy > * { animation: none; }
+    /* The hero photo uses the page's scroll fade, but quicker (0.5s instead of 1s/1.2s) so it isn't kept waiting */
+    :global(.motion) .hero .photo.reveal { transition-duration: .5s, .5s; }
   }
   .small { font-size: 14px; color: var(--muted); margin-top: 14px; }
   .photo { position: relative; }
