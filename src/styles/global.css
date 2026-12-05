@@ -5,7 +5,7 @@
    adjustments make that system font the same width and height, so when Poppins and Gloock
    swap in, lines don't re-wrap and nothing on the page jumps. Each phone or computer uses
    whichever one it has (Arial and Georgia on iPhone, Mac and Windows; Roboto and Noto Serif
-   on Android; Times New Roman and Liberation on Linux and Chromebooks). Sizes are worked out from each font's published measurements. */
+   on Android; Times New Roman, Liberation and DejaVu on Linux and Chromebooks). Sizes are worked out from each font's published measurements. */
 @font-face { font-family: "Poppins Fallback A"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans"); font-weight: 100 500;
   size-adjust: 112.2%; ascent-override: 93.6%; descent-override: 31.2%; line-gap-override: 8.9%; }
 @font-face { font-family: "Poppins Fallback A"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"); font-weight: 600 900;
@@ -20,6 +20,8 @@
   size-adjust: 97.1%; ascent-override: 100.4%; descent-override: 23.2%; line-gap-override: 0%; }
 @font-face { font-family: "Gloock Fallback T"; src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif"), local("LiberationSerif"); font-weight: 400;
   size-adjust: 115%; ascent-override: 84.8%; descent-override: 19.6%; line-gap-override: 0%; }
+@font-face { font-family: "Gloock Fallback D"; src: local("DejaVu Serif"), local("DejaVuSerif"); font-weight: 400;
+  size-adjust: 90.5%; ascent-override: 107.8%; descent-override: 24.9%; line-gap-override: 0%; }
 
 :root {
   --magenta: #ca328d;
@@ -34,7 +36,7 @@
   --teal: #000000;
   --line: #e9e3e6;
   --sans: "Poppins", "Poppins Fallback A", "Poppins Fallback R", Arial, Helvetica, sans-serif;
-  --serif: "Gloock", "Gloock Fallback G", "Gloock Fallback N", "Gloock Fallback T", Georgia, "Times New Roman", serif;
+  --serif: "Gloock", "Gloock Fallback G", "Gloock Fallback N", "Gloock Fallback T", "Gloock Fallback D", Georgia, "Times New Roman", serif;
   --max: 1120px;
   --header-h: 96px;
   --radius: 24px;
