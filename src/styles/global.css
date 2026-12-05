@@ -1,4 +1,26 @@
 /* She2She Media brand tokens and base styles. Colors and fonts come from the She2She brand system. */
+
+/* Stand-in fonts, resized to take up the same space as Poppins and Gloock.
+   For the split second before the brand fonts arrive, text shows in a system font. These
+   adjustments make that system font the same width and height, so when Poppins and Gloock
+   swap in, lines don't re-wrap and nothing on the page jumps. Each phone or computer uses
+   whichever one it has (Arial and Georgia on iPhone, Mac and Windows; Roboto and Noto Serif
+   on Android; Times New Roman and Liberation on Linux and Chromebooks). Sizes are worked out from each font's published measurements. */
+@font-face { font-family: "Poppins Fallback A"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans"); font-weight: 100 500;
+  size-adjust: 112.2%; ascent-override: 93.6%; descent-override: 31.2%; line-gap-override: 8.9%; }
+@font-face { font-family: "Poppins Fallback A"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"); font-weight: 600 900;
+  size-adjust: 112.2%; ascent-override: 93.6%; descent-override: 31.2%; line-gap-override: 8.9%; }
+@font-face { font-family: "Poppins Fallback R"; src: local("Roboto"), local("Roboto-Regular"); font-weight: 100 500;
+  size-adjust: 112.4%; ascent-override: 93.4%; descent-override: 31.1%; line-gap-override: 8.9%; }
+@font-face { font-family: "Poppins Fallback R"; src: local("Roboto Bold"), local("Roboto-Bold"); font-weight: 600 900;
+  size-adjust: 112.4%; ascent-override: 93.4%; descent-override: 31.1%; line-gap-override: 8.9%; }
+@font-face { font-family: "Gloock Fallback G"; src: local("Georgia"); font-weight: 400;
+  size-adjust: 104.8%; ascent-override: 93%; descent-override: 21.5%; line-gap-override: 0%; }
+@font-face { font-family: "Gloock Fallback N"; src: local("Noto Serif"), local("NotoSerif"), local("NotoSerif-Regular"); font-weight: 400;
+  size-adjust: 97.1%; ascent-override: 100.4%; descent-override: 23.2%; line-gap-override: 0%; }
+@font-face { font-family: "Gloock Fallback T"; src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif"), local("LiberationSerif"); font-weight: 400;
+  size-adjust: 115%; ascent-override: 84.8%; descent-override: 19.6%; line-gap-override: 0%; }
+
 :root {
   --magenta: #ca328d;
   --magenta-dark: #a8256f;
@@ -11,8 +33,8 @@
   --lilac: #d6aacd;
   --teal: #000000;
   --line: #e9e3e6;
-  --sans: "Poppins", Arial, Helvetica, sans-serif;
-  --serif: "Gloock", Georgia, "Times New Roman", serif;
+  --sans: "Poppins", "Poppins Fallback A", "Poppins Fallback R", Arial, Helvetica, sans-serif;
+  --serif: "Gloock", "Gloock Fallback G", "Gloock Fallback N", "Gloock Fallback T", Georgia, "Times New Roman", serif;
   --max: 1120px;
   --header-h: 96px;
   --radius: 24px;
