@@ -172,7 +172,7 @@ const business = {
         });
         document.querySelectorAll('main .container > *').forEach(function (el) {
           if (el.matches('[data-stagger]') || el.querySelector('[data-stagger]')) return;
-          if (el.matches('.bw, .ah') || el.querySelector('.bw')) return;
+          if (el.matches('.bw, .ah, [data-noreveal]') || el.querySelector('.bw')) return;
           el.classList.add('reveal');
         });
         document.querySelectorAll('main .reveal').forEach(function (el) { targets.push(el); });

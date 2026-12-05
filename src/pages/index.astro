@@ -36,7 +36,7 @@ const projects = [
   title="Websites & Marketing for Women-Owned Businesses | She2She Media"
   description="Clear, fast websites and social media for women-owned businesses. Plain language, real prices, and a free 30-minute consultation."
 >
-  <link slot="head" rel="preload" as="image" href="/images/hero/anita-working-cabin.webp" type="image/webp" fetchpriority="high" />
+  <link slot="head" rel="preload" as="image" href="/images/hero/anita-working-cabin.webp" imagesrcset="/images/hero/anita-working-cabin-600.webp 600w, /images/hero/anita-working-cabin-700.webp 700w, /images/hero/anita-working-cabin-800.webp 800w, /images/hero/anita-working-cabin.webp 1200w" imagesizes="(max-width: 900px) min(calc(100vw - 48px), 560px), 560px" type="image/webp" fetchpriority="high" />
   <!-- Giveaway banner: hides itself once entries close (date in src/giveaway.ts). Delete this block after the giveaway. -->
   <a href="/giveaway/" class="give-bar" id="give-bar" aria-label="Giveaway: win a 3-page website, actually free. Entries close Sunday, December 6. Enter now.">
     <span class="gb-track" aria-hidden="true">
@@ -56,9 +56,11 @@ const projects = [
         <a href="/book-online/" class="btn">Book a free consultation</a>
         <p class="small">30-minute video call. No pitch deck, no pressure.</p>
       </div>
-      <div class="photo reveal" style="--d:300ms">
+      <div class="photo" data-noreveal>
         <div class="frame">
-          <LoopVideo src="/images/hero/anita-working-cabin.mp4" poster="/images/hero/anita-working-cabin.webp" alt="Anita in a magenta blouse going through a website on a laptop with a client, in a warm wood-panelled room with a fire burning" width={1440} height={960} />
+          <LoopVideo src="/images/hero/anita-working-cabin.mp4" poster="/images/hero/anita-working-cabin.webp"
+            srcset="/images/hero/anita-working-cabin-600.webp 600w, /images/hero/anita-working-cabin-700.webp 700w, /images/hero/anita-working-cabin-800.webp 800w, /images/hero/anita-working-cabin.webp 1200w"
+            sizes="(max-width: 900px) min(calc(100vw - 48px), 560px), 560px" priority alt="Anita in a magenta blouse going through a website on a laptop with a client, in a warm wood-panelled room with a fire burning" width={1440} height={960} />
         </div>
         <div class="deco" aria-hidden="true"><Waves width={120} height={220} /></div>
         <div class="hatch deco2" aria-hidden="true"></div>
@@ -339,8 +341,7 @@ const projects = [
     @keyframes hero-rise { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
     /* With JavaScript on, the headline blurs in word by word instead and the rest follows it (Base.astro) */
     :global(.motion) .hero .copy > * { animation: none; }
-    /* The hero photo uses the page's scroll fade, but quicker (0.5s instead of 1s/1.2s) so it isn't kept waiting */
-    :global(.motion) .hero .photo.reveal { transition-duration: .5s, .5s; }
+    /* The hero photo shows straight away, with no fade: it's the largest thing on the page */
   }
   .small { font-size: 14px; color: var(--muted); margin-top: 14px; }
   .photo { position: relative; }

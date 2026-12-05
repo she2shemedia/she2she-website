@@ -10,9 +10,34 @@ interface Props {
   // Set by the homepage slider, which plays each recording once and then moves to the next
   // project itself. Managed videos don't loop and aren't started by the script below.
   managed?: boolean;
+  // Optional: smaller still images for phones (e.g. "/a-600.webp 600w, /a.webp 1200w") and how wide the
+  // video shows. The still then loads as a real image (so phones get a smaller file and it can show at
+  // once), with the video laid over it once it starts playing.
+  srcset?: string;
+  sizes?: string;
+  priority?: boolean; // the main image at the top of the page: load it first
 }
-const { src, poster, alt, width, height, managed = false } = Astro.props;
+const { src, poster, alt, width, height, managed = false, srcset, sizes, priority = false } = Astro.props;
 ---
+{srcset ? (
+<div class="lv-stack">
+  <img class="lv-still" src={poster} srcset={srcset} sizes={sizes} alt="" width={width} height={height}
+    loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" />
+  <video
+    class="shot-img loop-video lv-over"
+    src={src}
+    width={width}
+    height={height}
+    aria-label={alt}
+    muted
+    loop={!managed}
+    data-managed={managed ? '' : undefined}
+    playsinline
+    preload="none"
+    disablepictureinpicture
+  ></video>
+</div>
+) : (
 <video
   class="shot-img loop-video"
   src={src}
@@ -27,6 +52,7 @@ const { src, poster, alt, width, height, managed = false } = Astro.props;
   preload="none"
   disablepictureinpicture
 ></video>
+)}
 
 <script>
   // Plays each video only while it's on screen, so it doesn't use data or battery out of view.
@@ -47,4 +73,7 @@ const { src, poster, alt, width, height, managed = false } = Astro.props;
 
 <style>
   .loop-video { width: 100%; height: auto; display: block; background: #fff; }
+  .lv-stack { position: relative; }
+  .lv-still { width: 100%; height: auto; display: block; }
+  .lv-over { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: transparent; }
 </style>
