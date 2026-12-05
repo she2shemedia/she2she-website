@@ -41,7 +41,7 @@ const { src, poster, alt, width, height, managed = false, srcset, sizes, priorit
 <video
   class="shot-img loop-video"
   src={src}
-  poster={poster}
+  data-poster={poster}
   width={width}
   height={height}
   aria-label={alt}
@@ -55,6 +55,19 @@ const { src, poster, alt, width, height, managed = false, srcset, sizes, priorit
 )}
 
 <script>
+  // Still images for videos lower down the page load as they come near the screen (or once the page
+  // has finished loading), so they don't slow down the first view. The hero's image loads straight away.
+  const lazy = Array.from(document.querySelectorAll<HTMLVideoElement>('video[data-poster]'));
+  const setPoster = (v: HTMLVideoElement) => { if (v.dataset.poster) { v.poster = v.dataset.poster; delete v.dataset.poster; } };
+  if ('IntersectionObserver' in window) {
+    const po = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { setPoster(e.target as HTMLVideoElement); po.unobserve(e.target); }
+    }, { rootMargin: '600px 0px' });
+    lazy.forEach((v) => po.observe(v));
+  }
+  const all = () => setTimeout(() => lazy.forEach(setPoster), 1500);
+  if (document.readyState === 'complete') all(); else window.addEventListener('load', all, { once: true });
+
   // Plays each video only while it's on screen, so it doesn't use data or battery out of view.
   // Visitors who've turned on "reduce motion" keep the still image.
   const videos = document.querySelectorAll<HTMLVideoElement>('video.loop-video:not([data-managed])');
