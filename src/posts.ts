@@ -1,6 +1,10 @@
 // Blog posts live as Markdown in src/content/posts/. Each file name is its URL: /post/<file name>.
 // Posts in src/content/held/ are kept for reference but not published.
-export interface PostMeta { title: string; date: string; updated?: string; author: string; description: string; image: string }
+export interface PostMeta { title: string; date: string; updated?: string; author: string; description: string; image: string; swellAccent?: string }
+
+// The Swell: posts from this date on also get a flip-through magazine issue at /swell/<slug>/.
+export const SWELL_START = "2026-12-03";
+export const inSwell = (p: { frontmatter: PostMeta }) => +new Date(p.frontmatter.date) >= +new Date(SWELL_START);
 export interface Post { slug: string; frontmatter: PostMeta; Content: any }
 
 const files = import.meta.glob<{ frontmatter: PostMeta; Content: any }>('./content/posts/*.md', { eager: true });

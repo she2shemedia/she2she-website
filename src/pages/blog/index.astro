@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { posts, formatDate } from '../../posts';
+import { posts, formatDate, inSwell } from '../../posts';
 
 const [latest, ...rest] = posts;
 
@@ -28,6 +28,12 @@ const [latest, ...rest] = posts;
             <img src={latest.frontmatter.image} alt="" width="940" height="788" />
             <p>{latest.frontmatter.description}</p>
             <span class="more">Read the post <span aria-hidden="true">→</span></span>
+          </a>
+        )}
+        {latest && inSwell(latest) && (
+          <a class="swell-link" href={`/swell/${latest.slug}/`}>
+            <span class="swell-name">The Swell</span>
+            <span>Flip through this week's issue <span aria-hidden="true">→</span></span>
           </a>
         )}
 
@@ -84,6 +90,10 @@ const [latest, ...rest] = posts;
   .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--magenta-dark); margin-right: 12px; }
   .more { display: inline-block; margin-top: 14px; font-weight: 600; color: var(--magenta-dark); }
   .hero:hover .more { text-decoration: underline; text-underline-offset: 4px; }
+
+  .swell-link { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: -28px 0 56px; padding: 18px 24px; border-radius: 16px; background: #121014; color: #F7F1EE; text-decoration: none; font-weight: 600; font-size: 15px; }
+  .swell-link .swell-name { font-family: var(--serif); font-size: 1.5rem; font-weight: 400; }
+  .swell-link:hover { background: var(--magenta); }
 
   /* Two columns: past posts and sidebar */
   .layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 56px; align-items: start; }
