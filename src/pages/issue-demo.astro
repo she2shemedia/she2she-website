@@ -60,8 +60,8 @@ const dateLabel = 'Dec. 10, 2026';
   .mast span { color: var(--mag); }
   .ctitle { position: absolute; left: 10%; right: 10%; top: 24%; text-align: center; font-family: Gloock, Georgia, serif; font-size: clamp(20px, 5.2vw, 40px); line-height: 1.15; color: #F7F1EE; }
   .ctitle em { font-style: normal; color: var(--mag); }
-  .slot { position: absolute; left: 12.6%; right: 12.6%; top: 40%; bottom: 17%; border: 2px dashed rgba(255,255,255,.28); border-radius: 22px;
-          background: rgba(255,255,255,.06); display: flex; align-items: center; justify-content: center; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: rgba(247,241,238,.6); text-align: center; padding: 12px; }
+  .slot { position: absolute; left: 6%; right: 6%; top: 36%; bottom: 13%; display: flex; align-items: center; justify-content: center; }
+  .slot video { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: screen; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%); }
 
   /* Footer on every page */
   .foot { position: absolute; right: 19.7%; bottom: 5%; display: flex; align-items: baseline; gap: 14px; }
@@ -124,7 +124,7 @@ const dateLabel = 'Dec. 10, 2026';
         <div class="top"><span>No. {issueNo}</span><span>{dateLabel}</span></div>
         <div class="mast">She<span>2</span>She</div>
         <div class="ctitle">What a free website audit <em>actually</em> looks like</div>
-        <div class="slot">Your animation goes here</div>
+        <div class="slot"><video src="/images/issue/magenta-wave.mp4" poster="/images/issue/magenta-wave-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video></div>
         <div class="foot"><button class="turn" type="button">TURN THE PAGE</button><span class="pg">p. 1 of {total}</span></div>
         <div class="curl"></div><div class="fold"><i></i></div>
       </div>
