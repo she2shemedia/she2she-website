@@ -117,7 +117,7 @@ const [latest, ...rest] = posts;
   .text-link { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
   .text-link:hover { color: var(--magenta-dark); }
   @media (max-width: 960px) {
-    .split { grid-template-columns: 1fr; gap: 40px; }
+    .split { grid-template-columns: minmax(0, 1fr); gap: 40px; }
     .intro-big { order: -1; }
     .swell-hero { max-width: 520px; margin: 0 auto; width: 100%; }
   }

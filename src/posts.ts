@@ -16,7 +16,9 @@ export const posts: Post[] = Object.entries(files)
 export const formatDate = (d: string | Date) =>
   new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
-// Issues of The Swell, oldest first, numbered 01, 02, ... from SWELL_START.
+// Issues of The Swell. Every post counts as an issue, numbered from the oldest post (No. 01),
+// but only posts from SWELL_START on get a flip-through page.
+const issueNo = (slug: string) => String(posts.length - posts.findIndex((p) => p.slug === slug)).padStart(2, '0');
 export const swellIssues = posts.filter(inSwell).slice().reverse()
-  .map((post, n) => ({ post, no: String(n + 1).padStart(2, '0') }));
+  .map((post) => ({ post, no: issueNo(post.slug) }));
 export const swellNo = (slug: string) => swellIssues.find((i) => i.post.slug === slug)?.no;
