@@ -48,7 +48,7 @@ const dateLabel = 'Dec. 10, 2026';
   .page.gone { visibility: hidden; }
   .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden;
           box-shadow: 0 24px 50px rgba(0,0,0,.16); }
-  .back { transform: rotateY(180deg); background: linear-gradient(90deg, #e9e4e0, #f7f3f0); }
+  .back { transform: rotateY(180deg); background: linear-gradient(90deg, #0c0a0e, #1c1920); }
   .face::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 1s;
                  background: linear-gradient(90deg, rgba(0,0,0,.25), rgba(0,0,0,0) 40%); }
   .page.turning .face::after { opacity: 1; }
@@ -73,15 +73,16 @@ const dateLabel = 'Dec. 10, 2026';
   .page:hover .fold, .page:hover .curl { width: 16%; }
 
   /* Article pages */
-  .sheet { background: var(--paper); color: #1d1a1c; padding: 7% 8% 14%; }
-  .runhead { display: flex; justify-content: space-between; font-size: clamp(10px, 1.9vw, 13px); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--mag); padding-bottom: 14px; border-bottom: 1px solid #e6dde2; margin-bottom: 4%; }
-  .sheet h2 { font-family: Gloock, Georgia, serif; font-weight: 400; font-size: clamp(22px, 5vw, 40px); line-height: 1.1; color: var(--ink); margin-bottom: 4%; }
+  .sheet { background: var(--ink); color: rgba(247,241,238,.86); padding: 7% 8% 14%; }
+  .runhead { display: flex; justify-content: space-between; font-size: clamp(10px, 1.9vw, 13px); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--mag); padding-bottom: 14px; border-bottom: 1px solid rgba(247,241,238,.16); margin-bottom: 4%; }
+  .sheet h2 { font-family: Gloock, Georgia, serif; font-weight: 400; font-size: clamp(22px, 5vw, 40px); line-height: 1.1; color: #F7F1EE; margin-bottom: 4%; }
   .sheet .txt { font-size: clamp(12px, 2.5vw, 19px); line-height: 1.65; }
   .sheet p + p { margin-top: .9em; }
-  .sheet a { color: #A8256F; text-underline-offset: 3px; }
+  .sheet a { color: var(--mag); text-underline-offset: 3px; }
+  .sheet strong { color: var(--mag); font-weight: 600; }
   .sheet a.dl { display: inline-block; background: var(--mag); color: #fff; text-decoration: none; padding: .55em 1.1em; border-radius: 999px; font-weight: 600; }
-  .sheet .foot { color: var(--ink); }
-  .sheet .curl { background: rgba(0,0,0,.12); }
+  .sheet .foot { color: #F7F1EE; }
+  .sheet .curl { background: rgba(0,0,0,.32); }
 
 
   .nav { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; font-size: 14px; }
