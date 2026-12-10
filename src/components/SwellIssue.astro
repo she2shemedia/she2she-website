@@ -126,7 +126,8 @@ if (fm.swellAccent) coverTitle = coverTitle.replace(new RegExp(`(${fm.swellAccen
   .swell .top { position: absolute; left: 7.4%; right: 7.4%; top: 4.2%; display: flex; justify-content: space-between; font-size: clamp(12px, 2.63cqw, 20px); font-weight: 600; }
   .swell .mast { position: absolute; left: 0; right: 0; top: 8.6%; text-align: center; font-family: "Gloock", "Gloock Fallback G", "Gloock Fallback N", "Gloock Fallback T", "Gloock Fallback D", Georgia, serif; font-size: clamp(52px, 16.32cqw, 124px); line-height: 1; color: #F7F1EE; }
   .swell .tag2 { position: absolute; left: 0; right: 0; top: 22.6%; text-align: center; font-size: clamp(9px, 1.97cqw, 15px); font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: rgba(247,241,238,.78); }
-  .swell .tag2 em { font-style: normal; color: var(--mag); }
+  .swell .tag2 { line-height: 1.9; padding-left: .32em; }
+  .swell .tag2 em { display: block; font-style: normal; color: var(--mag); }
   .swell .badge { position: absolute; left: 7.4%; bottom: 3.2%; width: 10%; height: auto; aspect-ratio: 1; border-radius: 50%; background: #fff; box-shadow: 0 6px 16px rgba(0,0,0,.35); }
   .swell .mast span { color: var(--mag); }
   .swell .ctitle { position: absolute; left: 10%; right: 10%; top: 72%; text-align: center; font-family: "Gloock", "Gloock Fallback G", "Gloock Fallback N", "Gloock Fallback T", "Gloock Fallback D", Georgia, serif; font-size: clamp(20px, 5.26cqw, 40px); line-height: 1.15; color: #F7F1EE; }
@@ -155,6 +156,8 @@ if (fm.swellAccent) coverTitle = coverTitle.replace(new RegExp(`(${fm.swellAccen
   .swell .sheet .txt { font-size: clamp(12px, 2.5cqw, 19px); line-height: 1.65; }
   .swell .sheet p + p { margin-top: .9em; }
   .swell .opener img { width: 100%; height: auto; border-radius: 14px; display: block; margin-bottom: 5%; }
+  .swell .txt .dek { font-size: clamp(13px, 2.63cqw, 20px); line-height: 1.55; color: rgba(247,241,238,.8); }
+  .swell .txt .by { margin: 0 0 1.6em; font-size: clamp(10px, 1.71cqw, 13px); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--mag); }
   .swell .opener .dek { font-size: clamp(13px, 2.63cqw, 20px); line-height: 1.55; color: rgba(247,241,238,.8); }
   .swell .opener .by { margin-top: 1.2em; font-size: clamp(10px, 1.71cqw, 13px); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--mag); }
   .swell .sheet { overflow: hidden; }
@@ -221,15 +224,31 @@ if (fm.swellAccent) coverTitle = coverTitle.replace(new RegExp(`(${fm.swellAccen
     if (!para.textContent.trim()) { while (para.firstChild) np.prepend(para.lastChild); para.remove(); }
     if (!np.childNodes.length) np.remove();
   }
-  function fitOpener(pg) {
-    const sc = pg.querySelector('.scroll'), img = sc && sc.querySelector('.opener img');
-    if (!img || fits(sc)) return;
-    const h = img.getBoundingClientRect().height, over = sc.scrollHeight - sc.clientHeight;
-    img.style.height = Math.max(h * 0.4, h - over - 2) + 'px'; img.style.objectFit = 'cover';
+  function fitOpener(pg, nextPg) {
+    // Opening page on small screens. Keep the cover image full width. If it doesn't all fit: shrink the image a
+    // little (to 88%), then move the description and byline to the top of the next page (they flow on from there),
+    // then drop the repeated title (it's already on the cover and in the cover image).
+    const sc = pg.querySelector('.scroll'), op = sc && sc.querySelector('.opener');
+    if (!op || fits(sc)) return;
+    const img = op.querySelector('img');
+    const shrink = (min) => {
+      if (!img || fits(sc)) return;
+      img.style.width = ''; img.style.margin = '';
+      const w = img.getBoundingClientRect().width, h = img.getBoundingClientRect().height, over = sc.scrollHeight - sc.clientHeight;
+      const k = Math.max(min, (h - over - 2) / h);
+      if (k < 1) { img.style.width = Math.round(w * k) + 'px'; img.style.margin = '0 auto ' + getComputedStyle(img).marginBottom; }
+    };
+    shrink(0.88);
+    if (fits(sc)) return;
+    if (img) { img.style.width = ''; img.style.margin = ''; }
+    const ntxt = nextPg && nextPg.querySelector('.txt');
+    if (ntxt) { const by = op.querySelector('.by'), dek = op.querySelector('.dek'); if (by) ntxt.prepend(by); if (dek) ntxt.prepend(dek); }
+    if (!fits(sc)) op.querySelector('h2')?.remove();
+    shrink(0.75);
   }
   function paginate(book) {
     let pages = [...book.querySelectorAll('.page')].sort((a, b) => +a.dataset.i - +b.dataset.i);
-    pages.forEach(fitOpener);
+    pages.forEach((pg, k) => fitOpener(pg, pages[k + 1]));
     for (let k = 1; k < pages.length; k++) {
       const pg = pages[k], sc = pg.querySelector('.scroll'), txt = sc.querySelector('.txt');
       if (!txt || fits(sc)) continue;
