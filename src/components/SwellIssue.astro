@@ -148,8 +148,8 @@ if (fm.swellAccent) coverTitle = coverTitle.replace(new RegExp(`(${fm.swellAccen
   /* Article pages */
   .swell .sheet { background: var(--ink); color: rgba(247,241,238,.86); }
   /* Text scrolls inside its own area, which always stops above the TURN THE PAGE footer. */
-  .swell .sheet .scroll { position: absolute; left: 0; right: 0; top: 0; bottom: max(15cqw, 74px); overflow-y: auto; padding: 7cqw 8cqw 30px; scrollbar-width: thin; scrollbar-color: #3a3540 transparent;
-    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent); }
+  .swell .sheet .scroll { position: absolute; left: 0; right: 0; top: 0; bottom: max(15cqw, 74px); overflow-y: auto; padding: 7cqw 8cqw 30px; scrollbar-width: thin; scrollbar-color: #3a3540 transparent; }
+  .swell .sheet .scroll.over { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent); }
   .swell .runhead { display: flex; justify-content: space-between; font-size: clamp(10px, 1.71cqw, 13px); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--mag); padding-bottom: 14px; border-bottom: 1px solid rgba(247,241,238,.16); margin-bottom: 4%; }
   .swell .sheet h2 { font-family: "Gloock", "Gloock Fallback G", "Gloock Fallback N", "Gloock Fallback T", "Gloock Fallback D", Georgia, serif; font-weight: 400; font-size: clamp(22px, 5.26cqw, 40px); line-height: 1.1; color: #F7F1EE; margin-bottom: 4%; }
   .swell .sheet .txt { font-size: clamp(12px, 2.5cqw, 19px); line-height: 1.65; }
@@ -186,39 +186,109 @@ if (fm.swellAccent) coverTitle = coverTitle.replace(new RegExp(`(${fm.swellAccen
   if (document.fonts && document.fonts.load) {
     Promise.race([Promise.all([document.fonts.load('400 1em Gloock'), document.fonts.load('600 1em Poppins')]), new Promise((r) => setTimeout(r, 1200))]).then(swellReady, swellReady);
   } else swellReady();
-  // On phones, make the magazine taller so the longest page's text fits without scrolling.
-  const swellFit = () => document.querySelectorAll('[data-swell] .book').forEach((book) => {
-    book.style.height = '';
-    if (book.clientWidth >= 560) return;
-    let need = 0;
-    book.querySelectorAll('.sheet .scroll').forEach((s) => { need = Math.max(need, s.scrollHeight - s.clientHeight); });
-    if (need > 0) book.style.height = Math.min(book.clientHeight + need + 6, book.clientWidth * 2.7) + 'px';
-  });
-  swellFit();
-  window.addEventListener('load', swellFit);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(swellFit);
-  if ('ResizeObserver' in window) {
-    const widths = new WeakMap();
-    const ro = new ResizeObserver((entries) => entries.forEach((en) => {
-      const w = Math.round(en.contentRect.width);
-      if (widths.get(en.target) !== w) { widths.set(en.target, w); swellFit(); }
-    }));
-    document.querySelectorAll('[data-swell] .book').forEach((b) => ro.observe(b));
-  }
   if ('IntersectionObserver' in window) {
     const seen = new Set();
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => { en.isIntersecting ? seen.add(en.target) : seen.delete(en.target); });
       document.documentElement.classList.toggle('swell-nav-in', seen.size > 0);
     });
-    document.querySelectorAll('[data-swell] .nav, [data-swell] .grab').forEach((n) => io.observe(n));
+    document.querySelectorAll('[data-swell] .nav').forEach((n) => io.observe(n));
+    window.swellObserveCorners = (root) => { seen.forEach((n) => { if (!n.isConnected) seen.delete(n); }); root.querySelectorAll('.grab').forEach((n) => io.observe(n)); };
   }
+  // Pages that are too long for the magazine are split onto extra pages, measured on the reader's own screen,
+  // so the text always stops above TURN THE PAGE. Re-done when the magazine changes width.
+  const fits = (sc) => sc.scrollHeight <= sc.clientHeight + 1;
+  function splitList(list, sc, into) {
+    // move list items from the end into a new list on the next page until this page fits
+    const nl = list.cloneNode(false); into.prepend(nl);
+    const start = +(list.getAttribute('start') || 1);
+    while (!fits(sc) && list.children.length > 1) nl.prepend(list.lastElementChild);
+    if (list.tagName === 'OL') nl.setAttribute('start', String(start + list.children.length));
+    if (!nl.children.length) nl.remove();
+  }
+  function splitPara(para, sc, into) {
+    // move words from the end of a paragraph to a new paragraph on the next page until this page fits
+    const np = para.cloneNode(false); into.prepend(np);
+    while (!fits(sc) && para.childNodes.length) {
+      const last = para.lastChild;
+      if (last.nodeType === 3) {
+        const t = last.textContent, cut = t.trimEnd().lastIndexOf(' ');
+        if (cut > 0) { last.textContent = t.slice(0, cut); np.prepend(document.createTextNode(t.slice(cut))); }
+        else np.prepend(last);
+      } else np.prepend(last);
+    }
+    if (np.firstChild && np.firstChild.nodeType === 3) np.firstChild.textContent = np.firstChild.textContent.replace(/^\s+/, '');
+    if (!para.textContent.trim()) { while (para.firstChild) np.prepend(para.lastChild); para.remove(); }
+    if (!np.childNodes.length) np.remove();
+  }
+  function fitOpener(pg) {
+    const sc = pg.querySelector('.scroll'), img = sc && sc.querySelector('.opener img');
+    if (!img || fits(sc)) return;
+    const h = img.getBoundingClientRect().height, over = sc.scrollHeight - sc.clientHeight;
+    img.style.height = Math.max(h * 0.4, h - over - 2) + 'px'; img.style.objectFit = 'cover';
+  }
+  function paginate(book) {
+    let pages = [...book.querySelectorAll('.page')].sort((a, b) => +a.dataset.i - +b.dataset.i);
+    pages.forEach(fitOpener);
+    for (let k = 1; k < pages.length; k++) {
+      const pg = pages[k], sc = pg.querySelector('.scroll'), txt = sc.querySelector('.txt');
+      if (!txt || fits(sc)) continue;
+      const np = pg.cloneNode(true);
+      const ntxt = np.querySelector('.txt'); ntxt.innerHTML = '';
+      np.querySelector('.scroll h2')?.remove();
+      let moved = 0;
+      while (!fits(sc) && txt.children.length > 1) {
+        const last = txt.lastElementChild;
+        ntxt.prepend(last); moved++;
+      }
+      if (!fits(sc) && txt.children.length === 1 && /^(UL|OL)$/.test(txt.firstElementChild.tagName)) splitList(txt.firstElementChild, sc, ntxt);
+      if (!fits(sc) && txt.children.length === 1 && txt.firstElementChild.tagName === 'P') splitPara(txt.firstElementChild, sc, ntxt);
+      // the first block that went over may partly fit: bring back as much of a paragraph or list as fits
+      const first = ntxt.firstElementChild;
+      if (moved && first && first.tagName === 'P') { txt.append(first); splitPara(first, sc, ntxt); }
+      if (moved && first && /^(UL|OL)$/.test(first.tagName) && first.children.length > 1) {
+        const back = first.cloneNode(false); txt.append(back);
+        while (first.children.length > 1) { back.append(first.firstElementChild); if (!fits(sc)) { first.prepend(back.lastElementChild); break; } }
+        if (!back.children.length) back.remove();
+        else if (first.tagName === 'OL') first.setAttribute('start', String(+(back.getAttribute('start') || 1) + back.children.length));
+      }
+      if (!ntxt.children.length) continue;
+      pg.after(np); pages.splice(k + 1, 0, np);
+    }
+    const n = pages.length;
+    pages.forEach((pg, i) => {
+      pg.dataset.i = String(i); pg.style.zIndex = String(100 - i);
+      pg.querySelectorAll('.pg').forEach((e) => { e.textContent = `p. ${i + 1} of ${n}`; });
+      const sc = pg.querySelector('.scroll'); if (sc) sc.classList.toggle('over', !fits(sc));
+      if (i === 0) return;
+      const face = pg.querySelector('.face'), foot = face.querySelector('.foot');
+      foot.querySelector('.turn')?.remove(); face.querySelectorAll('.curl,.fold,.grab').forEach((e) => e.remove());
+      const t = i < n - 1 ? Object.assign(document.createElement('button'), { className: 'turn', type: 'button', textContent: 'TURN THE PAGE' })
+        : Object.assign(document.createElement('a'), { className: 'turn', href: '/blog/', textContent: 'BACK TO THE BLOG' });
+      if (i === n - 1) t.style.textDecoration = 'none';
+      foot.prepend(t);
+      if (i < n - 1) face.insertAdjacentHTML('beforeend', '<div class="curl"></div><div class="fold"><i></i></div>');
+    });
+  }
+
   document.querySelectorAll('[data-swell]').forEach((root) => {
   const inView = () => { const r = root.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
-  const pages = [...root.querySelectorAll('.page')].sort((a, b) => +a.dataset.i - +b.dataset.i);
-  let cur = 0;
+  const book = root.querySelector('.book');
+  const original = book.innerHTML;
+  let pages = [], cur = 0, width = 0;
   const prev = root.querySelector('.prev'), next = root.querySelector('.next');
   function update() { prev.disabled = cur === 0; next.disabled = cur === pages.length - 1; }
+  function build() {
+    const w = Math.round(book.getBoundingClientRect().width);
+    if (!w || w === width) return;
+    if (width) book.innerHTML = original; // width changed: start again from the original pages
+    width = w;
+    paginate(book);
+    pages = [...book.querySelectorAll('.page')].sort((a, b) => +a.dataset.i - +b.dataset.i);
+    pages.slice(0, -1).forEach((p) => { const g = document.createElement('div'); g.className = 'grab'; g.title = 'Drag to turn the page'; p.querySelector('.face').appendChild(g); });
+    cur = 0; update();
+    if (window.swellObserveCorners) window.swellObserveCorners(root);
+  }
   function turn(dir) {
     if (dir > 0 && cur < pages.length - 1) {
       const p = pages[cur]; p.classList.add('turning', 'flipped');
@@ -231,12 +301,10 @@ if (fm.swellAccent) coverTitle = coverTitle.replace(new RegExp(`(${fm.swellAccen
     update();
   }
   // Turn only from the bottom: the TURN THE PAGE button, or by dragging (or clicking) the folded corner.
-  root.querySelectorAll('.turn[type=button]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); turn(1); }));
+  book.addEventListener('click', (e) => { if (e.target.closest('button.turn')) { e.stopPropagation(); turn(1); } });
   prev.onclick = () => turn(-1); next.onclick = () => turn(1);
   document.addEventListener('keydown', (e) => { if (!inView()) return; if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowLeft') turn(-1); });
 
-  const book = root.querySelector('.book');
-  pages.slice(0, -1).forEach((p) => { const g = document.createElement('div'); g.className = 'grab'; g.title = 'Drag to turn the page'; p.querySelector('.face').appendChild(g); });
   let drag = null;
   book.addEventListener('pointerdown', (e) => {
     const g = e.target.closest('.grab'); if (!g) return;
@@ -259,10 +327,16 @@ if (fm.swellAccent) coverTitle = coverTitle.replace(new RegExp(`(${fm.swellAccen
   };
   book.addEventListener('pointerup', end); book.addEventListener('pointercancel', end);
 
-  // Swipe anywhere else on a phone.
-  let x0 = null;
-  book.addEventListener('touchstart', (e) => { x0 = e.target.closest('.grab') ? null : e.touches[0].clientX; }, { passive: true });
-  book.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) turn(dx < 0 ? 1 : -1); x0 = null; });
-  update();
+  // Swipe on a phone: only a clearly sideways swipe turns the page, so scrolling the page never does.
+  let t0 = null;
+  book.addEventListener('touchstart', (e) => { t0 = e.target.closest('.grab') ? null : { x: e.touches[0].clientX, y: e.touches[0].clientY }; }, { passive: true });
+  book.addEventListener('touchend', (e) => {
+    if (!t0) return; const dx = e.changedTouches[0].clientX - t0.x, dy = e.changedTouches[0].clientY - t0.y; t0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy)) turn(dx < 0 ? 1 : -1);
+  });
+
+  build();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { width = 0; book.innerHTML = original; build(); });
+  if ('ResizeObserver' in window) new ResizeObserver(() => build()).observe(book);
   });
 </script>
