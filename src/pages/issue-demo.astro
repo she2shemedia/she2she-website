@@ -1,0 +1,162 @@
+---
+// PREVIEW ONLY: She2She Issue page-flip demo. Not linked from the site and marked noindex.
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/600.css';
+import '@fontsource/poppins/700.css';
+import '@fontsource/gloock/latin-400.css';
+
+const raw = Object.values(import.meta.glob('../content/held/issue-demo-free-website-audit.md', { query: '?raw', import: 'default', eager: true }))[0] as string;
+const fm = Object.fromEntries([...raw.matchAll(/^(\w+):\s*"?(.*?)"?$/gm)].map((m) => [m[1], m[2]]));
+const body = raw.replace(/^---[\s\S]*?---\s*/, '');
+
+// Tiny markdown helper: paragraphs, **bold**, [links](url).
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const inline = (s: string) => esc(s)
+  .replace(/\*\*\[(.+?)\]\((.+?)\)\*\*/g, '<a class="dl" href="$2">$1</a>')
+  .replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2">$1</a>')
+  .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+const toHtml = (md: string) => md.trim().split(/\n\s*\n/).map((p) => `<p>${inline(p.trim())}</p>`).join('');
+
+// One page per ### section; the opening section is page 2.
+const parts = body.split(/^### /m);
+const pages = [{ heading: '', html: toHtml(parts[0]) }, ...parts.slice(1).map((s) => {
+  const [h, ...rest] = s.split('\n');
+  return { heading: h.trim(), html: toHtml(rest.join('\n')) };
+})];
+const total = pages.length + 1;
+const issueNo = '02';
+const dateLabel = 'Dec. 10, 2026';
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>She2She Issue preview</title>
+<style is:global>
+  :root { --mag: #CA328D; --ink: #121014; --paper: #FBF8F6; --cream: #F6F4F1; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--cream); font-family: Poppins, Arial, sans-serif; color: #1d1a1c; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 32px 16px; }
+  .wrap { width: min(760px, 100%); }
+  .book { position: relative; width: 100%; aspect-ratio: 760 / 1040; perspective: 2600px; }
+  .under { position: absolute; inset: 0; background: #fff; border: 1px solid rgba(0,0,0,.1); }
+  .under.u1 { transform: translate(7px, 6px); } .under.u2 { transform: translate(14px, 12px); }
+  .page { position: absolute; inset: 0; transform-origin: left center; transform-style: preserve-3d;
+          transition: transform 1s cubic-bezier(.45,.05,.2,1); cursor: pointer; }
+  .page.flipped { transform: rotateY(-178deg); pointer-events: none; }
+  .page.gone { visibility: hidden; }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden;
+          box-shadow: 0 24px 50px rgba(0,0,0,.16); }
+  .back { transform: rotateY(180deg); background: linear-gradient(90deg, #e9e4e0, #f7f3f0); }
+  .face::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 1s;
+                 background: linear-gradient(90deg, rgba(0,0,0,.25), rgba(0,0,0,0) 40%); }
+  .page.turning .face::after { opacity: 1; }
+
+  /* Cover */
+  .cover { background: var(--ink); color: #F7F1EE; }
+  .top { position: absolute; left: 7.4%; right: 7.4%; top: 4.2%; display: flex; justify-content: space-between; font-size: clamp(12px, 2.6vw, 20px); font-weight: 600; }
+  .mast { position: absolute; left: 0; right: 0; top: 9.6%; text-align: center; font-family: Gloock, Georgia, serif; font-size: clamp(48px, 14.7vw, 112px); line-height: 1; }
+  .mast span { color: var(--mag); }
+  .ctitle { position: absolute; left: 10%; right: 10%; top: 24%; text-align: center; font-family: Gloock, Georgia, serif; font-size: clamp(20px, 5.2vw, 40px); line-height: 1.15; color: #F7F1EE; }
+  .ctitle em { font-style: normal; color: var(--mag); }
+  .slot { position: absolute; left: 12.6%; right: 12.6%; top: 40%; bottom: 17%; border: 2px dashed rgba(255,255,255,.28); border-radius: 22px;
+          background: rgba(255,255,255,.06); display: flex; align-items: center; justify-content: center; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: rgba(247,241,238,.6); text-align: center; padding: 12px; }
+
+  /* Footer on every page */
+  .foot { position: absolute; right: 19.7%; bottom: 5%; display: flex; align-items: baseline; gap: 14px; }
+  .turn { font-size: clamp(12px, 2.7vw, 20px); font-weight: 700; letter-spacing: .12em; border-bottom: 3px solid currentColor; padding-bottom: 2px; background: none; border-top: 0; border-left: 0; border-right: 0; color: inherit; font-family: inherit; cursor: pointer; }
+  .pg { font-size: clamp(11px, 2.4vw, 18px); opacity: .65; }
+  .curl { position: absolute; right: 0; bottom: 0; width: 13.7%; aspect-ratio: 1; clip-path: polygon(100% 0, 100% 100%, 0 100%); background: rgba(0,0,0,.28); }
+  .fold { position: absolute; right: 0; bottom: 0; width: 13.7%; aspect-ratio: 1; filter: drop-shadow(-4px -4px 6px rgba(0,0,0,.3)); transition: width .25s; }
+  .fold i { position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 0 100%); background: linear-gradient(315deg, #e7e1dd 0%, #fff 60%); }
+  .page:hover .fold, .page:hover .curl { width: 16%; }
+
+  /* Article pages */
+  .sheet { background: var(--paper); color: #1d1a1c; padding: 7% 8% 14%; }
+  .runhead { display: flex; justify-content: space-between; font-size: clamp(10px, 1.9vw, 13px); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--mag); padding-bottom: 14px; border-bottom: 1px solid #e6dde2; margin-bottom: 4%; }
+  .sheet h2 { font-family: Gloock, Georgia, serif; font-weight: 400; font-size: clamp(22px, 5vw, 40px); line-height: 1.1; color: var(--ink); margin-bottom: 4%; }
+  .sheet .txt { font-size: clamp(12px, 2.5vw, 19px); line-height: 1.65; }
+  .sheet p + p { margin-top: .9em; }
+  .sheet a { color: #A8256F; text-underline-offset: 3px; }
+  .sheet a.dl { display: inline-block; background: var(--mag); color: #fff; text-decoration: none; padding: .55em 1.1em; border-radius: 999px; font-weight: 600; }
+  .sheet .foot { color: var(--ink); }
+  .sheet .curl { background: rgba(0,0,0,.12); }
+
+
+  .nav { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; font-size: 14px; }
+  .nav button { font: 600 14px Poppins, Arial, sans-serif; background: none; border: 2px solid var(--ink); border-radius: 999px; padding: 10px 20px; cursor: pointer; }
+  .nav button:disabled { opacity: .3; cursor: default; }
+  .hint { color: #6b6266; }
+  @media (prefers-reduced-motion: reduce) { .page { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="book" id="book" aria-live="polite">
+    <div class="under u2"></div><div class="under u1"></div>
+
+    {[...pages].reverse().map((p, ri) => {
+      const i = pages.length - ri; // page index 1..n (cover is 0)
+      return (
+        <article class="page" data-i={i} style={`z-index:${100 - i}`}>
+          <div class="face sheet">
+            <div class="runhead"><span>She2She · No. {issueNo}</span><span>{dateLabel}</span></div>
+            {p.heading && <h2>{p.heading}</h2>}
+            {!p.heading && <h2>{fm.title}</h2>}
+            <div class="txt" set:html={p.html} />
+            <div class="foot">
+              {i < pages.length ? <button class="turn" type="button">TURN THE PAGE</button> : <a class="turn" href="/blog/" style="text-decoration:none">BACK TO THE BLOG</a>}
+              <span class="pg">p. {i + 1} of {total}</span>
+            </div>
+            {i < pages.length && <><div class="curl"></div><div class="fold"><i></i></div></>}
+          </div>
+          <div class="face back"></div>
+        </article>
+      );
+    })}
+
+    <article class="page" data-i="0" style="z-index:100">
+      <div class="face cover">
+        <div class="top"><span>No. {issueNo}</span><span>{dateLabel}</span></div>
+        <div class="mast">She<span>2</span>She</div>
+        <div class="ctitle">What a free website audit <em>actually</em> looks like</div>
+        <div class="slot">Your animation goes here</div>
+        <div class="foot"><button class="turn" type="button">TURN THE PAGE</button><span class="pg">p. 1 of {total}</span></div>
+        <div class="curl"></div><div class="fold"><i></i></div>
+      </div>
+      <div class="face back"></div>
+    </article>
+  </div>
+  <div class="nav">
+    <button id="prev" type="button" disabled>← Back</button>
+    <span class="hint">Click, swipe or use the arrow keys</span>
+    <button id="next" type="button">Next →</button>
+  </div>
+</div>
+<script>
+  const pages = [...document.querySelectorAll('.page')].sort((a, b) => +a.dataset.i - +b.dataset.i);
+  let cur = 0;
+  const prev = document.getElementById('prev'), next = document.getElementById('next');
+  function update() { prev.disabled = cur === 0; next.disabled = cur === pages.length - 1; }
+  function turn(dir) {
+    if (dir > 0 && cur < pages.length - 1) {
+      const p = pages[cur]; p.classList.add('turning', 'flipped');
+      setTimeout(() => { p.classList.remove('turning'); if (p.classList.contains('flipped')) p.classList.add('gone'); }, 1000); cur++;
+    } else if (dir < 0 && cur > 0) {
+      cur--; const p = pages[cur]; p.classList.remove('gone'); p.classList.add('turning');
+      requestAnimationFrame(() => p.classList.remove('flipped'));
+      setTimeout(() => p.classList.remove('turning'), 1000);
+    }
+    update();
+  }
+  pages.forEach((p) => p.addEventListener('click', (e) => { if (e.target.closest('a')) return; turn(1); }));
+  prev.onclick = () => turn(-1); next.onclick = () => turn(1);
+  document.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowLeft') turn(-1); });
+  let x0 = null;
+  document.getElementById('book').addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  document.getElementById('book').addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) turn(dx < 0 ? 1 : -1); x0 = null; });
+  update();
+</script>
+</body>
+</html>
