@@ -19,7 +19,7 @@ const toHtml = (md: string) => md.trim().split(/\n\s*\n/).map((p) => `<p>${inlin
 
 // One page per ### section; the opening section is page 2.
 const parts = body.split(/^### /m);
-const pages = [{ heading: '', html: toHtml(parts[0]) }, ...parts.slice(1).map((s) => {
+const pages = [{ opener: true, heading: '', html: '' }, { heading: '', html: toHtml(parts[0]) }, ...parts.slice(1).map((s) => {
   const [h, ...rest] = s.split('\n');
   return { heading: h.trim(), html: toHtml(rest.join('\n')) };
 })];
@@ -83,6 +83,9 @@ const dateLabel = 'Dec. 10, 2026';
   .sheet h2 { font-family: Gloock, Georgia, serif; font-weight: 400; font-size: clamp(22px, 5vw, 40px); line-height: 1.1; color: #F7F1EE; margin-bottom: 4%; }
   .sheet .txt { font-size: clamp(12px, 2.5vw, 19px); line-height: 1.65; }
   .sheet p + p { margin-top: .9em; }
+  .opener img { width: 100%; height: auto; border-radius: 14px; display: block; margin-bottom: 5%; }
+  .opener .dek { font-size: clamp(13px, 2.6vw, 20px); line-height: 1.55; color: rgba(247,241,238,.8); }
+  .opener .by { margin-top: 1.2em; font-size: clamp(10px, 1.9vw, 13px); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--mag); }
   .sheet a { color: var(--mag); text-underline-offset: 3px; }
   .sheet strong { color: var(--mag); font-weight: 600; }
   .sheet a.dl { display: inline-block; background: var(--mag); color: #fff; text-decoration: none; padding: .55em 1.1em; border-radius: 999px; font-weight: 600; }
@@ -108,9 +111,19 @@ const dateLabel = 'Dec. 10, 2026';
         <article class="page" data-i={i} style={`z-index:${100 - i}`}>
           <div class="face sheet">
             <div class="runhead"><span>The Swell · No. {issueNo}</span><span>{dateLabel}</span></div>
-            {p.heading && <h2>{p.heading}</h2>}
-            {!p.heading && <h2>{fm.title}</h2>}
-            <div class="txt" set:html={p.html} />
+            {p.opener ? (
+              <div class="opener">
+                <img src={fm.image} alt="" width="940" height="788" />
+                <h2>{fm.title}</h2>
+                <p class="dek">{fm.description}</p>
+                <p class="by">By Anita Marie</p>
+              </div>
+            ) : (
+              <>
+                {p.heading && <h2>{p.heading}</h2>}
+                <div class="txt" set:html={p.html} />
+              </>
+            )}
             <div class="foot">
               {i < pages.length ? <button class="turn" type="button">TURN THE PAGE</button> : <a class="turn" href="/blog/" style="text-decoration:none">BACK TO THE BLOG</a>}
               <span class="pg">p. {i + 1} of {total}</span>

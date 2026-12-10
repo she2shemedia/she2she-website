@@ -2,7 +2,7 @@
 title: "What a Free Website Audit Actually Looks Like"
 date: "2026-12-10"
 author: "Anita Marie"
-description: "Demo copy of the Dec 10 post for the She2She Issue page-flip preview."
+description: "What you get from a She2She Media free website audit, what the full report covers, and a sample report you can download."
 image: "/images/blog/what-a-free-website-audit-actually-looks-like.jpg"
 ---
 
