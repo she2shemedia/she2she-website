@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { posts, formatDate, inSwell } from '../../posts';
+import { posts, formatDate, inSwell, swellNo } from '../../posts';
+import SwellIssue from '../../components/SwellIssue.astro';
 
 const [latest, ...rest] = posts;
 
@@ -21,19 +22,18 @@ const [latest, ...rest] = posts;
   <section class="section list">
     <div class="container layout">
       <div class="main">
-        {latest && (
+        {latest && inSwell(latest) ? (
+          <div class="swell-hero">
+            <SwellIssue post={latest} no={swellNo(latest.slug)!} />
+            <p class="swell-alt">Prefer to scroll? <a href={`/post/${latest.slug}/`}>Read this week's post as a regular page</a>.</p>
+          </div>
+        ) : latest && (
           <a class="hero" href={`/post/${latest.slug}/`}>
             <span class="date"><span class="tag">Latest post</span>{formatDate(latest.frontmatter.date)}</span>
             <h2>{latest.frontmatter.title}</h2>
             <img src={latest.frontmatter.image} alt="" width="940" height="788" />
             <p>{latest.frontmatter.description}</p>
             <span class="more">Read the post <span aria-hidden="true">→</span></span>
-          </a>
-        )}
-        {latest && inSwell(latest) && (
-          <a class="swell-link" href={`/swell/${latest.slug}/`}>
-            <span class="swell-name">The Swell</span>
-            <span>Flip through this week's issue <span aria-hidden="true">→</span></span>
           </a>
         )}
 
@@ -91,9 +91,9 @@ const [latest, ...rest] = posts;
   .more { display: inline-block; margin-top: 14px; font-weight: 600; color: var(--magenta-dark); }
   .hero:hover .more { text-decoration: underline; text-underline-offset: 4px; }
 
-  .swell-link { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: -28px 0 56px; padding: 18px 24px; border-radius: 16px; background: #121014; color: #F7F1EE; text-decoration: none; font-weight: 600; font-size: 15px; }
-  .swell-link .swell-name { font-family: var(--serif); font-size: 1.5rem; font-weight: 400; }
-  .swell-link:hover { background: var(--magenta); }
+  .swell-hero { margin-bottom: 56px; }
+  .swell-alt { margin-top: 14px; font-size: 14px; color: var(--muted); text-align: center; }
+  .swell-alt a { color: var(--magenta-dark); }
 
   /* Two columns: past posts and sidebar */
   .layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 56px; align-items: start; }
