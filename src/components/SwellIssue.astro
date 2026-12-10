@@ -186,13 +186,32 @@ if (fm.swellAccent) coverTitle = coverTitle.replace(new RegExp(`(${fm.swellAccen
   if (document.fonts && document.fonts.load) {
     Promise.race([Promise.all([document.fonts.load('400 1em Gloock'), document.fonts.load('600 1em Poppins')]), new Promise((r) => setTimeout(r, 1200))]).then(swellReady, swellReady);
   } else swellReady();
+  // On phones, make the magazine taller so the longest page's text fits without scrolling.
+  const swellFit = () => document.querySelectorAll('[data-swell] .book').forEach((book) => {
+    book.style.height = '';
+    if (book.clientWidth >= 560) return;
+    let need = 0;
+    book.querySelectorAll('.sheet .scroll').forEach((s) => { need = Math.max(need, s.scrollHeight - s.clientHeight); });
+    if (need > 0) book.style.height = Math.min(book.clientHeight + need + 6, book.clientWidth * 2.7) + 'px';
+  });
+  swellFit();
+  window.addEventListener('load', swellFit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(swellFit);
+  if ('ResizeObserver' in window) {
+    const widths = new WeakMap();
+    const ro = new ResizeObserver((entries) => entries.forEach((en) => {
+      const w = Math.round(en.contentRect.width);
+      if (widths.get(en.target) !== w) { widths.set(en.target, w); swellFit(); }
+    }));
+    document.querySelectorAll('[data-swell] .book').forEach((b) => ro.observe(b));
+  }
   if ('IntersectionObserver' in window) {
     const seen = new Set();
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => { en.isIntersecting ? seen.add(en.target) : seen.delete(en.target); });
       document.documentElement.classList.toggle('swell-nav-in', seen.size > 0);
     });
-    document.querySelectorAll('[data-swell] .nav').forEach((n) => io.observe(n));
+    document.querySelectorAll('[data-swell] .nav, [data-swell] .grab').forEach((n) => io.observe(n));
   }
   document.querySelectorAll('[data-swell]').forEach((root) => {
   const inView = () => { const r = root.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
