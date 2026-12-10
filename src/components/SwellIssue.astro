@@ -90,6 +90,11 @@ if (fm.swellAccent) coverTitle = coverTitle.replace(new RegExp(`(${fm.swellAccen
 </div>
 </div>
 <style is:global>
+  /* On phones, the chat button steps aside while the magazine's Back/Next row is on screen (unless the chat is open). */
+  #chat { transition: opacity .25s ease, transform .25s ease; }
+  @media (max-width: 760px) {
+    html.swell-nav-in #chat:not(:has(.panel:not([hidden]))) { opacity: 0; transform: translateY(24px); pointer-events: none; }
+  }
   .swell .cover .mast, .swell .cover .tag2, .swell .cover .ctitle, .swell .cover .top { transition: opacity .35s ease; }
   .swell:not(.ready) .cover .mast, .swell:not(.ready) .cover .tag2, .swell:not(.ready) .cover .ctitle, .swell:not(.ready) .cover .top { opacity: 0; }
 
@@ -181,6 +186,14 @@ if (fm.swellAccent) coverTitle = coverTitle.replace(new RegExp(`(${fm.swellAccen
   if (document.fonts && document.fonts.load) {
     Promise.race([Promise.all([document.fonts.load('400 1em Gloock'), document.fonts.load('600 1em Poppins')]), new Promise((r) => setTimeout(r, 1200))]).then(swellReady, swellReady);
   } else swellReady();
+  if ('IntersectionObserver' in window) {
+    const seen = new Set();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { en.isIntersecting ? seen.add(en.target) : seen.delete(en.target); });
+      document.documentElement.classList.toggle('swell-nav-in', seen.size > 0);
+    });
+    document.querySelectorAll('[data-swell] .nav').forEach((n) => io.observe(n));
+  }
   document.querySelectorAll('[data-swell]').forEach((root) => {
   const inView = () => { const r = root.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
   const pages = [...root.querySelectorAll('.page')].sort((a, b) => +a.dataset.i - +b.dataset.i);
