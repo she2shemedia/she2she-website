@@ -2,6 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { posts, formatDate } from '../../posts';
+
+const [latest, ...rest] = posts;
+
 ---
 <Base
   title="Website & Marketing Tips for Women Business Owners | She2She Media"
@@ -14,30 +17,106 @@ import { posts, formatDate } from '../../posts';
       <p class="lead">Practical, jargon-free advice for women who run their own businesses.</p>
     </div>
   </section>
+
   <section class="section list">
-    <div class="container grid" data-stagger>
-      {posts.map((p) => (
-        <a class="post" href={`/post/${p.slug}/`}>
-          <img src={p.frontmatter.image} alt="" width="940" height="788" loading="lazy" />
-          <span class="date">{formatDate(p.frontmatter.date)}</span>
-          <h2>{p.frontmatter.title}</h2>
-          <p>{p.frontmatter.description}</p>
-        </a>
-      ))}
+    <div class="container layout">
+      <div class="main">
+        {latest && (
+          <a class="hero" href={`/post/${latest.slug}/`}>
+            <span class="date"><span class="tag">Latest post</span>{formatDate(latest.frontmatter.date)}</span>
+            <h2>{latest.frontmatter.title}</h2>
+            <img src={latest.frontmatter.image} alt="" width="940" height="788" />
+            <p>{latest.frontmatter.description}</p>
+            <span class="more">Read the post <span aria-hidden="true">→</span></span>
+          </a>
+        )}
+
+        <h2 class="col-head past-head">More from the blog</h2>
+        <ul class="rows" data-stagger>
+          {rest.map((p) => (
+            <li>
+              <a class="row" href={`/post/${p.slug}/`}>
+                <img src={p.frontmatter.image} alt="" width="940" height="788" loading="lazy" />
+                <div>
+                  <span class="date">{formatDate(p.frontmatter.date)}</span>
+                  <h3>{p.frontmatter.title}</h3>
+                  <p>{p.frontmatter.description}</p>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <aside class="side">
+        <div class="box">
+          <h2 class="col-head">All articles</h2>
+          <ul class="picks">
+            {posts.map((p) => (
+              <li><a href={`/post/${p.slug}/`}>{p.frontmatter.title}</a></li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="box audit">
+          <img src="/images/free-audit-sticker.webp" alt="" width="480" height="598" loading="lazy" />
+          <span class="eyebrow">Free website audit</span>
+          <p class="box-head">Not sure what to fix first?</p>
+          <p>Send me your website and I'll email you your top 3 fixes, in plain English.</p>
+          <a class="btn" href="/free-audit/">Get your free audit</a>
+        </div>
+      </aside>
     </div>
   </section>
+
   <CtaBand heading="Rather talk it through?" body="A free 30-minute consultation is often faster than another blog post." />
 </Base>
 <style>
   .intro { padding-bottom: 16px; }
   .list { padding-top: 32px; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-  .post { text-decoration: none; color: var(--text); display: flex; flex-direction: column; }
-  .post img { border-radius: 18px; margin-bottom: 16px; border: 1px solid var(--line); }
-  .post h2 { font-size: 1.2rem; line-height: 1.35; margin-bottom: .4em; }
-  .post:hover h2 { color: var(--magenta-dark); text-decoration: underline; text-underline-offset: 4px; }
-  .post p { color: var(--muted); font-size: 15px; }
-  .date { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-  @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+
+  /* Latest post: big, in the main column */
+  .hero { display: block; text-decoration: none; color: var(--text); margin-bottom: 56px; }
+  .hero h2 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); line-height: 1.1; margin: 8px 0 22px; color: var(--ink); }
+  .hero img { width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(0,0,0,.08); margin-bottom: 20px; }
+  .hero p { color: var(--muted); font-size: 17px; line-height: 1.6; max-width: 640px; }
+  .hero:hover h2 { color: var(--magenta-dark); }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--magenta-dark); margin-right: 12px; }
+  .more { display: inline-block; margin-top: 14px; font-weight: 600; color: var(--magenta-dark); }
+  .hero:hover .more { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Two columns: past posts and sidebar */
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 56px; align-items: start; }
+  .col-head { font-family: var(--sans); font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); padding-bottom: 14px; border-bottom: 2px solid var(--ink); margin-bottom: 8px; }
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows li { border-bottom: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: center; padding: 22px 0; text-decoration: none; color: var(--text); }
+  .row img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); }
+  .row h3 { font-size: 1.2rem; line-height: 1.3; margin: 2px 0 6px; }
+  .row p { color: var(--muted); font-size: 15px; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .row:hover h3 { color: var(--magenta-dark); text-decoration: underline; text-underline-offset: 4px; }
+  .date { font-size: 13px; color: var(--muted); }
+
+  /* Sidebar */
+  .side { display: flex; flex-direction: column; gap: 32px; }
+  .box.audit { background: var(--magenta-soft); border-radius: 22px; padding: 28px 26px 30px; text-align: center; }
+  .audit img { width: 170px; height: auto; margin: 0 auto 14px; display: block; filter: drop-shadow(0 8px 14px rgba(0,0,0,.18)); }
+  .audit .eyebrow { margin-bottom: 6px; }
+  .audit .box-head { font-size: 1.5rem; }
+  .box-head { font-family: var(--serif); font-size: 1.5rem; line-height: 1.15; color: var(--ink); margin-bottom: 8px; }
+  .audit p { font-size: 15px; }
+  .audit .btn { margin-top: 18px; padding: 14px 24px; font-size: 15px; }
+  .picks { margin: 0; padding: 0; list-style: none; counter-reset: pick; }
+  .picks li { padding: 11px 0; border-bottom: 1px solid var(--line); line-height: 1.4; }
+  .picks a { display: block; color: var(--text); text-decoration: none; font-weight: 500; line-height: 1.4; font-size: 14px; }
+  .picks a:hover { color: var(--magenta-dark); text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; gap: 48px; }
+  }
+  @media (max-width: 760px) {
+    .row { grid-template-columns: 120px 1fr; gap: 16px; align-items: start; padding: 18px 0; }
+    .row h3 { font-size: 1.05rem; }
+    .row p { display: none; }
+  }
 </style>
