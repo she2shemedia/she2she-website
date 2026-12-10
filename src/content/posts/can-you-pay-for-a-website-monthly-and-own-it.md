@@ -4,6 +4,7 @@ date: "2026-12-03"
 author: "Anita Marie"
 description: "Yes, if it's a payment plan rather than a subscription. How to tell the two apart, and what to ask before you sign."
 image: "/images/blog/can-you-pay-for-a-website-monthly-and-own-it.jpg"
+swellAccent: "own it"
 ---
 
 Yes. You can spread the cost of a website over monthly payments and still own it at the end, as long as the plan is a payment plan for a site that becomes yours. Many monthly website deals work differently: you pay every month for as long as you want a website, and when the payments stop, the site goes with them. Both get advertised as "a website for $X a month," so it's worth knowing which one you're looking at before you sign.
