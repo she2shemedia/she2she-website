@@ -41,6 +41,7 @@ if (fm.swellAccent) coverTitle = coverTitle.replace(new RegExp(`(${fm.swellAccen
       return (
         <article class="page" data-i={i} style={`z-index:${100 - i}`}>
           <div class="face sheet">
+            <div class="scroll">
             <div class="runhead"><span>The Swell · No. {no}</span><span>{dateLabel}</span></div>
             {p.opener ? (
               <div class="opener">
@@ -55,6 +56,7 @@ if (fm.swellAccent) coverTitle = coverTitle.replace(new RegExp(`(${fm.swellAccen
                 <div class="txt" set:html={p.html} />
               </>
             )}
+            </div>
             <div class="foot">
               {i < pages.length ? <button class="turn" type="button">TURN THE PAGE</button> : <a class="turn" href="/blog/" style="text-decoration:none">BACK TO THE BLOG</a>}
               <span class="pg">p. {i + 1} of {total}</span>
@@ -139,7 +141,10 @@ if (fm.swellAccent) coverTitle = coverTitle.replace(new RegExp(`(${fm.swellAccen
   .swell .face:has(.grab:hover) .fold, .swell .face:has(.grab:hover) .curl { width: 18%; }
 
   /* Article pages */
-  .swell .sheet { background: var(--ink); color: rgba(247,241,238,.86); padding: 7% 8% 14%; }
+  .swell .sheet { background: var(--ink); color: rgba(247,241,238,.86); }
+  /* Text scrolls inside its own area, which always stops above the TURN THE PAGE footer. */
+  .swell .sheet .scroll { position: absolute; left: 0; right: 0; top: 0; bottom: max(15cqw, 74px); overflow-y: auto; padding: 7cqw 8cqw 30px; scrollbar-width: thin; scrollbar-color: #3a3540 transparent;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent); }
   .swell .runhead { display: flex; justify-content: space-between; font-size: clamp(10px, 1.71cqw, 13px); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--mag); padding-bottom: 14px; border-bottom: 1px solid rgba(247,241,238,.16); margin-bottom: 4%; }
   .swell .sheet h2 { font-family: "Gloock", "Gloock Fallback G", "Gloock Fallback N", "Gloock Fallback T", "Gloock Fallback D", Georgia, serif; font-weight: 400; font-size: clamp(22px, 5.26cqw, 40px); line-height: 1.1; color: #F7F1EE; margin-bottom: 4%; }
   .swell .sheet .txt { font-size: clamp(12px, 2.5cqw, 19px); line-height: 1.65; }
@@ -147,7 +152,7 @@ if (fm.swellAccent) coverTitle = coverTitle.replace(new RegExp(`(${fm.swellAccen
   .swell .opener img { width: 100%; height: auto; border-radius: 14px; display: block; margin-bottom: 5%; }
   .swell .opener .dek { font-size: clamp(13px, 2.63cqw, 20px); line-height: 1.55; color: rgba(247,241,238,.8); }
   .swell .opener .by { margin-top: 1.2em; font-size: clamp(10px, 1.71cqw, 13px); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--mag); }
-  .swell .sheet { overflow-y: auto; scrollbar-width: thin; scrollbar-color: #3a3540 transparent; }
+  .swell .sheet { overflow: hidden; }
   .swell .sheet .txt ul, .swell .sheet .txt ol { margin: .9em 0 0 1.2em; }
   .swell .sheet .txt li + li { margin-top: .35em; }
   .swell .sheet .txt li::marker { color: var(--mag); }
