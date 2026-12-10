@@ -5,16 +5,6 @@ import { posts, formatDate } from '../../posts';
 
 const [latest, ...rest] = posts;
 
-// "Start here" picks in the sidebar: file names of posts in src/content/posts/.
-// Change this list to feature different posts. Missing names are skipped.
-const START_HERE = [
-  'why-a-3-page-website-is-often-enough',
-  'getting-found-on-google',
-  'what-a-free-website-really-costs-you',
-  'what-happens-in-a-free-website-consultation-and-what-doesn-t',
-  'do-you-need-a-rebrand-or-a-website-refresh',
-];
-const startHere = START_HERE.map((s) => posts.find((p) => p.slug === s)).filter(Boolean);
 ---
 <Base
   title="Website & Marketing Tips for Women Business Owners | She2She Media"
@@ -59,16 +49,14 @@ const startHere = START_HERE.map((s) => posts.find((p) => p.slug === s)).filter(
       </div>
 
       <aside class="side">
-        {startHere.length > 0 && (
-          <div class="box">
-            <h2 class="col-head">Start here</h2>
-            <ol class="picks">
-              {startHere.map((p) => (
-                <li><a href={`/post/${p!.slug}/`}>{p!.frontmatter.title}</a></li>
-              ))}
-            </ol>
-          </div>
-        )}
+        <div class="box">
+          <h2 class="col-head">All articles</h2>
+          <ul class="picks">
+            {posts.map((p) => (
+              <li><a href={`/post/${p.slug}/`}>{p.frontmatter.title}</a></li>
+            ))}
+          </ul>
+        </div>
 
         <div class="box audit">
           <img src="/images/free-audit-sticker.webp" alt="" width="480" height="598" loading="lazy" />
@@ -110,7 +98,7 @@ const startHere = START_HERE.map((s) => posts.find((p) => p.slug === s)).filter(
   .date { font-size: 13px; color: var(--muted); }
 
   /* Sidebar */
-  .side { display: flex; flex-direction: column; gap: 32px; position: sticky; top: calc(var(--header-h) + 24px); }
+  .side { display: flex; flex-direction: column; gap: 32px; }
   .box.audit { background: var(--magenta-soft); border-radius: 22px; padding: 28px 26px 30px; text-align: center; }
   .audit img { width: 170px; height: auto; margin: 0 auto 14px; display: block; filter: drop-shadow(0 8px 14px rgba(0,0,0,.18)); }
   .audit .eyebrow { margin-bottom: 6px; }
@@ -119,14 +107,12 @@ const startHere = START_HERE.map((s) => posts.find((p) => p.slug === s)).filter(
   .audit p { font-size: 15px; }
   .audit .btn { margin-top: 18px; padding: 14px 24px; font-size: 15px; }
   .picks { margin: 0; padding: 0; list-style: none; counter-reset: pick; }
-  .picks li { counter-increment: pick; display: grid; grid-template-columns: 28px 1fr; padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .picks li::before { content: counter(pick); font-family: var(--serif); font-size: 1.3rem; color: var(--magenta); line-height: 1.2; }
-  .picks a { color: var(--text); text-decoration: none; font-weight: 500; line-height: 1.4; font-size: 15px; }
+  .picks li { padding: 11px 0; border-bottom: 1px solid var(--line); line-height: 1.4; }
+  .picks a { display: block; color: var(--text); text-decoration: none; font-weight: 500; line-height: 1.4; font-size: 14px; }
   .picks a:hover { color: var(--magenta-dark); text-decoration: underline; text-underline-offset: 3px; }
 
   @media (max-width: 960px) {
     .layout { grid-template-columns: 1fr; gap: 48px; }
-    .side { position: static; }
   }
   @media (max-width: 760px) {
     .row { grid-template-columns: 120px 1fr; gap: 16px; align-items: start; padding: 18px 0; }
