@@ -15,3 +15,8 @@ export const posts: Post[] = Object.entries(files)
 
 export const formatDate = (d: string | Date) =>
   new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+// Issues of The Swell, oldest first, numbered 01, 02, ... from SWELL_START.
+export const swellIssues = posts.filter(inSwell).slice().reverse()
+  .map((post, n) => ({ post, no: String(n + 1).padStart(2, '0') }));
+export const swellNo = (slug: string) => swellIssues.find((i) => i.post.slug === slug)?.no;

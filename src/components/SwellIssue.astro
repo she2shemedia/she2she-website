@@ -1,0 +1,224 @@
+---
+// The Swell: one weekly blog post as a flip-through magazine issue.
+// Used on /swell/<slug>/ and as the hero of /blog/ for the latest issue.
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/600.css';
+import '@fontsource/poppins/700.css';
+import '@fontsource/gloock/latin-400.css';
+import type { Post } from '../posts';
+
+interface Props { post: Post; no: string }
+const { post, no } = Astro.props;
+const files = import.meta.glob<{ compiledContent: () => string | Promise<string> }>('../content/posts/*.md', { eager: true });
+const mod = Object.entries(files).find(([k]) => k.endsWith(`/${post.slug}.md`))![1];
+const html = await mod.compiledContent();
+const fm = post.frontmatter as any;
+
+// One page per <h3> section; text before the first heading is its own page.
+const chunks = html.split(/(?=<h3[\s>])/);
+const pages: { opener?: boolean; heading: string; html: string }[] = [{ opener: true, heading: '', html: '' }];
+for (const c of chunks) {
+  const m = c.match(/^<h3[^>]*>([\s\S]*?)<\/h3>/);
+  const rest = m ? c.slice(m[0].length) : c;
+  if (!rest.trim() && !m) continue;
+  pages.push({ heading: m ? m[1].replace(/<[^>]+>/g, '') : '', html: rest });
+}
+const total = pages.length + 1;
+const d = new Date(fm.date);
+const dateLabel = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).replace(/^(\w{3})/, '$1.').replace('May.', 'May');
+// Cover title: wrap the swellAccent word(s) in magenta, if set in the post's frontmatter.
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+let coverTitle = esc(fm.title);
+if (fm.swellAccent) coverTitle = coverTitle.replace(new RegExp(`(${fm.swellAccent.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'i'), '<em>$1</em>');
+---
+<div class="swell" data-swell>
+<div class="wrap">
+  <div class="book" aria-live="polite">
+    <div class="under u2"></div><div class="under u1"></div>
+
+    {[...pages].reverse().map((p, ri) => {
+      const i = pages.length - ri; // page index 1..n (cover is 0)
+      return (
+        <article class="page" data-i={i} style={`z-index:${100 - i}`}>
+          <div class="face sheet">
+            <div class="runhead"><span>The Swell · No. {no}</span><span>{dateLabel}</span></div>
+            {p.opener ? (
+              <div class="opener">
+                <img src={fm.image} alt="" width="940" height="788" />
+                <h2>{fm.title}</h2>
+                <p class="dek">{fm.description}</p>
+                <p class="by">By {fm.author || 'Anita Marie'}</p>
+              </div>
+            ) : (
+              <>
+                {p.heading && <h2>{p.heading}</h2>}
+                <div class="txt" set:html={p.html} />
+              </>
+            )}
+            <div class="foot">
+              {i < pages.length ? <button class="turn" type="button">TURN THE PAGE</button> : <a class="turn" href="/blog/" style="text-decoration:none">BACK TO THE BLOG</a>}
+              <span class="pg">p. {i + 1} of {total}</span>
+            </div>
+            {i < pages.length && <><div class="curl"></div><div class="fold"><i></i></div></>}
+          </div>
+          <div class="face back"></div>
+        </article>
+      );
+    })}
+
+    <article class="page" data-i="0" style="z-index:100">
+      <div class="face cover">
+        <div class="top"><span>No. {no}</span><span>{dateLabel}</span></div>
+        <div class="mast">The Swell</div>
+        <div class="tag2">Making waves. <em>Breaking the ordinary.</em></div>
+        <img class="badge" src="/images/issue/she2she-badge.webp" alt="She2She Media" width="240" height="240" />
+        <div class="ctitle" set:html={coverTitle} />
+        <div class="slot"><video src="/images/issue/magenta-wave.mp4" poster="/images/issue/magenta-wave-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video></div>
+        <div class="foot"><button class="turn" type="button">TURN THE PAGE</button><span class="pg">p. 1 of {total}</span></div>
+        <div class="curl"></div><div class="fold"><i></i></div>
+      </div>
+      <div class="face back"></div>
+    </article>
+  </div>
+  <div class="nav">
+    <button class="prev" type="button" disabled>← Back</button>
+    <span class="hint">Drag the corner, click Turn the page, or swipe</span>
+    <button class="next" type="button">Next →</button>
+  </div>
+</div>
+</div>
+<style is:global>
+  .swell { --mag: #CA328D; --ink: #121014; --paper: #FBF8F6; --cream: #F6F4F1; }
+  .swell, .swell * { box-sizing: border-box; }
+  .swell p, .swell h2, .swell ul, .swell ol { margin: 0; padding: 0; }
+  .swell {
+    font-family: Poppins, Arial, sans-serif; color: #1d1a1c;
+  }
+  .swell .wrap { width: min(760px, 100%); }
+  .swell .book { container-type: inline-size; position: relative; width: 100%; aspect-ratio: 760 / 1040; perspective: 2600px; }
+  .swell .under { position: absolute; inset: 0; background: #fff; border: 1px solid rgba(0,0,0,.1); }
+  .swell .under.u1 { transform: translate(7px, 6px); } .under.u2 { transform: translate(14px, 12px); }
+  .swell .page { position: absolute; inset: 0; transform-origin: left center; transform-style: preserve-3d;
+          transition: transform 1s cubic-bezier(.45,.05,.2,1); }
+  .swell .page.flipped { transform: rotateY(-178deg); pointer-events: none; }
+  .swell .page.gone { visibility: hidden; }
+  .swell .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden;
+          box-shadow: none; }
+  .swell .page.turning .face { box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  .swell .under.u2 { box-shadow: 0 20px 40px rgba(0,0,0,.14); }
+  .swell .back { transform: rotateY(180deg); background: linear-gradient(90deg, #0c0a0e, #1c1920); }
+  .swell .face::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 1s;
+                 background: linear-gradient(90deg, rgba(0,0,0,.25), rgba(0,0,0,0) 40%); }
+  .swell .page.turning .face::after { opacity: 1; }
+
+  /* Cover */
+  .swell .cover { background: var(--ink); color: #F7F1EE; }
+  .swell .top { position: absolute; left: 7.4%; right: 7.4%; top: 4.2%; display: flex; justify-content: space-between; font-size: clamp(12px, 2.63cqw, 20px); font-weight: 600; }
+  .swell .mast { position: absolute; left: 0; right: 0; top: 8.6%; text-align: center; font-family: Gloock, Georgia, serif; font-size: clamp(52px, 16.32cqw, 124px); line-height: 1; color: #F7F1EE; }
+  .swell .tag2 { position: absolute; left: 0; right: 0; top: 22.6%; text-align: center; font-size: clamp(9px, 1.97cqw, 15px); font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: rgba(247,241,238,.78); }
+  .swell .tag2 em { font-style: normal; color: var(--mag); }
+  .swell .badge { position: absolute; left: 7.4%; bottom: 3.2%; width: 10%; height: auto; aspect-ratio: 1; border-radius: 50%; background: #fff; box-shadow: 0 6px 16px rgba(0,0,0,.35); }
+  .swell .mast span { color: var(--mag); }
+  .swell .ctitle { position: absolute; left: 10%; right: 10%; top: 72%; text-align: center; font-family: Gloock, Georgia, serif; font-size: clamp(20px, 5.26cqw, 40px); line-height: 1.15; color: #F7F1EE; }
+  .swell .ctitle em { font-style: normal; color: var(--mag); }
+  .swell .slot { position: absolute; left: 6%; right: 6%; top: 26%; bottom: 29%; display: flex; align-items: center; justify-content: center; }
+  .swell .slot video { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: screen; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%); }
+
+  /* Footer on every page */
+  .swell .foot { position: absolute; right: 19.7%; bottom: 5%; display: flex; align-items: baseline; gap: 14px; }
+  .swell .turn { font-size: clamp(12px, 2.63cqw, 20px); font-weight: 700; letter-spacing: .12em; border-bottom: 3px solid currentColor; padding-bottom: 2px; background: none; border-top: 0; border-left: 0; border-right: 0; color: inherit; font-family: inherit; cursor: pointer; }
+  .swell .pg { font-size: clamp(11px, 2.37cqw, 18px); opacity: .65; }
+  .swell .curl { position: absolute; right: 0; bottom: 0; width: 13.7%; aspect-ratio: 1; clip-path: polygon(100% 0, 100% 100%, 0 100%); background: rgba(0,0,0,.28); }
+  .swell .fold { position: absolute; right: 0; bottom: 0; width: 13.7%; aspect-ratio: 1; filter: drop-shadow(-4px -4px 6px rgba(0,0,0,.3)); transition: width .25s; }
+  .swell .fold i { position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 0 100%); background: linear-gradient(315deg, #e7e1dd 0%, #fff 60%); }
+  .swell .grab { position: absolute; right: 0; bottom: 0; width: 24%; height: 17%; cursor: grab; touch-action: none; z-index: 5; }
+  .swell .grab:active { cursor: grabbing; }
+  .swell .face:has(.grab:hover) .fold, .swell .face:has(.grab:hover) .curl { width: 18%; }
+
+  /* Article pages */
+  .swell .sheet { background: var(--ink); color: rgba(247,241,238,.86); padding: 7% 8% 14%; }
+  .swell .runhead { display: flex; justify-content: space-between; font-size: clamp(10px, 1.71cqw, 13px); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--mag); padding-bottom: 14px; border-bottom: 1px solid rgba(247,241,238,.16); margin-bottom: 4%; }
+  .swell .sheet h2 { font-family: Gloock, Georgia, serif; font-weight: 400; font-size: clamp(22px, 5.26cqw, 40px); line-height: 1.1; color: #F7F1EE; margin-bottom: 4%; }
+  .swell .sheet .txt { font-size: clamp(12px, 2.5cqw, 19px); line-height: 1.65; }
+  .swell .sheet p + p { margin-top: .9em; }
+  .swell .opener img { width: 100%; height: auto; border-radius: 14px; display: block; margin-bottom: 5%; }
+  .swell .opener .dek { font-size: clamp(13px, 2.63cqw, 20px); line-height: 1.55; color: rgba(247,241,238,.8); }
+  .swell .opener .by { margin-top: 1.2em; font-size: clamp(10px, 1.71cqw, 13px); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--mag); }
+  .swell .sheet { overflow-y: auto; scrollbar-width: thin; scrollbar-color: #3a3540 transparent; }
+  .swell .sheet .txt ul, .swell .sheet .txt ol { margin: .9em 0 0 1.2em; }
+  .swell .sheet .txt li + li { margin-top: .35em; }
+  .swell .sheet .txt li::marker { color: var(--mag); }
+  .swell .sheet .txt table { width: 100%; border-collapse: collapse; margin-top: 1em; font-size: .86em; }
+  .swell .sheet .txt th, .swell .sheet .txt td { text-align: left; padding: .5em .6em; border-bottom: 1px solid rgba(247,241,238,.16); }
+  .swell .sheet .txt th { color: var(--mag); font-weight: 600; }
+  .swell .sheet .txt > :first-child { margin-top: 0; }
+  .swell .sheet .txt p, .swell .sheet .txt ul, .swell .sheet .txt table { margin-top: .9em; }
+  .swell .sheet a { color: var(--mag); text-underline-offset: 3px; }
+  .swell .sheet strong { color: var(--mag); font-weight: 600; }
+  .swell .sheet a.dl { display: inline-block; background: var(--mag); color: #fff; text-decoration: none; padding: .55em 1.1em; border-radius: 999px; font-weight: 600; }
+  .swell .sheet .foot { color: #F7F1EE; }
+  .swell .sheet .curl { background: rgba(0,0,0,.32); }
+
+
+  .swell .nav { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; font-size: 14px; }
+  .swell .nav button { font: 600 14px Poppins, Arial, sans-serif; background: none; border: 2px solid var(--ink); border-radius: 999px; padding: 10px 20px; cursor: pointer; }
+  .swell .nav button:disabled { opacity: .3; cursor: default; }
+  .swell .hint { color: #6b6266; text-align: center; }
+  .swell .nav button { white-space: nowrap; }
+  @media (max-width: 560px) { .swell .hint { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .swell .page { transition: none; } }
+</style>
+<script>
+  document.querySelectorAll('[data-swell]').forEach((root) => {
+  const inView = () => { const r = root.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
+  const pages = [...root.querySelectorAll('.page')].sort((a, b) => +a.dataset.i - +b.dataset.i);
+  let cur = 0;
+  const prev = root.querySelector('.prev'), next = root.querySelector('.next');
+  function update() { prev.disabled = cur === 0; next.disabled = cur === pages.length - 1; }
+  function turn(dir) {
+    if (dir > 0 && cur < pages.length - 1) {
+      const p = pages[cur]; p.classList.add('turning', 'flipped');
+      setTimeout(() => { p.classList.remove('turning'); if (p.classList.contains('flipped')) p.classList.add('gone'); }, 1000); cur++;
+    } else if (dir < 0 && cur > 0) {
+      cur--; const p = pages[cur]; p.classList.remove('gone'); p.classList.add('turning');
+      requestAnimationFrame(() => p.classList.remove('flipped'));
+      setTimeout(() => p.classList.remove('turning'), 1000);
+    }
+    update();
+  }
+  // Turn only from the bottom: the TURN THE PAGE button, or by dragging (or clicking) the folded corner.
+  root.querySelectorAll('.turn[type=button]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); turn(1); }));
+  prev.onclick = () => turn(-1); next.onclick = () => turn(1);
+  document.addEventListener('keydown', (e) => { if (!inView()) return; if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowLeft') turn(-1); });
+
+  const book = root.querySelector('.book');
+  pages.slice(0, -1).forEach((p) => { const g = document.createElement('div'); g.className = 'grab'; g.title = 'Drag to turn the page'; p.querySelector('.face').appendChild(g); });
+  let drag = null;
+  book.addEventListener('pointerdown', (e) => {
+    const g = e.target.closest('.grab'); if (!g) return;
+    const p = g.closest('.page'); if (p !== pages[cur]) return;
+    e.preventDefault(); g.setPointerCapture(e.pointerId);
+    drag = { p, g, x0: e.clientX, w: book.getBoundingClientRect().width, d: 0 };
+    p.style.transition = 'none'; p.classList.add('turning');
+  });
+  book.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    drag.d = Math.min(1, Math.max(0, (drag.x0 - e.clientX) / (drag.w * 0.9)));
+    drag.p.style.transform = `rotateY(${-178 * drag.d}deg)`;
+  });
+  const end = (e) => {
+    if (!drag) return;
+    const { p, x0, d } = drag; drag = null;
+    p.style.transition = ''; p.style.transform = '';
+    if (Math.abs(x0 - e.clientX) < 6 || d > 0.4) turn(1);
+    else setTimeout(() => p.classList.remove('turning'), 1000);
+  };
+  book.addEventListener('pointerup', end); book.addEventListener('pointercancel', end);
+
+  // Swipe anywhere else on a phone.
+  let x0 = null;
+  book.addEventListener('touchstart', (e) => { x0 = e.target.closest('.grab') ? null : e.touches[0].clientX; }, { passive: true });
+  book.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) turn(dx < 0 ? 1 : -1); x0 = null; });
+  update();
+  });
+</script>
