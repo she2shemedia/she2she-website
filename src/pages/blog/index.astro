@@ -28,27 +28,20 @@ const startHere = START_HERE.map((s) => posts.find((p) => p.slug === s)).filter(
     </div>
   </section>
 
-  {latest && (
-    <section class="section hero-wrap">
-      <div class="container">
-        <a class="hero" href={`/post/${latest.slug}/`}>
-          <img src={latest.frontmatter.image} alt="" width="940" height="788" />
-          <div class="hero-text">
-            <span class="tag">Latest post</span>
-            <span class="date">{formatDate(latest.frontmatter.date)}</span>
-            <h2>{latest.frontmatter.title}</h2>
-            <p>{latest.frontmatter.description}</p>
-            <span class="more">Read the post <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-      </div>
-    </section>
-  )}
-
   <section class="section list">
     <div class="container layout">
-      <div class="past">
-        <h2 class="col-head">More from the blog</h2>
+      <div class="main">
+        {latest && (
+          <a class="hero" href={`/post/${latest.slug}/`}>
+            <span class="date"><span class="tag">Latest post</span>{formatDate(latest.frontmatter.date)}</span>
+            <h2>{latest.frontmatter.title}</h2>
+            <img src={latest.frontmatter.image} alt="" width="940" height="788" />
+            <p>{latest.frontmatter.description}</p>
+            <span class="more">Read the post <span aria-hidden="true">→</span></span>
+          </a>
+        )}
+
+        <h2 class="col-head past-head">More from the blog</h2>
         <ul class="rows" data-stagger>
           {rest.map((p) => (
             <li>
@@ -66,14 +59,6 @@ const startHere = START_HERE.map((s) => posts.find((p) => p.slug === s)).filter(
       </div>
 
       <aside class="side">
-        <div class="box audit">
-          <img src="/images/free-audit-sticker.webp" alt="" width="480" height="598" loading="lazy" />
-          <span class="eyebrow">Free website audit</span>
-          <p class="box-head">Not sure what to fix first?</p>
-          <p>Send me your website and I'll email you your top 3 fixes, in plain English.</p>
-          <a class="btn" href="/free-audit/">Get your free audit</a>
-        </div>
-
         {startHere.length > 0 && (
           <div class="box">
             <h2 class="col-head">Start here</h2>
@@ -84,6 +69,14 @@ const startHere = START_HERE.map((s) => posts.find((p) => p.slug === s)).filter(
             </ol>
           </div>
         )}
+
+        <div class="box audit">
+          <img src="/images/free-audit-sticker.webp" alt="" width="480" height="598" loading="lazy" />
+          <span class="eyebrow">Free website audit</span>
+          <p class="box-head">Not sure what to fix first?</p>
+          <p>Send me your website and I'll email you your top 3 fixes, in plain English.</p>
+          <a class="btn" href="/free-audit/">Get your free audit</a>
+        </div>
       </aside>
     </div>
   </section>
@@ -92,17 +85,16 @@ const startHere = START_HERE.map((s) => posts.find((p) => p.slug === s)).filter(
 </Base>
 <style>
   .intro { padding-bottom: 16px; }
-  .hero-wrap { padding-top: 24px; padding-bottom: 8px; }
-  .list { padding-top: 40px; }
+  .list { padding-top: 32px; }
 
-  /* Latest post */
-  .hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center; text-decoration: none; color: var(--text); }
-  .hero img { width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(0,0,0,.08); }
-  .hero h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.12; margin: 6px 0 14px; color: var(--ink); }
-  .hero p { color: var(--muted); font-size: 17px; line-height: 1.6; }
+  /* Latest post: big, in the main column */
+  .hero { display: block; text-decoration: none; color: var(--text); margin-bottom: 56px; }
+  .hero h2 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); line-height: 1.1; margin: 8px 0 22px; color: var(--ink); }
+  .hero img { width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(0,0,0,.08); margin-bottom: 20px; }
+  .hero p { color: var(--muted); font-size: 17px; line-height: 1.6; max-width: 640px; }
   .hero:hover h2 { color: var(--magenta-dark); }
   .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--magenta-dark); margin-right: 12px; }
-  .more { display: inline-block; margin-top: 18px; font-weight: 600; color: var(--magenta-dark); }
+  .more { display: inline-block; margin-top: 14px; font-weight: 600; color: var(--magenta-dark); }
   .hero:hover .more { text-decoration: underline; text-underline-offset: 4px; }
 
   /* Two columns: past posts and sidebar */
@@ -137,7 +129,6 @@ const startHere = START_HERE.map((s) => posts.find((p) => p.slug === s)).filter(
     .side { position: static; }
   }
   @media (max-width: 760px) {
-    .hero { grid-template-columns: 1fr; gap: 22px; }
     .row { grid-template-columns: 120px 1fr; gap: 16px; align-items: start; padding: 18px 0; }
     .row h3 { font-size: 1.05rem; }
     .row p { display: none; }
