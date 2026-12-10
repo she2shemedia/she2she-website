@@ -43,7 +43,7 @@ const dateLabel = 'Dec. 10, 2026';
   .under { position: absolute; inset: 0; background: #fff; border: 1px solid rgba(0,0,0,.1); }
   .under.u1 { transform: translate(7px, 6px); } .under.u2 { transform: translate(14px, 12px); }
   .page { position: absolute; inset: 0; transform-origin: left center; transform-style: preserve-3d;
-          transition: transform 1s cubic-bezier(.45,.05,.2,1); cursor: pointer; }
+          transition: transform 1s cubic-bezier(.45,.05,.2,1); }
   .page.flipped { transform: rotateY(-178deg); pointer-events: none; }
   .page.gone { visibility: hidden; }
   .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden;
@@ -70,7 +70,9 @@ const dateLabel = 'Dec. 10, 2026';
   .curl { position: absolute; right: 0; bottom: 0; width: 13.7%; aspect-ratio: 1; clip-path: polygon(100% 0, 100% 100%, 0 100%); background: rgba(0,0,0,.28); }
   .fold { position: absolute; right: 0; bottom: 0; width: 13.7%; aspect-ratio: 1; filter: drop-shadow(-4px -4px 6px rgba(0,0,0,.3)); transition: width .25s; }
   .fold i { position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 0 100%); background: linear-gradient(315deg, #e7e1dd 0%, #fff 60%); }
-  .page:hover .fold, .page:hover .curl { width: 16%; }
+  .grab { position: absolute; right: 0; bottom: 0; width: 24%; height: 17%; cursor: grab; touch-action: none; z-index: 5; }
+  .grab:active { cursor: grabbing; }
+  .face:has(.grab:hover) .fold, .face:has(.grab:hover) .curl { width: 18%; }
 
   /* Article pages */
   .sheet { background: var(--ink); color: rgba(247,241,238,.86); padding: 7% 8% 14%; }
@@ -131,7 +133,7 @@ const dateLabel = 'Dec. 10, 2026';
   </div>
   <div class="nav">
     <button id="prev" type="button" disabled>← Back</button>
-    <span class="hint">Click, swipe or use the arrow keys</span>
+    <span class="hint">Drag the corner, click Turn the page, or swipe</span>
     <button id="next" type="button">Next →</button>
   </div>
 </div>
@@ -151,12 +153,39 @@ const dateLabel = 'Dec. 10, 2026';
     }
     update();
   }
-  pages.forEach((p) => p.addEventListener('click', (e) => { if (e.target.closest('a')) return; turn(1); }));
+  // Turn only from the bottom: the TURN THE PAGE button, or by dragging (or clicking) the folded corner.
+  document.querySelectorAll('.turn[type=button]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); turn(1); }));
   prev.onclick = () => turn(-1); next.onclick = () => turn(1);
   document.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowLeft') turn(-1); });
+
+  const book = document.getElementById('book');
+  pages.slice(0, -1).forEach((p) => { const g = document.createElement('div'); g.className = 'grab'; g.title = 'Drag to turn the page'; p.querySelector('.face').appendChild(g); });
+  let drag = null;
+  book.addEventListener('pointerdown', (e) => {
+    const g = e.target.closest('.grab'); if (!g) return;
+    const p = g.closest('.page'); if (p !== pages[cur]) return;
+    e.preventDefault(); g.setPointerCapture(e.pointerId);
+    drag = { p, g, x0: e.clientX, w: book.getBoundingClientRect().width, d: 0 };
+    p.style.transition = 'none'; p.classList.add('turning');
+  });
+  book.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    drag.d = Math.min(1, Math.max(0, (drag.x0 - e.clientX) / (drag.w * 0.9)));
+    drag.p.style.transform = `rotateY(${-178 * drag.d}deg)`;
+  });
+  const end = (e) => {
+    if (!drag) return;
+    const { p, x0, d } = drag; drag = null;
+    p.style.transition = ''; p.style.transform = '';
+    if (Math.abs(x0 - e.clientX) < 6 || d > 0.4) turn(1);
+    else setTimeout(() => p.classList.remove('turning'), 1000);
+  };
+  book.addEventListener('pointerup', end); book.addEventListener('pointercancel', end);
+
+  // Swipe anywhere else on a phone.
   let x0 = null;
-  document.getElementById('book').addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
-  document.getElementById('book').addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) turn(dx < 0 ? 1 : -1); x0 = null; });
+  book.addEventListener('touchstart', (e) => { x0 = e.target.closest('.grab') ? null : e.touches[0].clientX; }, { passive: true });
+  book.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) turn(dx < 0 ? 1 : -1); x0 = null; });
   update();
 </script>
 </body>
