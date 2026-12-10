@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { posts, formatDate, inSwell, swellNo } from '../../posts';
 import SwellIssue from '../../components/SwellIssue.astro';
+import gloockUrl from '@fontsource/gloock/files/gloock-latin-400-normal.woff2?url';
 
 const [latest, ...rest] = posts;
 
@@ -11,6 +12,7 @@ const [latest, ...rest] = posts;
   title="Website & Marketing Tips for Women Business Owners | She2She Media"
   description="Practical, jargon-free advice on websites, SEO and social media for women who run their own businesses."
 >
+  <link slot="head" rel="preload" as="font" type="font/woff2" href={gloockUrl} crossorigin />
   {latest && inSwell(latest) ? (
     <section class="section swell-top">
       <div class="container split">
