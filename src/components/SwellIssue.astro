@@ -88,6 +88,9 @@ if (fm.swellAccent) coverTitle = coverTitle.replace(new RegExp(`(${fm.swellAccen
 </div>
 </div>
 <style is:global>
+  .swell .cover .mast, .swell .cover .tag2, .swell .cover .ctitle, .swell .cover .top { transition: opacity .35s ease; }
+  .swell:not(.ready) .cover .mast, .swell:not(.ready) .cover .tag2, .swell:not(.ready) .cover .ctitle, .swell:not(.ready) .cover .top { opacity: 0; }
+
   .swell { --mag: #CA328D; --ink: #121014; --paper: #FBF8F6; --cream: #F6F4F1; }
   .swell, .swell * { box-sizing: border-box; }
   .swell p, .swell h2, .swell ul, .swell ol { margin: 0; padding: 0; }
@@ -114,12 +117,12 @@ if (fm.swellAccent) coverTitle = coverTitle.replace(new RegExp(`(${fm.swellAccen
   /* Cover */
   .swell .cover { background: var(--ink); color: #F7F1EE; }
   .swell .top { position: absolute; left: 7.4%; right: 7.4%; top: 4.2%; display: flex; justify-content: space-between; font-size: clamp(12px, 2.63cqw, 20px); font-weight: 600; }
-  .swell .mast { position: absolute; left: 0; right: 0; top: 8.6%; text-align: center; font-family: Gloock, Georgia, serif; font-size: clamp(52px, 16.32cqw, 124px); line-height: 1; color: #F7F1EE; }
+  .swell .mast { position: absolute; left: 0; right: 0; top: 8.6%; text-align: center; font-family: "Gloock", "Gloock Fallback G", "Gloock Fallback N", "Gloock Fallback T", "Gloock Fallback D", Georgia, serif; font-size: clamp(52px, 16.32cqw, 124px); line-height: 1; color: #F7F1EE; }
   .swell .tag2 { position: absolute; left: 0; right: 0; top: 22.6%; text-align: center; font-size: clamp(9px, 1.97cqw, 15px); font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: rgba(247,241,238,.78); }
   .swell .tag2 em { font-style: normal; color: var(--mag); }
   .swell .badge { position: absolute; left: 7.4%; bottom: 3.2%; width: 10%; height: auto; aspect-ratio: 1; border-radius: 50%; background: #fff; box-shadow: 0 6px 16px rgba(0,0,0,.35); }
   .swell .mast span { color: var(--mag); }
-  .swell .ctitle { position: absolute; left: 10%; right: 10%; top: 72%; text-align: center; font-family: Gloock, Georgia, serif; font-size: clamp(20px, 5.26cqw, 40px); line-height: 1.15; color: #F7F1EE; }
+  .swell .ctitle { position: absolute; left: 10%; right: 10%; top: 72%; text-align: center; font-family: "Gloock", "Gloock Fallback G", "Gloock Fallback N", "Gloock Fallback T", "Gloock Fallback D", Georgia, serif; font-size: clamp(20px, 5.26cqw, 40px); line-height: 1.15; color: #F7F1EE; }
   .swell .ctitle em { font-style: normal; color: var(--mag); }
   .swell .slot { position: absolute; left: 6%; right: 6%; top: 26%; bottom: 29%; display: flex; align-items: center; justify-content: center; }
   .swell .slot video { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: screen; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%); }
@@ -138,7 +141,7 @@ if (fm.swellAccent) coverTitle = coverTitle.replace(new RegExp(`(${fm.swellAccen
   /* Article pages */
   .swell .sheet { background: var(--ink); color: rgba(247,241,238,.86); padding: 7% 8% 14%; }
   .swell .runhead { display: flex; justify-content: space-between; font-size: clamp(10px, 1.71cqw, 13px); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--mag); padding-bottom: 14px; border-bottom: 1px solid rgba(247,241,238,.16); margin-bottom: 4%; }
-  .swell .sheet h2 { font-family: Gloock, Georgia, serif; font-weight: 400; font-size: clamp(22px, 5.26cqw, 40px); line-height: 1.1; color: #F7F1EE; margin-bottom: 4%; }
+  .swell .sheet h2 { font-family: "Gloock", "Gloock Fallback G", "Gloock Fallback N", "Gloock Fallback T", "Gloock Fallback D", Georgia, serif; font-weight: 400; font-size: clamp(22px, 5.26cqw, 40px); line-height: 1.1; color: #F7F1EE; margin-bottom: 4%; }
   .swell .sheet .txt { font-size: clamp(12px, 2.5cqw, 19px); line-height: 1.65; }
   .swell .sheet p + p { margin-top: .9em; }
   .swell .opener img { width: 100%; height: auto; border-radius: 14px; display: block; margin-bottom: 5%; }
@@ -169,6 +172,10 @@ if (fm.swellAccent) coverTitle = coverTitle.replace(new RegExp(`(${fm.swellAccen
   @media (prefers-reduced-motion: reduce) { .swell .page { transition: none; } }
 </style>
 <script>
+  const swellReady = () => document.querySelectorAll('[data-swell]').forEach((r) => r.classList.add('ready'));
+  if (document.fonts && document.fonts.load) {
+    Promise.race([Promise.all([document.fonts.load('400 1em Gloock'), document.fonts.load('600 1em Poppins')]), new Promise((r) => setTimeout(r, 1200))]).then(swellReady, swellReady);
+  } else swellReady();
   document.querySelectorAll('[data-swell]').forEach((root) => {
   const inView = () => { const r = root.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
   const pages = [...root.querySelectorAll('.page')].sort((a, b) => +a.dataset.i - +b.dataset.i);
