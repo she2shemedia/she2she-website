@@ -33,7 +33,7 @@ const dateLabel = 'Dec. 10, 2026';
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex" />
-<title>She2She Issue preview</title>
+<title>The Swell preview</title>
 <style is:global>
   :root { --mag: #CA328D; --ink: #121014; --paper: #FBF8F6; --cream: #F6F4F1; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -56,11 +56,13 @@ const dateLabel = 'Dec. 10, 2026';
   /* Cover */
   .cover { background: var(--ink); color: #F7F1EE; }
   .top { position: absolute; left: 7.4%; right: 7.4%; top: 4.2%; display: flex; justify-content: space-between; font-size: clamp(12px, 2.6vw, 20px); font-weight: 600; }
-  .mast { position: absolute; left: 0; right: 0; top: 9.6%; text-align: center; font-family: Gloock, Georgia, serif; font-size: clamp(48px, 14.7vw, 112px); line-height: 1; }
+  .mast { position: absolute; left: 0; right: 0; top: 8.6%; text-align: center; font-family: Gloock, Georgia, serif; font-size: clamp(52px, 16vw, 124px); line-height: 1; color: #F7F1EE; }
+  .tag2 { position: absolute; left: 0; right: 0; top: 22.6%; text-align: center; font-size: clamp(9px, 1.9vw, 15px); font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: rgba(247,241,238,.78); }
+  .tag2 em { font-style: normal; color: var(--mag); }
   .mast span { color: var(--mag); }
-  .ctitle { position: absolute; left: 10%; right: 10%; top: 24%; text-align: center; font-family: Gloock, Georgia, serif; font-size: clamp(20px, 5.2vw, 40px); line-height: 1.15; color: #F7F1EE; }
+  .ctitle { position: absolute; left: 10%; right: 10%; top: 72%; text-align: center; font-family: Gloock, Georgia, serif; font-size: clamp(20px, 5.2vw, 40px); line-height: 1.15; color: #F7F1EE; }
   .ctitle em { font-style: normal; color: var(--mag); }
-  .slot { position: absolute; left: 6%; right: 6%; top: 36%; bottom: 13%; display: flex; align-items: center; justify-content: center; }
+  .slot { position: absolute; left: 6%; right: 6%; top: 26%; bottom: 29%; display: flex; align-items: center; justify-content: center; }
   .slot video { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: screen; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%); }
 
   /* Footer on every page */
@@ -104,7 +106,7 @@ const dateLabel = 'Dec. 10, 2026';
       return (
         <article class="page" data-i={i} style={`z-index:${100 - i}`}>
           <div class="face sheet">
-            <div class="runhead"><span>She2She · No. {issueNo}</span><span>{dateLabel}</span></div>
+            <div class="runhead"><span>The Swell · No. {issueNo}</span><span>{dateLabel}</span></div>
             {p.heading && <h2>{p.heading}</h2>}
             {!p.heading && <h2>{fm.title}</h2>}
             <div class="txt" set:html={p.html} />
@@ -122,7 +124,8 @@ const dateLabel = 'Dec. 10, 2026';
     <article class="page" data-i="0" style="z-index:100">
       <div class="face cover">
         <div class="top"><span>No. {issueNo}</span><span>{dateLabel}</span></div>
-        <div class="mast">She<span>2</span>She</div>
+        <div class="mast">The Swell</div>
+        <div class="tag2">Making waves. <em>Breaking the ordinary.</em></div>
         <div class="ctitle">What a free website audit <em>actually</em> looks like</div>
         <div class="slot"><video src="/images/issue/magenta-wave.mp4" poster="/images/issue/magenta-wave-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video></div>
         <div class="foot"><button class="turn" type="button">TURN THE PAGE</button><span class="pg">p. 1 of {total}</span></div>
