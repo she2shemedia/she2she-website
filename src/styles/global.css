@@ -24,9 +24,9 @@
   size-adjust: 90.5%; ascent-override: 107.8%; descent-override: 24.9%; line-gap-override: 0%; }
 
 :root {
-  --magenta: #ca328d;
-  --magenta-dark: #a8256f;
-  --magenta-soft: #fbeef6;
+  --magenta: #b90962;
+  --magenta-dark: #93074e;
+  --magenta-soft: #fbedf4;
   --ink: #000;
   --text: #1d1a1c;
   --muted: #5c5458;
@@ -72,7 +72,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .btn.white { background: #fff; color: var(--magenta-dark); border-color: #fff; }
 .btn.white:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
 @media (prefers-reduced-motion: no-preference) { .btn { transition: background .15s, color .15s, border-color .15s; } }
-.underline { background-image: linear-gradient(rgba(202,50,141,.3), rgba(202,50,141,.3)); background-repeat: no-repeat; background-size: 90% 26%; background-position: 0% 88%; padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.underline { background-image: linear-gradient(rgba(185,9,98,.3), rgba(185,9,98,.3)); background-repeat: no-repeat; background-size: 90% 26%; background-position: 0% 88%; padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 @media (prefers-reduced-motion: no-preference) {
   .underline { animation: hl-slide 4.5s ease-in-out infinite alternate; }
   @keyframes hl-slide { from { background-position: 0% 88%; } to { background-position: 100% 88%; } }
