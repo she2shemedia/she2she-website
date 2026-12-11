@@ -5,28 +5,28 @@ import { giveawayClosesIso } from '../giveaway';
 const WEB3FORMS_KEY = '2ac767b0-0741-420d-bfe1-79cc7353daab';
 
 // ---- Giveaway settings: change these lines if anything moves ----
-const NAME = 'The She2She "Actually Free" Website Giveaway';
-const CLOSES_TEXT = 'Sunday, December 6 at 11:59pm Eastern';
-const DRAW_TEXT = 'Monday, December 7 at 11am Eastern';
+const NAME = 'The She2She "Actually Free" Christmas Website Giveaway';
+const CLOSES_TEXT = 'Thursday, December 24 at 11:59pm Eastern';
+const DRAW_TEXT = 'Friday, December 25 at 11am Eastern';
 // The closing moment lives in src/giveaway.ts (shared with the home page banner).
 const CLOSES_ISO = giveawayClosesIso;
 ---
 <Base
-  title='Win a Free 3-Page Website: The "Actually Free" Giveaway'
-  description="Women-owned US businesses can enter to win a free 3-page website, built in code and yours to keep. No monthly fee, no contract. Drawn December 7."
+  title='Win a Free 3-Page Website: The Christmas Giveaway'
+  description="Women-owned US businesses can enter to win a free 3-page website, built in code and yours to keep. No monthly fee, no contract. Drawn Christmas Day."
 >
   <section class="section">
     <div class="container give">
       <div class="info">
-        <h1>The She2She "Actually Free" Website Giveaway</h1>
-        <p class="sub">Win a 3-page website. Free, and actually free.</p>
+        <h1>The She2She "Actually Free" Christmas Website Giveaway</h1>
+        <p class="sub">Win a 3-page website for Christmas. Free, and actually free.</p>
         <span class="rule" aria-hidden="true"></span>
         <p class="lead">One women-owned business wins a brand new 3-page website, designed and built by me. No monthly fee, no contract, no catch in the fine print. When it's done, it's yours.</p>
         <div class="jump" id="give-jump">
           <a href="#enter" class="btn">Enter the giveaway</a>
           <p>Takes about a minute. Entries close {CLOSES_TEXT}.</p>
         </div>
-        <p class="aside">Yes, I just wrote a whole <a href="/post/what-a-free-website-really-costs-you/">blog post</a> about "free" websites. This is the kind without the subscription.</p>
+        <p class="aside">Yes, I wrote a whole <a href="/post/what-a-free-website-really-costs-you/">blog post</a> about "free" websites. This is the kind without the subscription.</p>
 
         <div class="block">
           <h2 class="label">What you win</h2>
@@ -56,9 +56,9 @@ const CLOSES_ISO = giveawayClosesIso;
           <h2 class="label">How it works</h2>
           <ol class="steps">
             <li>Enter below by {CLOSES_TEXT}. One entry per business.</li>
-            <li>I draw one winner and a first runner-up at random on {DRAW_TEXT}.</li>
-            <li>The winner hears from me by email and has until December 17 to reply. No reply, and the prize goes to the first runner-up.</li>
-            <li>I build the site, aiming to have it live by January 31.</li>
+            <li>I draw one winner and a first runner-up at random on {DRAW_TEXT}, and announce the winner that day.</li>
+            <li>The winner hears from me by email on Christmas Day and has until December 31 at 11:59pm Eastern to reply. No reply, and the prize goes to the first runner-up. If you're drawn, I'll share your first name and business name on my website and socials.</li>
+            <li>I build the site, aiming to have it live by February 15.</li>
           </ol>
           <p class="small">Didn't win? Everyone who enters gets a thank-you offer by email after the draw.</p>
         </div>
@@ -67,7 +67,7 @@ const CLOSES_ISO = giveawayClosesIso;
       <div class="panel" id="enter">
         <form id="give-form" class="form" action="https://api.web3forms.com/submit" method="POST" novalidate>
           <input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
-          <input type="hidden" name="subject" value="Giveaway entry" />
+          <input type="hidden" name="subject" value="Christmas giveaway entry" />
           <input type="hidden" name="from_name" value="She2She Media website" />
           <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
@@ -108,7 +108,7 @@ const CLOSES_ISO = giveawayClosesIso;
         <div class="sent" id="give-sent" hidden tabindex="-1">
           <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="22" fill="var(--magenta-soft)"/><path d="M15 24.5l6 6 12-13" fill="none" stroke="var(--magenta)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <h2>You're in. Good luck!</h2>
-          <p>I'll draw the winner on {DRAW_TEXT} and email them directly. Know another woman who needs a website? Send her this page.</p>
+          <p>I'll draw the winner on {DRAW_TEXT} and email her directly. Know another woman who needs a website? Send her this page.</p>
         </div>
 
         <div class="sent" id="give-closed" hidden>
@@ -151,7 +151,7 @@ const CLOSES_ISO = giveawayClosesIso;
             form.hidden = true; sent.hidden = false; sent.focus(); if (window.s2sTrack) window.s2sTrack('generate_lead', { form: 'giveaway' });
           })
           .catch(function () {
-            err.innerHTML = 'Sorry, that didn\'t send. Please email your name, business name and website to <a href="mailto:anita@she2shemedia.com?subject=Giveaway%20entry">anita@she2shemedia.com</a> instead, and I\'ll enter you.';
+            err.innerHTML = 'Sorry, that didn\'t send. Please email your name, business name and website to <a href="mailto:anita@she2shemedia.com?subject=Christmas%20giveaway%20entry">anita@she2shemedia.com</a> instead, and I\'ll enter you.';
             err.hidden = false;
             btn.disabled = false; btn.textContent = 'Enter the giveaway';
           });
