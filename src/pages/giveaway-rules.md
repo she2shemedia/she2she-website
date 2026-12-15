@@ -46,7 +46,7 @@ I'll also announce the winner on December 25, 2026 on the She2She Media website 
 
 ## 7. The prize
 
-One winner receives one 3-page website designed and built in code by She2She Media. Approximate retail value: **$297**. The prize includes:
+One winner receives one 3-page website designed and built in code by She2She Media. Approximate retail value: **$1,995**. The prize includes:
 
 - A new 3-page website (for example Home, About and Contact) in the winner's existing brand
 - Mobile-first design, a contact form or booking link, and basic SEO

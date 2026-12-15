@@ -68,6 +68,4 @@ The good news is that a well-built three-page site is easy to grow. You can star
 
 If your current website feels overwhelming to manage, or you've been putting off a new one because it seems like a huge project, a simpler site may be exactly what you need. A site that's current and easy to act on will serve you far better than a big one that's out of date.
 
-Right now I'm offering a website rebrand special for the first five women business owners who sign on. You can choose a full rebrand with new colors and fonts plus a three-page website, or a three-page website on its own.
-
 If you're curious whether a three-page site would work for your business, I'd love to talk it through with you. [Book a free consultation](/book-online/) and we'll look at your current site together. You can see exactly what that call looks like in [What Happens in a Free Website Consultation (and What Doesn't)](/post/what-happens-in-a-free-website-consultation-and-what-doesn-t/).

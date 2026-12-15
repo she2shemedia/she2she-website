@@ -68,4 +68,4 @@ And once you have a few photos you like, add some to your Google Business Profil
 
 ### Let's look at what you already have
 
-If photos have been holding up your website, it might be closer to ready than you think. In a [free consultation](/book-online/), we can look at the photos you already have together and talk about what would work for your site. And if you're thinking about a fresh look overall, I'm currently offering a website rebrand special for the first five women business owners who sign on, and I'm happy to tell you more on the call.
+If photos have been holding up your website, it might be closer to ready than you think. In a [free consultation](/book-online/), we can look at the photos you already have together and talk about what would work for your site.

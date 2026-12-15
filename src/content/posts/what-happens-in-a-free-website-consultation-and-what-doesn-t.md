@@ -72,6 +72,4 @@ A consultation is simply the easiest way to find out if I'm that person for you.
 
 If your website has been on your "someday" list for a while, a 30-minute conversation is a gentle place to start. You can [book your free consultation here](/book-online/) whenever it feels right.
 
-And if you're already leaning toward a fresh look, I'm currently offering a website rebrand special for the first five women business owners who sign on. It comes in two versions: a full rebrand with new colors and fonts plus a three-page website, or a three-page website on its own. We can talk through which one fits during your call.
-
 No pressure. Just a clear next step.

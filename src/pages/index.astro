@@ -4,7 +4,6 @@ import Waves from '../components/Waves.astro';
 import Torn from '../components/Torn.astro';
 import CtaBand from '../components/CtaBand.astro';
 import LoopVideo from '../components/LoopVideo.astro';
-import { spotsTotal, spotsLeft } from '../special';
 import { giveawayClosesIso } from '../giveaway';
 
 // Recent work slider on the homepage. To add a client, add an entry here: the recording
@@ -68,37 +67,6 @@ const projects = [
     </div>
   </section>
 
-  <Torn top="#fff" bottom="var(--magenta)" />
-  <section class="promo" aria-labelledby="promo-title">
-    <div class="container promo-grid">
-           <div class="promo-copy" data-stagger>
-        <span class="promo-pill">{spotsLeft > 0 ? `Limited offer · ${spotsLeft} of ${spotsTotal} spots left` : `All ${spotsTotal} spots claimed`}</span>
-        <h2 id="promo-title">Website Rebrand Special</h2>
-        <p>For the first {spotsTotal} women business owners who sign on. In return, I ask for a short testimonial and permission to feature your new site in my portfolio.</p>
-        {spotsLeft > 0
-          ? <a href="/book-online/" class="btn white">Claim a spot</a>
-          : <a href="/pricing/" class="btn white">See current prices</a>}
-      </div>
-      <div class="paper-wrap">
-        <div class="paper" data-stagger>
-          <div class="offer">
-            <span class="o-label">Full rebrand + 3-page website</span>
-            <span class="o-price">$497 <s>$2,050</s></span>
-            <span class="o-note">New palette, fonts, style guide and a site to match</span>
-          </div>
-          <div class="offer">
-            <span class="o-label">3-page website</span>
-            <span class="o-price">$297 <s>$1,300</s></span>
-            <span class="o-note">Home, About and Contact in your current branding</span>
-          </div>
-          <a href="/pricing/#special" class="o-link">See what's included</a>
-        </div>
-        <img class="promo-badge" src="/images/she2she-badge.png" alt="" width="512" height="512" loading="lazy" />
-      </div>
-    </div>
-  </section>
-  <Torn top="var(--magenta)" bottom="#fff" flip />
-
   <section class="section">
     <div class="container narrow problem">
       <h2>You're running the business. The website can't be another job.</h2>
@@ -114,7 +82,7 @@ const projects = [
         <a class="card svc" href="/services/#websites">
           <h3>Websites</h3>
           <p>A clear, mobile-first site built around one thing: getting the right people to contact you.</p>
-          <p class="price">From $1,300</p>
+          <p class="price">From $1,995</p>
         </a>
         <a class="card svc" href="/services/#social">
           <h3>Social media</h3>
@@ -348,25 +316,9 @@ const projects = [
   .frame { position: relative; z-index: 1; border-radius: var(--radius); overflow: hidden; box-shadow: 0 24px 48px rgba(147,7,78,.18); border: 8px solid #fff; }
   .deco { position: absolute; right: -28px; bottom: -36px; width: 120px; height: 220px; z-index: 0; }
   .deco2 { position: absolute; left: -26px; top: 36px; width: 110px; height: 70px; z-index: 0; opacity: .85; }
-  .promo { background: var(--magenta); color: #fff; position: relative; overflow: hidden; padding: 56px 0 72px; }
-  .promo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; position: relative; z-index: 1; }
-  .promo h2 { color: #fff; font-size: clamp(2.2rem, 4.6vw, 3.4rem); margin-bottom: .35em; }
-  .promo-copy p { font-size: 1.15rem; max-width: 420px; margin-bottom: 28px; }
-  .promo-pill { display: inline-block; background: #fff; color: var(--magenta-dark); font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; border-radius: 999px; padding: 8px 18px; margin-bottom: 18px; }
-  .paper-wrap { position: relative; }
-  .paper { background: #fff; color: var(--ink); padding: 44px 36px 36px; transform: rotate(-1.6deg); box-shadow: 0 20px 40px rgba(60,0,35,.25);
     clip-path: polygon(0 3%, 4% 1%, 9% 3.5%, 14% .5%, 20% 3%, 26% 1%, 31% 3.5%, 37% .8%, 43% 2.8%, 49% .4%, 55% 3%, 61% 1.2%, 67% 3.4%, 73% .6%, 79% 2.7%, 85% .8%, 91% 3.2%, 96% 1%, 100% 2.6%, 100% 100%, 0 100%);
     background-image: radial-gradient(rgba(0,0,0,.035) 1px, transparent 1px); background-size: 4px 4px; }
-  .offer { display: grid; gap: 2px; padding: 16px 0; border-bottom: 2px dashed var(--lilac); }
-  .o-label { font-weight: 700; font-size: 1.05rem; }
-  .o-price { font-size: 2.4rem; font-weight: 700; color: var(--magenta-dark); line-height: 1.15; }
-  .o-price s { font-size: 1.05rem; font-weight: 500; color: var(--muted); margin-left: 8px; }
-  .o-note { font-size: 15px; color: var(--muted); }
-  .o-link { display: inline-block; margin-top: 18px; font-weight: 600; }
-  .o-link::after { content: " →"; }
-  .promo-badge { position: absolute; right: -18px; bottom: -34px; width: 104px; height: 104px; background: #fff; border-radius: 50%; padding: 8px; box-shadow: 0 8px 20px rgba(0,0,0,.15); z-index: 2; }
   @media (prefers-reduced-motion: no-preference) {
-    .paper { animation: paper-float 7s ease-in-out infinite; }
     @keyframes paper-float { 0%, 100% { transform: rotate(-1.6deg) translateY(0); } 50% { transform: rotate(-.6deg) translateY(-8px); } }
   }
   .problem { text-align: center; }
@@ -433,10 +385,8 @@ const projects = [
     .cards { grid-template-columns: 1fr; }
     .steps { grid-template-columns: 1fr 1fr; }
     .steps li::before { display: none; }
-    .promo-grid { grid-template-columns: 1fr; gap: 40px; }
-    .paper-wrap { max-width: 480px; }
   }
-  @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } .paper { padding: 36px 24px 28px; } .promo-badge { width: 84px; height: 84px; right: -6px; } .deco { right: -12px; } .deco2 { left: -10px; } }
+  @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } .deco { right: -12px; } .deco2 { left: -10px; } }
 
   .give-bar { display: block; overflow: hidden; background: var(--ink); color: #fff; text-decoration: none; font-size: 15px; line-height: 1.4; padding: 12px 0; white-space: nowrap; }
   .gb-track { display: flex; width: max-content; animation: gb-scroll 64s linear infinite; } /* higher number = slower */
