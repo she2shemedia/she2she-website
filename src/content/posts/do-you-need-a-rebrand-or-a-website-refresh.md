@@ -49,6 +49,6 @@ If the answer to the first question is no, start with the brand. If the answer i
 
 ### Not sure which one you need?
 
-That's exactly what a free consultation is for. Right now I'm running a website rebrand special for the first five women business owners who book a call, with two versions: a full rebrand (colors and fonts) with a new three-page website, or a three-page website on its own if your brand is already working for you.
+That's exactly what a free consultation is for.
 
 [Book a free consultation](/book-online/) and we'll look at your brand and website together and work out which version makes sense for where your business is now.
