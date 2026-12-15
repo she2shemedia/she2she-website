@@ -36,8 +36,8 @@ She2She's Pay-As-You-Grow Plan is a payment plan. You pay for a custom-coded web
 | Website | Pages | Pay up front | Pay-As-You-Grow (12 payments) |
 | --- | --- | --- | --- |
 | Starter | 3 | $1,995 | $180 a month ($2,160 total) |
-| Standard | 5 | $2,695 | $240 a month ($2,880 total) |
-| Premium | 8 | $4,295 | $380 a month ($4,560 total) |
+| Standard | 5 | $2,995 | $270 a month ($3,240 total) |
+| Premium | 8 | $4,995 | $440 a month ($5,280 total) |
 
 Spreading the payments costs a little more in total, and both options are on the [pricing page](/pricing/#pay-as-you-grow) so you can compare them before booking a call. Pay-As-You-Grow is for sites built in code; Wix builds are paid in three parts instead.
 
