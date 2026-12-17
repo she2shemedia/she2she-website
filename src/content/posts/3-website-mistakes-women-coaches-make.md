@@ -1,6 +1,6 @@
 ---
 title: "3 Website Mistakes Women Coaches Make"
-date: 2026-02-18
+date: 2026-09-16
 updated: 2026-11-28
 author: Anita Marie
 description: "Inspiring but vague, written for everyone, and shy about booking: three patterns that keep coaching websites quiet, with examples of each fix."

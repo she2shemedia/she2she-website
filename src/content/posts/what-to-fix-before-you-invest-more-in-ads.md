@@ -1,6 +1,6 @@
 ---
 title: "What to Fix Before You Invest More in Ads"
-date: 2026-02-23
+date: 2026-09-30
 author: Anita Marie
 description: "Ads amplify whatever your website already does. Three things to check before you spend more on paid traffic."
 image: /images/blog/what-to-fix-before-you-invest-more-in-ads.jpg
