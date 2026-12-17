@@ -1,7 +1,7 @@
 ---
 title: "When Your Website No Longer Matches the Level You’re Operating At"
 seoTitle: "When Your Website No Longer Matches Your Business"
-date: 2026-02-20
+date: 2026-09-23
 author: Anita Marie
 description: "You've grown, but your website still reflects an earlier version of your business. The signs, the hidden costs, and what a strategic rebuild changes."
 image: /images/blog/when-your-website-no-longer-matches-the-level-you-re-operating-at.jpg
