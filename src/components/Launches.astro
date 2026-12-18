@@ -1,36 +1,34 @@
 ---
-// "Recent launches": laptop mockups, each slowly scrolling through a full-page screenshot of a site.
+// "Recent launches": laptop mockups, each playing a recording of a site scrolling top to bottom
+// (so its animations show), or slowly scrolling a full-page screenshot.
+// Recordings live in /public/videos/launches/ (720x450 MP4, 16:10, with a WebP still of the first frame).
 // Screenshots live in /public/images/launches/ (720px wide, full page height, WebP).
-// To add a site: save its full-page screenshot there and add a line below with its width and height.
-// The scroll is pure CSS. It pauses when the laptop is off screen, and stays still for visitors
+// Everything pauses when the laptop is off screen or hovered, and stays still for visitors
 // who've asked their device to reduce motion.
 const { more = false, cream = false } = Astro.props;
 // Each site lists one or more pages (full-page screenshots, 720px wide, with their height).
 // With more than one page, the laptop scrolls each page in turn, fading to the next at the bottom.
 type Page = { image: string; h: number; title: string };
-type Site = { name: string; type: string; url?: string; pages: Page[] };
+type Site = { name: string; type: string; url?: string; video?: string; poster?: string; pages?: Page[] };
 const W = 720;
 // Sites that are live.
 const sites: Site[] = [
   { name: 'Dogs That Cook', type: 'Recipe blog', url: 'https://dogsthatcook.com', pages: [{ image: '/images/launches/dogs-that-cook.webp', h: 2644, title: 'homepage' }] },
-  { name: 'Elevare Franchise Solutions', type: 'Franchise consulting', url: 'https://elevarefranchise.com', pages: [{ image: '/images/launches/elevare.webp', h: 1345, title: 'homepage' }] },
-  { name: 'A. M. French', type: "Children's author", url: 'https://she2shemedia.wixstudio.com/hunkiedorie', pages: [{ image: '/images/launches/amfrench.webp', h: 5148, title: 'homepage' }] },
+  { name: 'Elevare Franchise Solutions', type: 'Franchise consulting', url: 'https://elevarefranchise.com', video: '/videos/launches/elevare.mp4', poster: '/videos/launches/elevare.webp' },
+  { name: 'A. M. French', type: "Children's author", url: 'https://she2shemedia.wixstudio.com/hunkiedorie', video: '/videos/launches/amfrench.mp4', poster: '/videos/launches/amfrench.webp' },
 ];
 // "Coming Soon and Concepts": sites not live yet, and design concepts. `type` is the line under
 // the name, e.g. 'Coming soon' or 'Design concept'. Leave out `url` if there's nothing to link to yet.
 // This group and its heading only appear once it has a site in it.
 const upcoming: Site[] = [
-  { name: 'Meredith Rule', type: 'Coming soon', pages: [
-    { image: '/images/launches/meredith-rule-home.webp', h: 1651, title: 'homepage' },
-    { image: '/images/launches/meredith-rule-book.webp', h: 3490, title: 'book page' },
-    { image: '/images/launches/meredith-rule-about.webp', h: 2208, title: 'about page' },
-  ] },
+  // Home, book and about pages, one after another
+  { name: 'Meredith Rule', type: 'Coming soon', video: '/videos/launches/meredith-rule.mp4', poster: '/videos/launches/meredith-rule.webp' },
 ];
 // The screen shows a 16:10 window. "travel" is how far a page moves (as a share of its own height)
 // to bring its bottom into view; longer pages scroll for longer so the speed feels the same.
 const prep = (list: Site[]) => list.map((s) => ({
   ...s,
-  pages: s.pages.map((pg) => ({ ...pg, travel: `${((1 - (W * 10) / 16 / pg.h) * 100).toFixed(2)}%`, secs: `${Math.round(7.2 + (pg.h / W) * 3.1)}s` })),
+  pages: (s.pages ?? []).map((pg) => ({ ...pg, travel: `${((1 - (W * 10) / 16 / pg.h) * 100).toFixed(2)}%`, secs: `${Math.round(7.2 + (pg.h / W) * 3.1)}s` })),
 }));
 const groups = [
   { heading: null, list: prep(sites) },
@@ -52,6 +50,7 @@ const cols = Math.min(4, Math.max(...groups.map((g) => g.list.length)));
               <figure class:list={['laptop', { multi: s.pages.length > 1 }]}>
                 <Tag class="lid" href={s.url} aria-label={s.url ? `Visit ${s.name}` : undefined}>
                   <span class="screen">
+                    {s.video && <video class="rec" src={s.video} poster={s.poster} muted loop playsinline preload="none" aria-label={`A recording of the ${s.name} website, scrolling from top to bottom`}></video>}
                     {s.pages.map((pg, i) => (
                       <img class:list={['pg', { cur: i === 0 }]} src={pg.image} alt={i === 0 ? `The full ${s.name} ${pg.title}` : ''} width={W} height={pg.h} loading="lazy" decoding="async" style={`--travel:-${pg.travel};--secs:${pg.secs}`} />
                     ))}
@@ -70,14 +69,21 @@ const cols = Math.min(4, Math.max(...groups.map((g) => g.list.length)));
 </section>
 
 <script>
-  // Only scroll the laptops that are on screen.
+  // Only scroll or play the laptops that are on screen, and pause the one being hovered.
   const laps = document.querySelectorAll<HTMLElement>('.laptop');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sync = (lap: HTMLElement) => {
+    const v = lap.querySelector<HTMLVideoElement>('video.rec');
+    if (!v || still) return;
+    if (lap.classList.contains('on') && !lap.matches(':hover')) v.play().catch(() => {}); else v.pause();
+  };
+  laps.forEach((l) => { l.addEventListener('mouseenter', () => sync(l)); l.addEventListener('mouseleave', () => sync(l)); });
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
-      for (const e of entries) e.target.classList.toggle('on', e.isIntersecting);
+      for (const e of entries) { e.target.classList.toggle('on', e.isIntersecting); sync(e.target as HTMLElement); }
     }, { threshold: 0.2 });
     laps.forEach((l) => io.observe(l));
-  } else laps.forEach((l) => l.classList.add('on'));
+  } else laps.forEach((l) => { l.classList.add('on'); sync(l); });
   // Laptops showing several pages: when one page reaches its bottom, fade to the next.
   document.querySelectorAll<HTMLElement>('.laptop.multi').forEach((lap) => {
     const pages = Array.from(lap.querySelectorAll<HTMLImageElement>('.pg'));
@@ -100,6 +106,7 @@ const cols = Math.min(4, Math.max(...groups.map((g) => g.list.length)));
   .laptop { margin: 0; }
   .lid { display: block; background: #1d1a1c; border-radius: 14px 14px 2px 2px; padding: 3.4% 3.4% 2.8%; box-shadow: 0 22px 40px rgba(29,26,28,.16); text-decoration: none; transition: transform .3s ease; }
   a.lid:hover { transform: translateY(-4px); }
+  .rec { display: block; width: 100%; height: 100%; object-fit: cover; }
   .screen { display: block; position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 3px; background: #fff; }
   .screen img { display: block; width: 100%; height: auto; transform: translateY(0); will-change: transform; animation: page-scroll var(--secs) linear infinite; animation-play-state: paused; }
   .multi .screen img { position: absolute; top: 0; left: 0; opacity: 0; animation: none; transition: opacity .6s ease; }
