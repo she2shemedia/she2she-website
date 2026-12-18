@@ -5,38 +5,54 @@
 // The scroll is pure CSS. It pauses when the laptop is off screen, and stays still for visitors
 // who've asked their device to reduce motion.
 const { more = false, cream = false } = Astro.props;
+// Sites that are live.
 const sites = [
   { name: 'Dogs That Cook', type: 'Recipe blog', image: '/images/launches/dogs-that-cook.webp', w: 720, h: 2644, url: 'https://dogsthatcook.com' },
   { name: 'Elevare Franchise Solutions', type: 'Franchise consulting', image: '/images/launches/elevare.webp', w: 720, h: 1345, url: 'https://elevarefranchise.com' },
   { name: 'A. M. French', type: "Children's author", image: '/images/launches/amfrench.webp', w: 720, h: 5148, url: 'https://she2shemedia.wixstudio.com/hunkiedorie' },
 ];
+// "Coming Soon and Concepts": sites not live yet, and design concepts. Same format as above;
+// `type` is the line under the name, e.g. 'Coming soon' or 'Design concept'. Leave out `url` if
+// there's nothing to link to yet. This group and its heading only appear once it has a site in it.
+const upcoming: { name: string; type: string; image: string; w: number; h: number; url?: string }[] = [
+];
 // The screen shows a 16:10 window. "travel" is how far the screenshot moves (as a share of its own height)
 // to bring the bottom of the page into view; longer pages scroll for longer so the speed feels the same.
-const withTravel = sites.map((s) => {
+const prep = (list: typeof upcoming) => list.map((s) => {
   const visible = (s.w * 10) / 16 / s.h;
   return { ...s, travel: `${((1 - visible) * 100).toFixed(2)}%`, secs: `${Math.round(7.2 + (s.h / s.w) * 3.1)}s` };
 });
+const groups = [
+  { heading: null, list: prep(sites) },
+  { heading: 'Coming Soon and Concepts', list: prep(upcoming) },
+].filter((g) => g.list.length);
+// Every laptop is the same size: as wide as one column of the fullest row (up to 4 across).
+const cols = Math.min(4, Math.max(...groups.map((g) => g.list.length)));
 ---
-<section class:list={['section launches', { cream }]}>
+<section class:list={['section launches', { cream }]} style={`--cols:${cols}`}>
   <div class="container">
-    <span class="eyebrow">Recent launches</span>
-    <h2>Sites I've built, top to bottom</h2>
-    <div class="laptops" style={`--n:${Math.min(withTravel.length, 4)}`}>
-      {withTravel.map((s) => {
-        const Tag = s.url ? 'a' : 'div';
-        return (
-          <figure class="laptop">
-            <Tag class="lid" href={s.url} aria-label={s.url ? `Visit ${s.name}` : undefined}>
-              <span class="screen">
-                <img src={s.image} alt={`The full ${s.name} homepage`} width={s.w} height={s.h} loading="lazy" decoding="async" style={`--travel:-${s.travel};--secs:${s.secs}`} />
-              </span>
-            </Tag>
-            <span class="base" aria-hidden="true"></span>
-            <figcaption><strong>{s.name}</strong><span>{s.type}</span></figcaption>
-          </figure>
-        );
-      })}
-    </div>
+    <h2>Recent launches</h2>
+    {groups.map((g) => (
+      <Fragment>
+        {g.heading && <h3 class="group-head">{g.heading}</h3>}
+        <div class="laptops" style={`--n:${Math.min(g.list.length, 4)}`}>
+          {g.list.map((s) => {
+            const Tag = s.url ? 'a' : 'div';
+            return (
+              <figure class="laptop">
+                <Tag class="lid" href={s.url} aria-label={s.url ? `Visit ${s.name}` : undefined}>
+                  <span class="screen">
+                    <img src={s.image} alt={`The full ${s.name} homepage`} width={s.w} height={s.h} loading="lazy" decoding="async" style={`--travel:-${s.travel};--secs:${s.secs}`} />
+                  </span>
+                </Tag>
+                <span class="base" aria-hidden="true"></span>
+                <figcaption><strong>{s.name}</strong><span>{s.type}</span></figcaption>
+              </figure>
+            );
+          })}
+        </div>
+      </Fragment>
+    ))}
     {more && <a href="/work/" class="more">See more work</a>}
   </div>
 </section>
@@ -57,7 +73,8 @@ const withTravel = sites.map((s) => {
   .launches.cream { background: var(--cream); }
   .more { display: inline-block; margin-top: 44px; font-weight: 600; color: var(--magenta-dark); text-underline-offset: 4px; }
   .launches h2 { margin-bottom: 40px; }
-  .laptops { display: grid; grid-template-columns: repeat(var(--n, 4), 1fr); gap: 56px 48px; }
+  .group-head { margin: 72px 0 32px; font-size: 1rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--magenta-dark); }
+  .laptops { --gap: 48px; display: grid; grid-template-columns: repeat(var(--n), calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols))); justify-content: center; gap: 56px var(--gap); }
   .laptop { margin: 0; }
   .lid { display: block; background: #1d1a1c; border-radius: 14px 14px 2px 2px; padding: 3.4% 3.4% 2.8%; box-shadow: 0 22px 40px rgba(29,26,28,.16); text-decoration: none; transition: transform .3s ease; }
   a.lid:hover { transform: translateY(-4px); }
@@ -75,7 +92,7 @@ const withTravel = sites.map((s) => {
   .laptop figcaption { margin-top: 20px; display: grid; gap: 2px; }
   .laptop figcaption strong { font-weight: 600; color: var(--ink); }
   .laptop figcaption span { font-size: 14px; color: var(--muted); }
-  @media (max-width: 1100px) { .laptops { grid-template-columns: repeat(min(var(--n, 4), 2), 1fr); gap: 56px 64px; max-width: 900px; margin: 0 auto; } }
+  @media (max-width: 1100px) { .laptops { --gap: 64px; grid-template-columns: repeat(min(var(--n), 2), calc((100% - var(--gap)) / 2)); max-width: 900px; margin: 0 auto; } }
   @media (max-width: 640px) { .laptops { grid-template-columns: 1fr; max-width: 460px; } }
   @media (prefers-reduced-motion: reduce) { .screen img { animation: none; } .lid { transition: none; } }
 </style>
