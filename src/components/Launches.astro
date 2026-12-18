@@ -13,7 +13,7 @@ const sites = [
 // to bring the bottom of the page into view; longer pages scroll for longer so the speed feels the same.
 const withTravel = sites.map((s) => {
   const visible = (s.w * 10) / 16 / s.h;
-  return { ...s, travel: `${((1 - visible) * 100).toFixed(2)}%`, secs: `${Math.round(8 + (s.h / s.w) * 3.4)}s` };
+  return { ...s, travel: `${((1 - visible) * 100).toFixed(2)}%`, secs: `${Math.round(7.2 + (s.h / s.w) * 3.1)}s` };
 });
 ---
 <section class="section launches">
@@ -58,13 +58,13 @@ const withTravel = sites.map((s) => {
   .lid { display: block; background: #1d1a1c; border-radius: 14px 14px 2px 2px; padding: 3.4% 3.4% 2.8%; box-shadow: 0 22px 40px rgba(29,26,28,.16); text-decoration: none; transition: transform .3s ease; }
   a.lid:hover { transform: translateY(-4px); }
   .screen { display: block; position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 3px; background: #fff; }
-  .screen img { display: block; width: 100%; height: auto; transform: translateY(0); will-change: transform; animation: page-scroll var(--secs) ease-in-out infinite; animation-play-state: paused; }
+  .screen img { display: block; width: 100%; height: auto; transform: translateY(0); will-change: transform; animation: page-scroll var(--secs) linear infinite; animation-play-state: paused; }
   .laptop.on .screen img { animation-play-state: running; }
   a.lid:hover .screen img { animation-play-state: paused; }
+  /* Pause at the top, scroll down at a steady pace, pause at the bottom, then start again from the top */
   @keyframes page-scroll {
-    0%, 10% { transform: translateY(0); }
-    48%, 58% { transform: translateY(var(--travel)); }
-    96%, 100% { transform: translateY(0); }
+    0%, 8% { transform: translateY(0); }
+    92%, 100% { transform: translateY(var(--travel)); }
   }
   .base { display: block; position: relative; height: 12px; margin: 0 -5%; background: linear-gradient(#e4e1e3, #b9b4b7); border-radius: 2px 2px 12px 12px; box-shadow: 0 8px 14px rgba(29,26,28,.12); }
   .base::before { content: ""; position: absolute; left: 50%; top: 0; width: 16%; height: 5px; transform: translateX(-50%); background: #a29ca0; border-radius: 0 0 6px 6px; }
