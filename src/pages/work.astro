@@ -1,5 +1,4 @@
 ---
-import Launches from '../components/Launches.astro';
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import LoopVideo from '../components/LoopVideo.astro';
@@ -66,7 +65,6 @@ const projects = [
     </div>
   </section>
 
-  <Launches />
 
   {projects.map((p, i) => (
     <section class:list={['section', 'project', { cream: i % 2 === 1 }]}>
