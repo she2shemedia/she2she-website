@@ -51,7 +51,8 @@ const cols = Math.min(4, Math.max(...groups.map((g) => g.list.length)));
               <figure class:list={['laptop', { multi: s.pages.length > 1 }]}>
                 <Tag class="lid" href={s.url} aria-label={s.url ? `Visit ${s.name}` : undefined}>
                   <span class="screen">
-                    {s.video && <video class="rec" src={s.video} poster={s.poster} muted loop playsinline preload="none" aria-label={`A recording of the ${s.name} website, scrolling from top to bottom`}></video>}
+                    {s.video && <img class="rec-still" src={s.poster} alt="" width="720" height="450" loading="lazy" decoding="async" />}
+                    {s.video && <video class="rec" src={s.video} poster={s.poster} muted playsinline preload="none" aria-label={`A recording of the ${s.name} website, scrolling from top to bottom`}></video>}
                     {s.pages.map((pg, i) => (
                       <img class:list={['pg', { cur: i === 0 }]} src={pg.image} alt={i === 0 ? `The full ${s.name} ${pg.title}` : ''} width={W} height={pg.h} loading="lazy" decoding="async" style={`--travel:-${pg.travel};--secs:${pg.secs}`} />
                     ))}
@@ -79,6 +80,21 @@ const cols = Math.min(4, Math.max(...groups.map((g) => g.list.length)));
     if (lap.classList.contains('on') && !lap.matches(':hover')) v.play().catch(() => {}); else v.pause();
   };
   laps.forEach((l) => { l.addEventListener('mouseenter', () => sync(l)); l.addEventListener('mouseleave', () => sync(l)); });
+  // At the end of each recording, fade slowly to its first frame (the still underneath), then start again.
+  document.querySelectorAll<HTMLVideoElement>('video.rec').forEach((v) => {
+    const FADE = 1.4;
+    v.addEventListener('timeupdate', () => {
+      if (v.duration && v.duration - v.currentTime < FADE + 0.2) v.classList.add('fade');
+    });
+    v.addEventListener('ended', () => {
+      v.currentTime = 0;
+      v.style.transition = 'none';
+      v.classList.remove('fade');
+      void v.offsetWidth; // apply the reset before turning the transition back on
+      v.style.transition = '';
+      sync(v.closest('.laptop') as HTMLElement);
+    });
+  });
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) { e.target.classList.toggle('on', e.isIntersecting); sync(e.target as HTMLElement); }
@@ -107,7 +123,9 @@ const cols = Math.min(4, Math.max(...groups.map((g) => g.list.length)));
   .laptop { margin: 0; }
   .lid { display: block; background: #1d1a1c; border-radius: 14px 14px 2px 2px; padding: 3.4% 3.4% 2.8%; box-shadow: 0 22px 40px rgba(29,26,28,.16); text-decoration: none; transition: transform .3s ease; }
   a.lid:hover { transform: translateY(-4px); }
-  .rec { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .rec, .rec-still { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+  .rec { transition: opacity 1.4s ease-in-out; }
+  .rec.fade { opacity: 0; }
   .screen { display: block; position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 3px; background: #fff; }
   .screen img { display: block; width: 100%; height: auto; transform: translateY(0); will-change: transform; animation: page-scroll var(--secs) linear infinite; animation-play-state: paused; }
   .multi .screen img { position: absolute; top: 0; left: 0; opacity: 0; animation: none; transition: opacity .6s ease; }
