@@ -49,6 +49,17 @@ const projects = [
     video: '/images/work/am-french.mp4',
     w: 1400, h: 694,
   },
+  {
+    name: 'Meredith Rule',
+    soon: true,
+    domain: 'Meredith Rule author site',
+    line: 'An author website for The Great Wormsley Spy Ring, a Second World War mystery for young readers.',
+    needed: 'A home for the book that feels like stepping into 1942, for young readers, the grown-ups who buy their books, and the schools and bookshops that invite authors to visit.',
+    built: 'A top-secret case file of a website: personnel files for each character, an interactive map of the village, a Morse code message readers can crack, and a contact form styled as a wartime telegram.',
+    image: '/images/work/meredith-rule.webp',
+    video: '/images/work/meredith-rule.mp4',
+    w: 1400, h: 716,
+  },
 ];
 ---
 <Base
@@ -72,7 +83,9 @@ const projects = [
             <div class="browser soon">
               <span class="chrome" aria-hidden="true"><i></i><i></i><i></i><b>{p.domain}</b></span>
               <span class="ribbon" aria-hidden="true">Coming soon</span>
-              <img class="shot-img" src={p.image} alt={`A preview of the new ${p.name} website homepage`} width={p.w} height={p.h} loading="lazy" />
+              {p.video
+                ? <LoopVideo src={p.video} poster={p.image} alt={`A screen recording of the new ${p.name} website and its animations`} width={p.w} height={p.h} />
+                : <img class="shot-img" src={p.image} alt={`A preview of the new ${p.name} website homepage`} width={p.w} height={p.h} loading="lazy" />}
             </div>
           ) : (
             <a href={p.url} class="browser" aria-label={`Visit ${p.name}`}>
